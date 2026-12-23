@@ -2,7 +2,7 @@
 
 Run each one in Claude Code with `/step 1`, `/step 2` and so on. Steps 1-4 use only Slavic and Japanese.
 
-## [ ] 1. Data for Slavic and Japanese
+## [x] 1. Data for Slavic and Japanese
 
 Spec: Data.
 

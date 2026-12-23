@@ -94,7 +94,7 @@ Names come from real lists. Only affixes and repair rules are written by hand.
 6. Divide by the group's total, so a longer list doesn't dominate.
 7. Count letter triples per group, then write JSON.
 
-JMnedict is far larger than the other lists and includes foreign names. Skip its entries written only in katakana, which are mostly foreign. If a remaining JMnedict name matches another group's list, drop it from the Japanese side only, so JMnedict never removes a name from another group.
+JMnedict is far larger than the other lists and includes foreign names. Skip entries with two or more katakana in a row, which are mostly foreign, entries of several words, and names over 10 letters. Given names, surnames and places get equal total weight, so the many places don't dominate. If a remaining JMnedict name matches another group's list, drop it from the Japanese side only, so JMnedict never removes a name from another group.
 
 ### Spelling conversion
 
@@ -104,13 +104,14 @@ Apply the country row first, then the general row. The `country` column is in th
 | --- | --- |
 | PL | sz -> sh, cz -> ch, rz and z with dot -> zh, ch -> kh, w -> v, l with stroke -> l, j -> y, c before a vowel other than i -> ts |
 | CZ, SK | ch -> kh, j -> y, r with caron -> r, c -> ts |
-| HR, BA, SI, RS, ME, MK | j -> y, c -> ts, d with stroke -> dzh |
-| BY | j -> y, ch -> kh |
-| Japanese | Drop macrons (o with macron -> o) |
+| HR, BA, SI, RS, ME | j -> y, c -> ts, d with stroke -> dzh |
+| MK | j -> y, c -> ch, d with stroke -> dzh. The list lost its accents, so its c stands for c with caron |
+| BY | j -> y, ch -> kh, u with breve -> v |
+| Japanese | Write long vowels out: o with macron -> ou, u with macron -> uu |
 | Norse | thorn -> th, eth -> d, ae ligature -> ae, o with stroke -> o; drop the Old Norse case ending -r after a consonant (Einarr -> Einar) |
 | General | s with caron -> sh, c with caron or acute -> ch, z with caron -> zh, then remove remaining accents, apostrophes and hyphens |
 
-Accented letters such as c with caron must not be hit by the plain `c` rule. Some Serbian, Montenegrin and Macedonian names in the list are already anglicized, so check samples before applying the `j` and `c` rows to them.
+Accented letters such as c with caron must not be hit by the plain `c` rule.
 
 ### Affixes
 

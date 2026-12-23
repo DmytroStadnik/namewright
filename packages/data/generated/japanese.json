@@ -1,0 +1,12149 @@
+{
+ "id": "japanese",
+ "parts": [
+  {
+   "text": "ka",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0451805
+  },
+  {
+   "text": "ta",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0330594
+  },
+  {
+   "text": "mi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0320949
+  },
+  {
+   "text": "ma",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0319667
+  },
+  {
+   "text": "shi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0318527
+  },
+  {
+   "text": "ki",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0311419
+  },
+  {
+   "text": "ku",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0288994
+  },
+  {
+   "text": "na",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.024554
+  },
+  {
+   "text": "sa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0240814
+  },
+  {
+   "text": "wa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0239733
+  },
+  {
+   "text": "ya",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.021684
+  },
+  {
+   "text": "to",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0215776
+  },
+  {
+   "text": "ra",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0213201
+  },
+  {
+   "text": "no",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0211768
+  },
+  {
+   "text": "tsu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0207185
+  },
+  {
+   "text": "ko",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0204785
+  },
+  {
+   "text": "chi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0202068
+  },
+  {
+   "text": "ri",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0194409
+  },
+  {
+   "text": "ga",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0178093
+  },
+  {
+   "text": "ha",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0175006
+  },
+  {
+   "text": "ji",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0144313
+  },
+  {
+   "text": "mo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0136307
+  },
+  {
+   "text": "hi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0133038
+  },
+  {
+   "text": "da",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0131841
+  },
+  {
+   "text": "su",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0122034
+  },
+  {
+   "text": "ni",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.011919
+  },
+  {
+   "text": "fu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0100324
+  },
+  {
+   "text": "ne",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0100178
+  },
+  {
+   "text": "yo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00991564
+  },
+  {
+   "text": "ru",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00974155
+  },
+  {
+   "text": "ke",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00927737
+  },
+  {
+   "text": "ro",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00901732
+  },
+  {
+   "text": "ba",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00868538
+  },
+  {
+   "text": "zu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00851724
+  },
+  {
+   "text": "mu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00713017
+  },
+  {
+   "text": "se",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00707094
+  },
+  {
+   "text": "gi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00676418
+  },
+  {
+   "text": "za",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00673901
+  },
+  {
+   "text": "chou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00669146
+  },
+  {
+   "text": "me",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00641253
+  },
+  {
+   "text": "rou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00584698
+  },
+  {
+   "text": "ho",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.005767
+  },
+  {
+   "text": "yu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00569923
+  },
+  {
+   "text": "go",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00548016
+  },
+  {
+   "text": "bu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00546032
+  },
+  {
+   "text": "oo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00505233
+  },
+  {
+   "text": "do",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00492354
+  },
+  {
+   "text": "kou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00481951
+  },
+  {
+   "text": "te",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0047254
+  },
+  {
+   "text": "so",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00430715
+  },
+  {
+   "text": "ge",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00427607
+  },
+  {
+   "text": "gu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00374961
+  },
+  {
+   "text": "dai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00364955
+  },
+  {
+   "text": "tou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00362398
+  },
+  {
+   "text": "bo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00337493
+  },
+  {
+   "text": "dou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00325749
+  },
+  {
+   "text": "de",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00309975
+  },
+  {
+   "text": "kai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00303567
+  },
+  {
+   "text": "jou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00296697
+  },
+  {
+   "text": "be",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00292568
+  },
+  {
+   "text": "shin",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00284105
+  },
+  {
+   "text": "shou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00279354
+  },
+  {
+   "text": "bi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00269842
+  },
+  {
+   "text": "nu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00267994
+  },
+  {
+   "text": "re",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00225446
+  },
+  {
+   "text": "sen",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00218208
+  },
+  {
+   "text": "sei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00216264
+  },
+  {
+   "text": "sou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00208259
+  },
+  {
+   "text": "san",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00203529
+  },
+  {
+   "text": "hou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0019335
+  },
+  {
+   "text": "sai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00193332
+  },
+  {
+   "text": "ue",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00189219
+  },
+  {
+   "text": "kan",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00189079
+  },
+  {
+   "text": "yuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00187786
+  },
+  {
+   "text": "gou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0018198
+  },
+  {
+   "text": "mae",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00181603
+  },
+  {
+   "text": "mon",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00176595
+  },
+  {
+   "text": "ou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00173795
+  },
+  {
+   "text": "nou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00173767
+  },
+  {
+   "text": "zou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00164342
+  },
+  {
+   "text": "tai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00163847
+  },
+  {
+   "text": "ai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00162102
+  },
+  {
+   "text": "you",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00156874
+  },
+  {
+   "text": "en",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00155494
+  },
+  {
+   "text": "ju",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00154627
+  },
+  {
+   "text": "kei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00151631
+  },
+  {
+   "text": "jin",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00143423
+  },
+  {
+   "text": "ryuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00140055
+  },
+  {
+   "text": "ei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00139666
+  },
+  {
+   "text": "rai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00139649
+  },
+  {
+   "text": "ze",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00139162
+  },
+  {
+   "text": "nai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00138409
+  },
+  {
+   "text": "gai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00136324
+  },
+  {
+   "text": "hei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00134419
+  },
+  {
+   "text": "juu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00132749
+  },
+  {
+   "text": "ichi",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.00132478
+  },
+  {
+   "text": "ryou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00132188
+  },
+  {
+   "text": "sui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00129362
+  },
+  {
+   "text": "kyou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00128929
+  },
+  {
+   "text": "an",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00127898
+  },
+  {
+   "text": "hon",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00125721
+  },
+  {
+   "text": "ten",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00125153
+  },
+  {
+   "text": "gen",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00123427
+  },
+  {
+   "text": "shuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00123309
+  },
+  {
+   "text": "zen",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00120231
+  },
+  {
+   "text": "mei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0011941
+  },
+  {
+   "text": "ken",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00118871
+  },
+  {
+   "text": "bou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00114059
+  },
+  {
+   "text": "iwa",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.00113152
+  },
+  {
+   "text": "shio",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00110534
+  },
+  {
+   "text": "ishi",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.00106917
+  },
+  {
+   "text": "zo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00106107
+  },
+  {
+   "text": "shu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00105678
+  },
+  {
+   "text": "nan",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00102921
+  },
+  {
+   "text": "zan",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00102397
+  },
+  {
+   "text": "rin",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0010106
+  },
+  {
+   "text": "asa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000979027
+  },
+  {
+   "text": "rei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000968949
+  },
+  {
+   "text": "in",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000958545
+  },
+  {
+   "text": "man",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0009419
+  },
+  {
+   "text": "sha",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000931151
+  },
+  {
+   "text": "den",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000906364
+  },
+  {
+   "text": "ie",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000897457
+  },
+  {
+   "text": "mai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000890477
+  },
+  {
+   "text": "ii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000889104
+  },
+  {
+   "text": "jo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000880405
+  },
+  {
+   "text": "myou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000872559
+  },
+  {
+   "text": "tei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000858589
+  },
+  {
+   "text": "chuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000855296
+  },
+  {
+   "text": "on",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000848409
+  },
+  {
+   "text": "oku",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000832106
+  },
+  {
+   "text": "tan",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000831634
+  },
+  {
+   "text": "aki",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000826298
+  },
+  {
+   "text": "kyuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000816902
+  },
+  {
+   "text": "sue",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000801197
+  },
+  {
+   "text": "sho",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000790151
+  },
+  {
+   "text": "nao",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000782197
+  },
+  {
+   "text": "ara",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000780624
+  },
+  {
+   "text": "kin",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0007789
+  },
+  {
+   "text": "dan",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000774144
+  },
+  {
+   "text": "aka",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000766374
+  },
+  {
+   "text": "oi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000764972
+  },
+  {
+   "text": "he",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000754207
+  },
+  {
+   "text": "gun",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000751122
+  },
+  {
+   "text": "bun",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000744227
+  },
+  {
+   "text": "ao",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00068819
+  },
+  {
+   "text": "han",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000679851
+  },
+  {
+   "text": "uchi",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000665653
+  },
+  {
+   "text": "koi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000660484
+  },
+  {
+   "text": "ina",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000657818
+  },
+  {
+   "text": "ima",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000657416
+  },
+  {
+   "text": "we",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000655341
+  },
+  {
+   "text": "nii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000641809
+  },
+  {
+   "text": "ari",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000639227
+  },
+  {
+   "text": "oka",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000635446
+  },
+  {
+   "text": "too",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000629974
+  },
+  {
+   "text": "shun",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000624376
+  },
+  {
+   "text": "ama",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000621168
+  },
+  {
+   "text": "ja",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000620124
+  },
+  {
+   "text": "ran",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000607823
+  },
+  {
+   "text": "oki",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000604305
+  },
+  {
+   "text": "ban",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000601235
+  },
+  {
+   "text": "gan",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000582291
+  },
+  {
+   "text": "gyou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000577904
+  },
+  {
+   "text": "nya",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000576238
+  },
+  {
+   "text": "ren",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000573657
+  },
+  {
+   "text": "rii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000562445
+  },
+  {
+   "text": "mii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00056085
+  },
+  {
+   "text": "ike",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000550596
+  },
+  {
+   "text": "fuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000549839
+  },
+  {
+   "text": "ushi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000542273
+  },
+  {
+   "text": "ume",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000540042
+  },
+  {
+   "text": "un",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000536457
+  },
+  {
+   "text": "wo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0005335
+  },
+  {
+   "text": "iku",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.00052621
+  },
+  {
+   "text": "shii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000518531
+  },
+  {
+   "text": "son",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000514891
+  },
+  {
+   "text": "oto",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000514371
+  },
+  {
+   "text": "jun",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000509989
+  },
+  {
+   "text": "ura",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000509683
+  },
+  {
+   "text": "kon",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000507937
+  },
+  {
+   "text": "kyo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000494873
+  },
+  {
+   "text": "noi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000476745
+  },
+  {
+   "text": "zui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000474966
+  },
+  {
+   "text": "kui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000470433
+  },
+  {
+   "text": "cha",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000468964
+  },
+  {
+   "text": "ashi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000460747
+  },
+  {
+   "text": "bai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000460652
+  },
+  {
+   "text": "noo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000455959
+  },
+  {
+   "text": "gao",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000454953
+  },
+  {
+   "text": "kae",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000454593
+  },
+  {
+   "text": "izu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000454375
+  },
+  {
+   "text": "mio",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000437284
+  },
+  {
+   "text": "pa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000433957
+  },
+  {
+   "text": "nin",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00043049
+  },
+  {
+   "text": "gyo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0004283
+  },
+  {
+   "text": "toi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000421624
+  },
+  {
+   "text": "iri",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000413492
+  },
+  {
+   "text": "pu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000405463
+  },
+  {
+   "text": "nen",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000402292
+  },
+  {
+   "text": "kao",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000396512
+  },
+  {
+   "text": "iso",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000393271
+  },
+  {
+   "text": "nei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000390899
+  },
+  {
+   "text": "zai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000387331
+  },
+  {
+   "text": "nyuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000382859
+  },
+  {
+   "text": "ita",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000381614
+  },
+  {
+   "text": "men",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000380285
+  },
+  {
+   "text": "tao",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000378752
+  },
+  {
+   "text": "ori",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000376565
+  },
+  {
+   "text": "atsu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000374167
+  },
+  {
+   "text": "mou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000372545
+  },
+  {
+   "text": "aya",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000370108
+  },
+  {
+   "text": "mia",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000367036
+  },
+  {
+   "text": "hai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000364125
+  },
+  {
+   "text": "itsu",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000363958
+  },
+  {
+   "text": "goe",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000363223
+  },
+  {
+   "text": "gon",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000363023
+  },
+  {
+   "text": "tsui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000362887
+  },
+  {
+   "text": "ino",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000359671
+  },
+  {
+   "text": "kuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000355738
+  },
+  {
+   "text": "min",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000351983
+  },
+  {
+   "text": "osa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000351867
+  },
+  {
+   "text": "ake",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000349479
+  },
+  {
+   "text": "nae",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000349181
+  },
+  {
+   "text": "po",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000347393
+  },
+  {
+   "text": "uma",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000347374
+  },
+  {
+   "text": "oshi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000346043
+  },
+  {
+   "text": "hyou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000343268
+  },
+  {
+   "text": "rui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000333625
+  },
+  {
+   "text": "awa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000331475
+  },
+  {
+   "text": "rao",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000330394
+  },
+  {
+   "text": "pou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000313016
+  },
+  {
+   "text": "tsuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000309803
+  },
+  {
+   "text": "io",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000309593
+  },
+  {
+   "text": "moi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000300403
+  },
+  {
+   "text": "mie",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000299951
+  },
+  {
+   "text": "ono",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000298714
+  },
+  {
+   "text": "isa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000297205
+  },
+  {
+   "text": "wai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000296947
+  },
+  {
+   "text": "doi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000295466
+  },
+  {
+   "text": "uta",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000292829
+  },
+  {
+   "text": "ito",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000287748
+  },
+  {
+   "text": "koo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000282254
+  },
+  {
+   "text": "kii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000278571
+  },
+  {
+   "text": "zae",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000275962
+  },
+  {
+   "text": "sao",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00027488
+  },
+  {
+   "text": "bee",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000271952
+  },
+  {
+   "text": "utsu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000268865
+  },
+  {
+   "text": "miu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000267649
+  },
+  {
+   "text": "ika",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00026727
+  },
+  {
+   "text": "ria",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000266807
+  },
+  {
+   "text": "gin",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000265213
+  },
+  {
+   "text": "roi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000264054
+  },
+  {
+   "text": "rio",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000262077
+  },
+  {
+   "text": "ebi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000261693
+  },
+  {
+   "text": "yui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000260721
+  },
+  {
+   "text": "tsuo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000255513
+  },
+  {
+   "text": "kio",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000255479
+  },
+  {
+   "text": "wan",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000254587
+  },
+  {
+   "text": "shia",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000250868
+  },
+  {
+   "text": "etsu",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.00024893
+  },
+  {
+   "text": "chin",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000248799
+  },
+  {
+   "text": "koe",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000244734
+  },
+  {
+   "text": "noe",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0002415
+  },
+  {
+   "text": "azu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000240184
+  },
+  {
+   "text": "ooi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000238328
+  },
+  {
+   "text": "oga",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000236839
+  },
+  {
+   "text": "non",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000235478
+  },
+  {
+   "text": "eno",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0002348
+  },
+  {
+   "text": "pei",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000232478
+  },
+  {
+   "text": "ise",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000232223
+  },
+  {
+   "text": "doo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000230839
+  },
+  {
+   "text": "oni",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000230065
+  },
+  {
+   "text": "tae",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000229782
+  },
+  {
+   "text": "omo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00022881
+  },
+  {
+   "text": "oda",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000228156
+  },
+  {
+   "text": "moe",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000227441
+  },
+  {
+   "text": "ide",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000227361
+  },
+  {
+   "text": "nyo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000227293
+  },
+  {
+   "text": "ami",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000224914
+  },
+  {
+   "text": "mao",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00022383
+  },
+  {
+   "text": "tsue",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000223176
+  },
+  {
+   "text": "uo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000220952
+  },
+  {
+   "text": "usu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000219468
+  },
+  {
+   "text": "gau",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000219104
+  },
+  {
+   "text": "rie",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000218784
+  },
+  {
+   "text": "sae",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000217803
+  },
+  {
+   "text": "di",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000217395
+  },
+  {
+   "text": "yae",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000217361
+  },
+  {
+   "text": "kau",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000217035
+  },
+  {
+   "text": "hya",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000216267
+  },
+  {
+   "text": "bon",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000215257
+  },
+  {
+   "text": "yoi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000213264
+  },
+  {
+   "text": "cho",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000212504
+  },
+  {
+   "text": "zoe",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000211347
+  },
+  {
+   "text": "umi",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000209428
+  },
+  {
+   "text": "bei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000208495
+  },
+  {
+   "text": "ogi",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000207537
+  },
+  {
+   "text": "inu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000207065
+  },
+  {
+   "text": "kue",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000206821
+  },
+  {
+   "text": "uji",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000206287
+  },
+  {
+   "text": "kun",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000206062
+  },
+  {
+   "text": "pi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000203734
+  },
+  {
+   "text": "uwa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000203554
+  },
+  {
+   "text": "chie",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00020313
+  },
+  {
+   "text": "gyuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000200428
+  },
+  {
+   "text": "kiu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.00020019
+  },
+  {
+   "text": "chii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00020014
+  },
+  {
+   "text": "shiu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000199054
+  },
+  {
+   "text": "riu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000195803
+  },
+  {
+   "text": "oya",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000195437
+  },
+  {
+   "text": "ana",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000193502
+  },
+  {
+   "text": "yao",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000192194
+  },
+  {
+   "text": "yon",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000187607
+  },
+  {
+   "text": "yai",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000187378
+  },
+  {
+   "text": "nyou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000186326
+  },
+  {
+   "text": "mau",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000185507
+  },
+  {
+   "text": "ine",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000184799
+  },
+  {
+   "text": "ton",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000184178
+  },
+  {
+   "text": "uru",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000184052
+  },
+  {
+   "text": "ben",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000183223
+  },
+  {
+   "text": "otsu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000182713
+  },
+  {
+   "text": "dao",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000181876
+  },
+  {
+   "text": "bin",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000175889
+  },
+  {
+   "text": "kuo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000175674
+  },
+  {
+   "text": "gae",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.00017433
+  },
+  {
+   "text": "moa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000174202
+  },
+  {
+   "text": "ayu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000172444
+  },
+  {
+   "text": "zue",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000172247
+  },
+  {
+   "text": "moo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00017104
+  },
+  {
+   "text": "tau",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000170223
+  },
+  {
+   "text": "uei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000170011
+  },
+  {
+   "text": "kie",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000169845
+  },
+  {
+   "text": "chio",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000169126
+  },
+  {
+   "text": "guu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000165259
+  },
+  {
+   "text": "abu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000165054
+  },
+  {
+   "text": "ona",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000164312
+  },
+  {
+   "text": "uki",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000163746
+  },
+  {
+   "text": "neo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000163289
+  },
+  {
+   "text": "aku",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000162457
+  },
+  {
+   "text": "ruo",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000161526
+  },
+  {
+   "text": "imo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000158163
+  },
+  {
+   "text": "aga",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000158128
+  },
+  {
+   "text": "ame",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00015806
+  },
+  {
+   "text": "suu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000157923
+  },
+  {
+   "text": "goi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00015768
+  },
+  {
+   "text": "asu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000157321
+  },
+  {
+   "text": "shie",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000157271
+  },
+  {
+   "text": "soe",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000156665
+  },
+  {
+   "text": "ik",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000155215
+  },
+  {
+   "text": "ata",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000154952
+  },
+  {
+   "text": "ia",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000153253
+  },
+  {
+   "text": "oba",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000152505
+  },
+  {
+   "text": "ryo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000149948
+  },
+  {
+   "text": "ruu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000148353
+  },
+  {
+   "text": "hen",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000147863
+  },
+  {
+   "text": "uzu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00014708
+  },
+  {
+   "text": "yau",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000146662
+  },
+  {
+   "text": "iu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000145578
+  },
+  {
+   "text": "chia",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000145227
+  },
+  {
+   "text": "aji",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000144948
+  },
+  {
+   "text": "iki",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000143714
+  },
+  {
+   "text": "kaa",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000143047
+  },
+  {
+   "text": "ota",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000142647
+  },
+  {
+   "text": "iga",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000142613
+  },
+  {
+   "text": "une",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000140432
+  },
+  {
+   "text": "ochi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000139486
+  },
+  {
+   "text": "chiu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000139143
+  },
+  {
+   "text": "gei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000137804
+  },
+  {
+   "text": "rau",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.00013622
+  },
+  {
+   "text": "nau",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000135664
+  },
+  {
+   "text": "jii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000135608
+  },
+  {
+   "text": "kia",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000134938
+  },
+  {
+   "text": "age",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000134765
+  },
+  {
+   "text": "iyo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000134627
+  },
+  {
+   "text": "jio",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000134398
+  },
+  {
+   "text": "meo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000134055
+  },
+  {
+   "text": "sun",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000133509
+  },
+  {
+   "text": "uba",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000132922
+  },
+  {
+   "text": "dei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000132766
+  },
+  {
+   "text": "is",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000132652
+  },
+  {
+   "text": "koa",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000132097
+  },
+  {
+   "text": "bae",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000131135
+  },
+  {
+   "text": "nui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000130291
+  },
+  {
+   "text": "roo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000130236
+  },
+  {
+   "text": "emi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000129492
+  },
+  {
+   "text": "ooa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000128709
+  },
+  {
+   "text": "wi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000127058
+  },
+  {
+   "text": "maa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000124984
+  },
+  {
+   "text": "eda",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000124329
+  },
+  {
+   "text": "gio",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000123767
+  },
+  {
+   "text": "usa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000123065
+  },
+  {
+   "text": "ron",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000121947
+  },
+  {
+   "text": "hie",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000121466
+  },
+  {
+   "text": "aru",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000121375
+  },
+  {
+   "text": "eki",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000121244
+  },
+  {
+   "text": "una",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000119415
+  },
+  {
+   "text": "ido",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00011903
+  },
+  {
+   "text": "eri",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000114638
+  },
+  {
+   "text": "soi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000114222
+  },
+  {
+   "text": "aze",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000113966
+  },
+  {
+   "text": "pe",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000112653
+  },
+  {
+   "text": "uno",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000112637
+  },
+  {
+   "text": "ui",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.000111625
+  },
+  {
+   "text": "fue",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000111274
+  },
+  {
+   "text": "hae",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000111029
+  },
+  {
+   "text": "taa",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000110866
+  },
+  {
+   "text": "puu",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000109012
+  },
+  {
+   "text": "nea",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000108677
+  },
+  {
+   "text": "hin",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000107657
+  },
+  {
+   "text": "nio",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000106822
+  },
+  {
+   "text": "toa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000106505
+  },
+  {
+   "text": "ogu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000106432
+  },
+  {
+   "text": "zuo",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.00010528
+  },
+  {
+   "text": "iwai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000104611
+  },
+  {
+   "text": "wao",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000104513
+  },
+  {
+   "text": "hiu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.00010257
+  },
+  {
+   "text": "giu",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000101687
+  },
+  {
+   "text": "iro",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000101286
+  },
+  {
+   "text": "saa",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000100985
+  },
+  {
+   "text": "rue",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000100978
+  },
+  {
+   "text": "obi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000100298
+  },
+  {
+   "text": "ip",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000998177
+  },
+  {
+   "text": "uri",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000990486
+  },
+  {
+   "text": "oke",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000977492
+  },
+  {
+   "text": "suo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000976615
+  },
+  {
+   "text": "don",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000974822
+  },
+  {
+   "text": "soo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000973268
+  },
+  {
+   "text": "noa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000962983
+  },
+  {
+   "text": "tsua",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000095571
+  },
+  {
+   "text": "ato",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000948518
+  },
+  {
+   "text": "aso",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000943296
+  },
+  {
+   "text": "oou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000932121
+  },
+  {
+   "text": "bui",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000093154
+  },
+  {
+   "text": "hat",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000930827
+  },
+  {
+   "text": "gii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000927852
+  },
+  {
+   "text": "ubu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000926059
+  },
+  {
+   "text": "hak",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000914404
+  },
+  {
+   "text": "iba",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000908425
+  },
+  {
+   "text": "omi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000901568
+  },
+  {
+   "text": "aza",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000090141
+  },
+  {
+   "text": "sau",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000888416
+  },
+  {
+   "text": "iza",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000883535
+  },
+  {
+   "text": "hii",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000882955
+  },
+  {
+   "text": "oko",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000872177
+  },
+  {
+   "text": "hio",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000871198
+  },
+  {
+   "text": "arai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000865402
+  },
+  {
+   "text": "oe",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000863527
+  },
+  {
+   "text": "wau",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000851909
+  },
+  {
+   "text": "aoi",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000845892
+  },
+  {
+   "text": "oha",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000836326
+  },
+  {
+   "text": "rok",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000823036
+  },
+  {
+   "text": "iei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000820163
+  },
+  {
+   "text": "goo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000813369
+  },
+  {
+   "text": "gui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000811178
+  },
+  {
+   "text": "fa",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000809878
+  },
+  {
+   "text": "oro",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00007942
+  },
+  {
+   "text": "uto",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000789218
+  },
+  {
+   "text": "zei",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000778674
+  },
+  {
+   "text": "naa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000778194
+  },
+  {
+   "text": "uke",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000776224
+  },
+  {
+   "text": "eo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000775246
+  },
+  {
+   "text": "hok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000771344
+  },
+  {
+   "text": "nie",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000767574
+  },
+  {
+   "text": "fui",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000765699
+  },
+  {
+   "text": "wae",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000749201
+  },
+  {
+   "text": "akai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000747989
+  },
+  {
+   "text": "edo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000745854
+  },
+  {
+   "text": "uga",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000745356
+  },
+  {
+   "text": "kya",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000745274
+  },
+  {
+   "text": "hee",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000744636
+  },
+  {
+   "text": "niu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000743064
+  },
+  {
+   "text": "pon",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000742268
+  },
+  {
+   "text": "yoo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000735809
+  },
+  {
+   "text": "kua",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000731882
+  },
+  {
+   "text": "oza",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000730013
+  },
+  {
+   "text": "ako",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000728138
+  },
+  {
+   "text": "byou",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.000072798
+  },
+  {
+   "text": "jiu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000718572
+  },
+  {
+   "text": "imai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000713931
+  },
+  {
+   "text": "obu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000712138
+  },
+  {
+   "text": "oui",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000703728
+  },
+  {
+   "text": "ena",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000701594
+  },
+  {
+   "text": "oa",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000685014
+  },
+  {
+   "text": "ane",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000680531
+  },
+  {
+   "text": "ibu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000679135
+  },
+  {
+   "text": "rae",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000675707
+  },
+  {
+   "text": "nik",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000670328
+  },
+  {
+   "text": "ida",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000669513
+  },
+  {
+   "text": "oji",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000669513
+  },
+  {
+   "text": "keo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000661659
+  },
+  {
+   "text": "raa",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000661179
+  },
+  {
+   "text": "ozu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000657915
+  },
+  {
+   "text": "yan",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000655541
+  },
+  {
+   "text": "ooe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000653829
+  },
+  {
+   "text": "udo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000652933
+  },
+  {
+   "text": "has",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000652693
+  },
+  {
+   "text": "oso",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000652036
+  },
+  {
+   "text": "oma",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000650401
+  },
+  {
+   "text": "uka",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000064737
+  },
+  {
+   "text": "abe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000647212
+  },
+  {
+   "text": "jie",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000646234
+  },
+  {
+   "text": "mui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000645179
+  },
+  {
+   "text": "isu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000643285
+  },
+  {
+   "text": "yue",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000641909
+  },
+  {
+   "text": "pan",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000634635
+  },
+  {
+   "text": "owa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000628839
+  },
+  {
+   "text": "agu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000625411
+  },
+  {
+   "text": "echi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000624912
+  },
+  {
+   "text": "ada",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000623857
+  },
+  {
+   "text": "hoo",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000621325
+  },
+  {
+   "text": "toe",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000614469
+  },
+  {
+   "text": "sua",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000613073
+  },
+  {
+   "text": "nit",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000612758
+  },
+  {
+   "text": "rop",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000606639
+  },
+  {
+   "text": "esa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000604745
+  },
+  {
+   "text": "ira",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000604745
+  },
+  {
+   "text": "chu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000604265
+  },
+  {
+   "text": "odo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000601001
+  },
+  {
+   "text": "ega",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000597812
+  },
+  {
+   "text": "neu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000594283
+  },
+  {
+   "text": "koui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000593645
+  },
+  {
+   "text": "uda",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000592092
+  },
+  {
+   "text": "buo",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000059201
+  },
+  {
+   "text": "nia",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000591114
+  },
+  {
+   "text": "zuu",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000590299
+  },
+  {
+   "text": "bue",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000058956
+  },
+  {
+   "text": "nue",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000586132
+  },
+  {
+   "text": "igu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000585317
+  },
+  {
+   "text": "boi",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000583524
+  },
+  {
+   "text": "eu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000577804
+  },
+  {
+   "text": "ezu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000564412
+  },
+  {
+   "text": "rua",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000563433
+  },
+  {
+   "text": "hyo",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000056164
+  },
+  {
+   "text": "nyu",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000557397
+  },
+  {
+   "text": "bes",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000555686
+  },
+  {
+   "text": "iha",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000554606
+  },
+  {
+   "text": "je",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000554127
+  },
+  {
+   "text": "fun",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000552573
+  },
+  {
+   "text": "iru",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000055102
+  },
+  {
+   "text": "hia",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000547592
+  },
+  {
+   "text": "bii",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000546935
+  },
+  {
+   "text": "iya",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000546278
+  },
+  {
+   "text": "itou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000545881
+  },
+  {
+   "text": "deo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000544403
+  },
+  {
+   "text": "ase",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000541057
+  },
+  {
+   "text": "iho",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000535336
+  },
+  {
+   "text": "reo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000531908
+  },
+  {
+   "text": "rea",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000530772
+  },
+  {
+   "text": "ogo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00005293
+  },
+  {
+   "text": "it",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000529218
+  },
+  {
+   "text": "hyuu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000528562
+  },
+  {
+   "text": "eru",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000526687
+  },
+  {
+   "text": "meu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000519495
+  },
+  {
+   "text": "ano",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000518358
+  },
+  {
+   "text": "ema",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000518358
+  },
+  {
+   "text": "kea",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000518358
+  },
+  {
+   "text": "seo",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000517462
+  },
+  {
+   "text": "nee",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000513535
+  },
+  {
+   "text": "bet",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000513219
+  },
+  {
+   "text": "eba",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000509134
+  },
+  {
+   "text": "iko",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000508395
+  },
+  {
+   "text": "bep",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000506842
+  },
+  {
+   "text": "ryu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000050652
+  },
+  {
+   "text": "ooo",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000488468
+  },
+  {
+   "text": "iji",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000487572
+  },
+  {
+   "text": "biu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000487174
+  },
+  {
+   "text": "joui",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000486278
+  },
+  {
+   "text": "yua",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000485697
+  },
+  {
+   "text": "nis",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000478922
+  },
+  {
+   "text": "okui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000477369
+  },
+  {
+   "text": "roe",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000475733
+  },
+  {
+   "text": "dau",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000473283
+  },
+  {
+   "text": "ti",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000462998
+  },
+  {
+   "text": "ea",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000462342
+  },
+  {
+   "text": "ifu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000460788
+  },
+  {
+   "text": "yun",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000045981
+  },
+  {
+   "text": "ani",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000455567
+  },
+  {
+   "text": "ses",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000453035
+  },
+  {
+   "text": "tsun",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000453035
+  },
+  {
+   "text": "abi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000452378
+  },
+  {
+   "text": "achi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000450983
+  },
+  {
+   "text": "imi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000450086
+  },
+  {
+   "text": "ges",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000445521
+  },
+  {
+   "text": "geo",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000444865
+  },
+  {
+   "text": "yaa",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000444865
+  },
+  {
+   "text": "seu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000444707
+  },
+  {
+   "text": "tes",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000444625
+  },
+  {
+   "text": "eni",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000443968
+  },
+  {
+   "text": "ohi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000043833
+  },
+  {
+   "text": "zoi",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.000043833
+  },
+  {
+   "text": "hao",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000437193
+  },
+  {
+   "text": "teo",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000437193
+  },
+  {
+   "text": "ae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000436455
+  },
+  {
+   "text": "yoe",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000436455
+  },
+  {
+   "text": "hoe",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000432369
+  },
+  {
+   "text": "roa",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000432369
+  },
+  {
+   "text": "ate",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000431315
+  },
+  {
+   "text": "akou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000430261
+  },
+  {
+   "text": "are",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000425834
+  },
+  {
+   "text": "doui",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000425437
+  },
+  {
+   "text": "mea",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000424698
+  },
+  {
+   "text": "eku",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000422406
+  },
+  {
+   "text": "juk",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000041368
+  },
+  {
+   "text": "zua",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000413099
+  },
+  {
+   "text": "eshi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000412443
+  },
+  {
+   "text": "nun",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000409513
+  },
+  {
+   "text": "keu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000404272
+  },
+  {
+   "text": "hoi",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000400686
+  },
+  {
+   "text": "sek",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000400446
+  },
+  {
+   "text": "pin",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000397018
+  },
+  {
+   "text": "kee",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000394726
+  },
+  {
+   "text": "eji",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000392118
+  },
+  {
+   "text": "yoa",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000392036
+  },
+  {
+   "text": "ic",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000391878
+  },
+  {
+   "text": "ehi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000390483
+  },
+  {
+   "text": "jia",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000389586
+  },
+  {
+   "text": "kouu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000389586
+  },
+  {
+   "text": "nip",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000389586
+  },
+  {
+   "text": "era",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000386398
+  },
+  {
+   "text": "aa",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000383626
+  },
+  {
+   "text": "jon",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000383626
+  },
+  {
+   "text": "run",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000383626
+  },
+  {
+   "text": "emu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000038297
+  },
+  {
+   "text": "ot",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000381019
+  },
+  {
+   "text": "bio",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000379781
+  },
+  {
+   "text": "asou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000376933
+  },
+  {
+   "text": "buu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000376933
+  },
+  {
+   "text": "usui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000376933
+  },
+  {
+   "text": "utou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000376037
+  },
+  {
+   "text": "bia",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000374559
+  },
+  {
+   "text": "myuu",
+   "positions": [
+    "start",
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000373663
+  },
+  {
+   "text": "roui",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000373505
+  },
+  {
+   "text": "ofu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000371213
+  },
+  {
+   "text": "asai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000368921
+  },
+  {
+   "text": "tap",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000367627
+  },
+  {
+   "text": "eta",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000367128
+  },
+  {
+   "text": "kuun",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000366888
+  },
+  {
+   "text": "ibi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000363939
+  },
+  {
+   "text": "zao",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000363939
+  },
+  {
+   "text": "inui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000036125
+  },
+  {
+   "text": "osu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000359854
+  },
+  {
+   "text": "one",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000359457
+  },
+  {
+   "text": "amu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000358718
+  },
+  {
+   "text": "imu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000358061
+  },
+  {
+   "text": "toui",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000357821
+  },
+  {
+   "text": "hap",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000356925
+  },
+  {
+   "text": "omu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000356268
+  },
+  {
+   "text": "au",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000346223
+  },
+  {
+   "text": "bya",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000343533
+  },
+  {
+   "text": "aha",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000342876
+  },
+  {
+   "text": "chan",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000342636
+  },
+  {
+   "text": "haa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000341001
+  },
+  {
+   "text": "eto",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000339448
+  },
+  {
+   "text": "eka",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000338791
+  },
+  {
+   "text": "kik",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000338551
+  },
+  {
+   "text": "oru",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000336916
+  },
+  {
+   "text": "ibo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000335205
+  },
+  {
+   "text": "bie",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000332673
+  },
+  {
+   "text": "akao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000330381
+  },
+  {
+   "text": "bao",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000330381
+  },
+  {
+   "text": "jis",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000326056
+  },
+  {
+   "text": "zon",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000326056
+  },
+  {
+   "text": "uku",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000325399
+  },
+  {
+   "text": "aria",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000325159
+  },
+  {
+   "text": "awai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000032271
+  },
+  {
+   "text": "ugui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000032271
+  },
+  {
+   "text": "iue",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000313801
+  },
+  {
+   "text": "tep",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000313403
+  },
+  {
+   "text": "kyu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000312664
+  },
+  {
+   "text": "gaa",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000312008
+  },
+  {
+   "text": "teu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000309318
+  },
+  {
+   "text": "jip",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000307683
+  },
+  {
+   "text": "gie",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000306786
+  },
+  {
+   "text": "mok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000305889
+  },
+  {
+   "text": "bau",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000305233
+  },
+  {
+   "text": "uu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000304494
+  },
+  {
+   "text": "ote",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000030344
+  },
+  {
+   "text": "uro",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000300409
+  },
+  {
+   "text": "tak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000300011
+  },
+  {
+   "text": "shid",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000298376
+  },
+  {
+   "text": "set",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000296823
+  },
+  {
+   "text": "deu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000295427
+  },
+  {
+   "text": "eha",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000294531
+  },
+  {
+   "text": "itoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000290944
+  },
+  {
+   "text": "bus",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000290048
+  },
+  {
+   "text": "kit",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000290048
+  },
+  {
+   "text": "ok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000289151
+  },
+  {
+   "text": "daa",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000287516
+  },
+  {
+   "text": "bok",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000287358
+  },
+  {
+   "text": "sea",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000283431
+  },
+  {
+   "text": "ebo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000283273
+  },
+  {
+   "text": "kat",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000283273
+  },
+  {
+   "text": "obo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000281878
+  },
+  {
+   "text": "igi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000280981
+  },
+  {
+   "text": "itai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000280085
+  },
+  {
+   "text": "esu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000279346
+  },
+  {
+   "text": "amo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000278449
+  },
+  {
+   "text": "yak",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000278449
+  },
+  {
+   "text": "juui",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000276656
+  },
+  {
+   "text": "aii",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.000027576
+  },
+  {
+   "text": "bek",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000275261
+  },
+  {
+   "text": "hyon",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000275021
+  },
+  {
+   "text": "she",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000275021
+  },
+  {
+   "text": "arii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000274364
+  },
+  {
+   "text": "reu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000273468
+  },
+  {
+   "text": "ure",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000272571
+  },
+  {
+   "text": "orii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000271674
+  },
+  {
+   "text": "mik",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000270778
+  },
+  {
+   "text": "igo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000270279
+  },
+  {
+   "text": "ayo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000270039
+  },
+  {
+   "text": "goui",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000269881
+  },
+  {
+   "text": "ree",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000269143
+  },
+  {
+   "text": "inou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000267589
+  },
+  {
+   "text": "ugu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000266693
+  },
+  {
+   "text": "yuo",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000265954
+  },
+  {
+   "text": "oze",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000265796
+  },
+  {
+   "text": "ite",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000265297
+  },
+  {
+   "text": "dae",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000264161
+  },
+  {
+   "text": "egu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000262608
+  },
+  {
+   "text": "ini",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000261869
+  },
+  {
+   "text": "uni",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000261869
+  },
+  {
+   "text": "ago",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000261711
+  },
+  {
+   "text": "aba",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000259918
+  },
+  {
+   "text": "abo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000259918
+  },
+  {
+   "text": "tea",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000259179
+  },
+  {
+   "text": "kuue",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.000025868
+  },
+  {
+   "text": "kak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000025649
+  },
+  {
+   "text": "emo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000255991
+  },
+  {
+   "text": "ashu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000255751
+  },
+  {
+   "text": "es",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000255751
+  },
+  {
+   "text": "gea",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000255751
+  },
+  {
+   "text": "jue",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000255751
+  },
+  {
+   "text": "kyon",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000255751
+  },
+  {
+   "text": "myo",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000254198
+  },
+  {
+   "text": "mee",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000251666
+  },
+  {
+   "text": "che",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000250769
+  },
+  {
+   "text": "rik",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000250769
+  },
+  {
+   "text": "see",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000250769
+  },
+  {
+   "text": "ige",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000250112
+  },
+  {
+   "text": "ute",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000248319
+  },
+  {
+   "text": "byuu",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000247423
+  },
+  {
+   "text": "hac",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000247423
+  },
+  {
+   "text": "hoa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000246684
+  },
+  {
+   "text": "uen",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000243338
+  },
+  {
+   "text": "ahi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000242599
+  },
+  {
+   "text": "hyak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000238116
+  },
+  {
+   "text": "doe",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000236721
+  },
+  {
+   "text": "ade",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000235824
+  },
+  {
+   "text": "ufu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000235824
+  },
+  {
+   "text": "agi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000234928
+  },
+  {
+   "text": "mue",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000234031
+  },
+  {
+   "text": "ris",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000232396
+  },
+  {
+   "text": "ak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000232238
+  },
+  {
+   "text": "aro",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000231499
+  },
+  {
+   "text": "fi",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000231499
+  },
+  {
+   "text": "muu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000231499
+  },
+  {
+   "text": "uya",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000229946
+  },
+  {
+   "text": "mun",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000228311
+  },
+  {
+   "text": "iou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000228153
+  },
+  {
+   "text": "jik",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000228153
+  },
+  {
+   "text": "ube",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000228153
+  },
+  {
+   "text": "kap",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000227256
+  },
+  {
+   "text": "odai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000227256
+  },
+  {
+   "text": "sak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000227256
+  },
+  {
+   "text": "tok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000227256
+  },
+  {
+   "text": "eza",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000226757
+  },
+  {
+   "text": "pai",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000226757
+  },
+  {
+   "text": "rak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000225621
+  },
+  {
+   "text": "asaa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000223329
+  },
+  {
+   "text": "otou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000223171
+  },
+  {
+   "text": "rit",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000222432
+  },
+  {
+   "text": "iai",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000221536
+  },
+  {
+   "text": "jui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000221536
+  },
+  {
+   "text": "ome",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000221536
+  },
+  {
+   "text": "otoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000221536
+  },
+  {
+   "text": "pen",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000221536
+  },
+  {
+   "text": "hot",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000221378
+  },
+  {
+   "text": "op",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000221378
+  },
+  {
+   "text": "oyu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000219743
+  },
+  {
+   "text": "uha",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000215658
+  },
+  {
+   "text": "ship",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000213864
+  },
+  {
+   "text": "geu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000213366
+  },
+  {
+   "text": "fe",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000213126
+  },
+  {
+   "text": "asao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000211572
+  },
+  {
+   "text": "yok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000210676
+  },
+  {
+   "text": "chau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000209779
+  },
+  {
+   "text": "gas",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000209779
+  },
+  {
+   "text": "gouu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000208883
+  },
+  {
+   "text": "ueo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000208384
+  },
+  {
+   "text": "eii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000208144
+  },
+  {
+   "text": "fua",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000208144
+  },
+  {
+   "text": "inai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000207487
+  },
+  {
+   "text": "emon",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000207247
+  },
+  {
+   "text": "ezo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000205694
+  },
+  {
+   "text": "ioo",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000205694
+  },
+  {
+   "text": "asae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000204059
+  },
+  {
+   "text": "ec",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000203901
+  },
+  {
+   "text": "unu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000203901
+  },
+  {
+   "text": "uso",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000203901
+  },
+  {
+   "text": "kis",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000203162
+  },
+  {
+   "text": "soui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000203162
+  },
+  {
+   "text": "afu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000199077
+  },
+  {
+   "text": "eko",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000199077
+  },
+  {
+   "text": "uko",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000199077
+  },
+  {
+   "text": "efu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000198181
+  },
+  {
+   "text": "houi",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000197284
+  },
+  {
+   "text": "zun",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000196388
+  },
+  {
+   "text": "gak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000195491
+  },
+  {
+   "text": "waa",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000194096
+  },
+  {
+   "text": "orio",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000193199
+  },
+  {
+   "text": "zoo",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000193199
+  },
+  {
+   "text": "enou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000192302
+  },
+  {
+   "text": "gia",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000192302
+  },
+  {
+   "text": "arao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000191406
+  },
+  {
+   "text": "okai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000190907
+  },
+  {
+   "text": "kas",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000190509
+  },
+  {
+   "text": "okou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000190509
+  },
+  {
+   "text": "top",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000190509
+  },
+  {
+   "text": "apo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000189771
+  },
+  {
+   "text": "ere",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000189771
+  },
+  {
+   "text": "shui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000189771
+  },
+  {
+   "text": "amai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000189114
+  },
+  {
+   "text": "ose",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000189114
+  },
+  {
+   "text": "byon",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000188874
+  },
+  {
+   "text": "chon",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000188874
+  },
+  {
+   "text": "mid",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000188874
+  },
+  {
+   "text": "shuo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000188874
+  },
+  {
+   "text": "ire",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000188217
+  },
+  {
+   "text": "onu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000188217
+  },
+  {
+   "text": "ozo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000188217
+  },
+  {
+   "text": "douu",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000187321
+  },
+  {
+   "text": "iwao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000186424
+  },
+  {
+   "text": "ogou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000186424
+  },
+  {
+   "text": "akan",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000185528
+  },
+  {
+   "text": "okua",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000185528
+  },
+  {
+   "text": "ikue",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000184789
+  },
+  {
+   "text": "yuui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000184789
+  },
+  {
+   "text": "gee",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000178911
+  },
+  {
+   "text": "jua",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000178911
+  },
+  {
+   "text": "nuu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000178911
+  },
+  {
+   "text": "ikui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000177515
+  },
+  {
+   "text": "urai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000176619
+  },
+  {
+   "text": "ikei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000175722
+  },
+  {
+   "text": "noui",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000173929
+  },
+  {
+   "text": "ruue",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000173929
+  },
+  {
+   "text": "ege",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000173032
+  },
+  {
+   "text": "oyo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000173032
+  },
+  {
+   "text": "utai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000173032
+  },
+  {
+   "text": "beo",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000172136
+  },
+  {
+   "text": "kot",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000172136
+  },
+  {
+   "text": "ugai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000172136
+  },
+  {
+   "text": "mya",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000171637
+  },
+  {
+   "text": "chid",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000170501
+  },
+  {
+   "text": "myon",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000170501
+  },
+  {
+   "text": "pia",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000170501
+  },
+  {
+   "text": "onii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000169844
+  },
+  {
+   "text": "isou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000168947
+  },
+  {
+   "text": "urui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000168947
+  },
+  {
+   "text": "boui",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000167154
+  },
+  {
+   "text": "buk",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000167154
+  },
+  {
+   "text": "okuu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000167154
+  },
+  {
+   "text": "uriu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000167154
+  },
+  {
+   "text": "eie",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000166415
+  },
+  {
+   "text": "gyu",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000166415
+  },
+  {
+   "text": "fut",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000166258
+  },
+  {
+   "text": "irie",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000166258
+  },
+  {
+   "text": "bua",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000165519
+  },
+  {
+   "text": "shai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000165519
+  },
+  {
+   "text": "gue",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000164622
+  },
+  {
+   "text": "ado",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000160537
+  },
+  {
+   "text": "arie",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000160537
+  },
+  {
+   "text": "atou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000160537
+  },
+  {
+   "text": "gek",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000160537
+  },
+  {
+   "text": "mat",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000160537
+  },
+  {
+   "text": "youi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000160537
+  },
+  {
+   "text": "kok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000159641
+  },
+  {
+   "text": "sep",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000158744
+  },
+  {
+   "text": "shan",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000158744
+  },
+  {
+   "text": "ee",
+   "positions": [
+    "start",
+    "end"
+   ],
+   "weight": 0.0000158245
+  },
+  {
+   "text": "ihi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000157349
+  },
+  {
+   "text": "idou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000156452
+  },
+  {
+   "text": "shik",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000155556
+  },
+  {
+   "text": "aoe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000154659
+  },
+  {
+   "text": "isoo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000154659
+  },
+  {
+   "text": "akae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000153762
+  },
+  {
+   "text": "nyoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000153762
+  },
+  {
+   "text": "udou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000153762
+  },
+  {
+   "text": "ore",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000153263
+  },
+  {
+   "text": "kop",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000152866
+  },
+  {
+   "text": "uea",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000152367
+  },
+  {
+   "text": "iio",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000149677
+  },
+  {
+   "text": "omoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000149677
+  },
+  {
+   "text": "iwaa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000148781
+  },
+  {
+   "text": "obe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000148781
+  },
+  {
+   "text": "okiu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000148781
+  },
+  {
+   "text": "map",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000147884
+  },
+  {
+   "text": "nep",
+   "positions": [
+    "start",
+    "mid"
+   ],
+   "weight": 0.0000147884
+  },
+  {
+   "text": "tot",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000147884
+  },
+  {
+   "text": "kut",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000146988
+  },
+  {
+   "text": "guo",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000146249
+  },
+  {
+   "text": "mop",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000146249
+  },
+  {
+   "text": "ry",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000146249
+  },
+  {
+   "text": "tia",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000146249
+  },
+  {
+   "text": "uyo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000014306
+  },
+  {
+   "text": "pyou",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000142164
+  },
+  {
+   "text": "imae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000141267
+  },
+  {
+   "text": "ime",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000141267
+  },
+  {
+   "text": "irei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000141267
+  },
+  {
+   "text": "rip",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000140371
+  },
+  {
+   "text": "ikou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000138079
+  },
+  {
+   "text": "aiu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000136285
+  },
+  {
+   "text": "aja",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000136285
+  },
+  {
+   "text": "anan",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000136285
+  },
+  {
+   "text": "imao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000136285
+  },
+  {
+   "text": "oie",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000136285
+  },
+  {
+   "text": "aio",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000135389
+  },
+  {
+   "text": "enya",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000135389
+  },
+  {
+   "text": "isai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000135389
+  },
+  {
+   "text": "jouu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000135389
+  },
+  {
+   "text": "unai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000135389
+  },
+  {
+   "text": "unan",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000135389
+  },
+  {
+   "text": "iie",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.000013489
+  },
+  {
+   "text": "as",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000134492
+  },
+  {
+   "text": "ayau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000134492
+  },
+  {
+   "text": "si",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000134492
+  },
+  {
+   "text": "sut",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000134492
+  },
+  {
+   "text": "boo",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000133097
+  },
+  {
+   "text": "ego",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00001322
+  },
+  {
+   "text": "oyai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00001322
+  },
+  {
+   "text": "eue",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000131304
+  },
+  {
+   "text": "aou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000130407
+  },
+  {
+   "text": "boe",
+   "positions": [
+    "mid",
+    "end"
+   ],
+   "weight": 0.0000130407
+  },
+  {
+   "text": "mot",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000130407
+  },
+  {
+   "text": "yya",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.0000130407
+  },
+  {
+   "text": "abou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000129511
+  },
+  {
+   "text": "azou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000129511
+  },
+  {
+   "text": "hoc",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000129511
+  },
+  {
+   "text": "idai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000129511
+  },
+  {
+   "text": "umai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000129511
+  },
+  {
+   "text": "urau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000129511
+  },
+  {
+   "text": "ut",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000128614
+  },
+  {
+   "text": "aju",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "ayaa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "dea",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "eme",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "eyu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "kyoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "mua",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "tad",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "tek",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "ugen",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000127875
+  },
+  {
+   "text": "akio",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000122894
+  },
+  {
+   "text": "uyu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000122894
+  },
+  {
+   "text": "iyuu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000121997
+  },
+  {
+   "text": "tet",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000121997
+  },
+  {
+   "text": "doa",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000119705
+  },
+  {
+   "text": "irii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000119705
+  },
+  {
+   "text": "ewa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000118809
+  },
+  {
+   "text": "isoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000118809
+  },
+  {
+   "text": "akiu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117912
+  },
+  {
+   "text": "inae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117912
+  },
+  {
+   "text": "inuo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117912
+  },
+  {
+   "text": "omoe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117912
+  },
+  {
+   "text": "onou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117912
+  },
+  {
+   "text": "rya",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000117912
+  },
+  {
+   "text": "uge",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117912
+  },
+  {
+   "text": "akau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117015
+  },
+  {
+   "text": "amou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117015
+  },
+  {
+   "text": "ijou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117015
+  },
+  {
+   "text": "inao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117015
+  },
+  {
+   "text": "isei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117015
+  },
+  {
+   "text": "isen",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117015
+  },
+  {
+   "text": "mak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117015
+  },
+  {
+   "text": "odou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000117015
+  },
+  {
+   "text": "ese",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000116119
+  },
+  {
+   "text": "ikan",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000116119
+  },
+  {
+   "text": "ikoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000116119
+  },
+  {
+   "text": "iria",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000116119
+  },
+  {
+   "text": "jic",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000116119
+  },
+  {
+   "text": "imau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000114723
+  },
+  {
+   "text": "ariu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000113827
+  },
+  {
+   "text": "iriu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000113827
+  },
+  {
+   "text": "umu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000113827
+  },
+  {
+   "text": "agei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000011293
+  },
+  {
+   "text": "azo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000011293
+  },
+  {
+   "text": "ebu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000011293
+  },
+  {
+   "text": "eoo",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.000011293
+  },
+  {
+   "text": "irio",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000011293
+  },
+  {
+   "text": "touo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000011293
+  },
+  {
+   "text": "anai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000112034
+  },
+  {
+   "text": "eso",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000112034
+  },
+  {
+   "text": "fuk",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000112034
+  },
+  {
+   "text": "gouo",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000112034
+  },
+  {
+   "text": "inoo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000112034
+  },
+  {
+   "text": "ude",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000112034
+  },
+  {
+   "text": "ogai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000111137
+  },
+  {
+   "text": "onoe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000111137
+  },
+  {
+   "text": "rouu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000111137
+  },
+  {
+   "text": "os",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000110241
+  },
+  {
+   "text": "zoui",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000110241
+  },
+  {
+   "text": "akaa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000010452
+  },
+  {
+   "text": "api",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000010452
+  },
+  {
+   "text": "fuo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000010452
+  },
+  {
+   "text": "tas",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000010452
+  },
+  {
+   "text": "utau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000010452
+  },
+  {
+   "text": "awo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000103624
+  },
+  {
+   "text": "eho",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000103624
+  },
+  {
+   "text": "gep",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000103624
+  },
+  {
+   "text": "kim",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000103624
+  },
+  {
+   "text": "kip",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000103624
+  },
+  {
+   "text": "ryok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000103624
+  },
+  {
+   "text": "tos",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000103624
+  },
+  {
+   "text": "akii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000100435
+  },
+  {
+   "text": "hau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000100435
+  },
+  {
+   "text": "ineo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000100435
+  },
+  {
+   "text": "touu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000100435
+  },
+  {
+   "text": "uneo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000100435
+  },
+  {
+   "text": "edai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "ero",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "ijuu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "inoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "iwae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "iwau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "okae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "otoe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "souu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "uhi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "umio",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "utao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000995386
+  },
+  {
+   "text": "aho",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "anei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "asei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "asho",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "bak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "dok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "ekou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "enu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "eyo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "goun",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "ihe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "kes",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "nic",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "osae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "ukon",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "zuue",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.0000098642
+  },
+  {
+   "text": "arae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000977455
+  },
+  {
+   "text": "his",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000977455
+  },
+  {
+   "text": "rep",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000977455
+  },
+  {
+   "text": "suk",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000977455
+  },
+  {
+   "text": "wak",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000977455
+  },
+  {
+   "text": "ueu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000954535
+  },
+  {
+   "text": "ugo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000954535
+  },
+  {
+   "text": "uze",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000954535
+  },
+  {
+   "text": "arau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000945569
+  },
+  {
+   "text": "asau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000945569
+  },
+  {
+   "text": "ayao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000945569
+  },
+  {
+   "text": "ikeo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000945569
+  },
+  {
+   "text": "imou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000945569
+  },
+  {
+   "text": "izui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000945569
+  },
+  {
+   "text": "onoo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000945569
+  },
+  {
+   "text": "umo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000945569
+  },
+  {
+   "text": "beu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "ebe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "edou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "enoo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "ikeu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "inan",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "izai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "ize",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "ocha",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "oho",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "onoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "osha",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "ozou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "sas",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "urao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000936604
+  },
+  {
+   "text": "agui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000927638
+  },
+  {
+   "text": "ap",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000927638
+  },
+  {
+   "text": "bouu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000927638
+  },
+  {
+   "text": "egi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000927638
+  },
+  {
+   "text": "iken",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000927638
+  },
+  {
+   "text": "omae",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000927638
+  },
+  {
+   "text": "shit",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000927638
+  },
+  {
+   "text": "uwai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000927638
+  },
+  {
+   "text": "hos",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000918672
+  },
+  {
+   "text": "irou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000918672
+  },
+  {
+   "text": "nek",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000918672
+  },
+  {
+   "text": "chok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000802686
+  },
+  {
+   "text": "amia",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000079372
+  },
+  {
+   "text": "baa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000079372
+  },
+  {
+   "text": "chik",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.0000079372
+  },
+  {
+   "text": "akei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000007708
+  },
+  {
+   "text": "amau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000007708
+  },
+  {
+   "text": "oue",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.000007708
+  },
+  {
+   "text": "atai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000761835
+  },
+  {
+   "text": "enai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000761835
+  },
+  {
+   "text": "inei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000761835
+  },
+  {
+   "text": "ogiu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000761835
+  },
+  {
+   "text": "okau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000761835
+  },
+  {
+   "text": "ua",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000761835
+  },
+  {
+   "text": "ubui",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000761835
+  },
+  {
+   "text": "ukii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000761835
+  },
+  {
+   "text": "anya",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000752869
+  },
+  {
+   "text": "idei",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000752869
+  },
+  {
+   "text": "imoo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000752869
+  },
+  {
+   "text": "ogoo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000752869
+  },
+  {
+   "text": "okie",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000752869
+  },
+  {
+   "text": "okii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000752869
+  },
+  {
+   "text": "okuo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000752869
+  },
+  {
+   "text": "azai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000743904
+  },
+  {
+   "text": "iden",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000743904
+  },
+  {
+   "text": "noua",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000743904
+  },
+  {
+   "text": "ouu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000743904
+  },
+  {
+   "text": "sat",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000743904
+  },
+  {
+   "text": "tat",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000743904
+  },
+  {
+   "text": "umaa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000743904
+  },
+  {
+   "text": "eai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000734938
+  },
+  {
+   "text": "osai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000734938
+  },
+  {
+   "text": "osho",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000734938
+  },
+  {
+   "text": "poui",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000734938
+  },
+  {
+   "text": "sok",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000734938
+  },
+  {
+   "text": "tung",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.00000734938
+  },
+  {
+   "text": "akuu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000005781
+  },
+  {
+   "text": "araa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000005781
+  },
+  {
+   "text": "ebii",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000005781
+  },
+  {
+   "text": "irai",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000005781
+  },
+  {
+   "text": "suue",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.000005781
+  },
+  {
+   "text": "ujio",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000005781
+  },
+  {
+   "text": "umou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000005781
+  },
+  {
+   "text": "uoo",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.000005781
+  },
+  {
+   "text": "imaa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "ode",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "okeu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "okue",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "ora",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "umao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "uoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "uza",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "zaa",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000569135
+  },
+  {
+   "text": "adou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "asan",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "ibe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "ibou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "igou",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "imoa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "itao",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "iyoi",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "okia",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "onya",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "oriu",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000560169
+  },
+  {
+   "text": "akin",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "anaa",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "at",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "atoe",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "but",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "chow",
+   "positions": [
+    "end"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "diu",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "esan",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "ikau",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "kus",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "mek",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "mut",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "ob",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "pouo",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "yop",
+   "positions": [
+    "start"
+   ],
+   "weight": 0.00000551203
+  },
+  {
+   "text": "zau",
+   "positions": [
+    "mid"
+   ],
+   "weight": 0.00000551203
+  }
+ ],
+ "triples": {
+  "^aa": 10.664,
+  "^ab": 126.157,
+  "^ac": 21.377,
+  "^ad": 41.091,
+  "^ae": 19.48,
+  "^af": 8.638,
+  "^ag": 159.216,
+  "^ah": 30.042,
+  "^ai": 375.021,
+  "^aj": 64.835,
+  "^ak": 894.79,
+  "^am": 419.292,
+  "^an": 391.955,
+  "^ao": 257.658,
+  "^ap": 16.88,
+  "^ar": 678.142,
+  "^as": 723.266,
+  "^at": 268.277,
+  "^au": 10.818,
+  "^aw": 141.72,
+  "^ay": 229.492,
+  "^az": 179.376,
+  "^ba": 447.001,
+  "^be": 219.428,
+  "^bi": 305.145,
+  "^bo": 291.357,
+  "^br": 0.657,
+  "^bu": 350.54,
+  "^by": 43.05,
+  "^ca": 3.525,
+  "^ch": 1962.577,
+  "^cl": 1.523,
+  "^da": 705.742,
+  "^de": 307.756,
+  "^di": 9.193,
+  "^dj": 0.657,
+  "^do": 640.368,
+  "^dp": 0.657,
+  "^du": 0.689,
+  "^dy": 0.657,
+  "^dz": 2.837,
+  "^ea": 10.098,
+  "^eb": 135.96,
+  "^ec": 33.147,
+  "^ed": 80.655,
+  "^ee": 4.424,
+  "^ef": 7.74,
+  "^eg": 52.237,
+  "^eh": 34.101,
+  "^ei": 309.841,
+  "^ej": 16.194,
+  "^ek": 96.12,
+  "^em": 104.076,
+  "^en": 386.4,
+  "^eo": 8.816,
+  "^ep": 1.523,
+  "^er": 105.637,
+  "^es": 73.616,
+  "^et": 121.636,
+  "^eu": 7.95,
+  "^ew": 5.592,
+  "^ey": 10.997,
+  "^ez": 41.155,
+  "^fa": 7.617,
+  "^fe": 4.57,
+  "^fi": 3.703,
+  "^fo": 1.313,
+  "^fr": 0.657,
+  "^fu": 2529.614,
+  "^ga": 381.921,
+  "^ge": 374.796,
+  "^gi": 259.417,
+  "^go": 893.964,
+  "^gu": 167.843,
+  "^gy": 204.797,
+  "^ha": 3316.201,
+  "^he": 383.053,
+  "^hi": 2838.056,
+  "^hn": 0.657,
+  "^ho": 1764.911,
+  "^hs": 0.689,
+  "^hu": 1.345,
+  "^hy": 225.683,
+  "^ia": 15.211,
+  "^ib": 88.007,
+  "^ic": 485.001,
+  "^id": 167.097,
+  "^ie": 150.687,
+  "^if": 17.125,
+  "^ig": 109.501,
+  "^ih": 56.409,
+  "^ii": 180.955,
+  "^ij": 30.903,
+  "^ik": 650.408,
+  "^il": 0.657,
+  "^im": 380.766,
+  "^in": 665.342,
+  "^io": 75.034,
+  "^ip": 35.707,
+  "^ir": 273.608,
+  "^is": 837.183,
+  "^it": 441.511,
+  "^iu": 13.089,
+  "^iw": 462.676,
+  "^iy": 79.917,
+  "^iz": 217.075,
+  "^ja": 102.868,
+  "^jc": 0.657,
+  "^je": 10.664,
+  "^ji": 742.55,
+  "^jo": 460.233,
+  "^ju": 559.733,
+  "^ka": 7125.475,
+  "^ke": 797.985,
+  "^ki": 3166.249,
+  "^ko": 3989.001,
+  "^kr": 1.523,
+  "^ku": 2792.284,
+  "^kw": 1.345,
+  "^ky": 585.489,
+  "^li": 2.212,
+  "^lo": 1.313,
+  "^ma": 3271.986,
+  "^me": 579.956,
+  "^mi": 3687.326,
+  "^mo": 1778.2,
+  "^mu": 1134.264,
+  "^my": 173.628,
+  "^na": 3518.801,
+  "^ne": 439.057,
+  "^ni": 1682.385,
+  "^nj": 0.657,
+  "^no": 1306.495,
+  "^nu": 365.526,
+  "^ny": 79.309,
+  "^oa": 13.81,
+  "^ob": 136.276,
+  "^oc": 63.776,
+  "^od": 124.266,
+  "^oe": 9.71,
+  "^of": 14.58,
+  "^og": 243.567,
+  "^oh": 50.217,
+  "^oi": 150.925,
+  "^oj": 29.009,
+  "^ok": 884.517,
+  "^om": 173.227,
+  "^on": 435.651,
+  "^oo": 1795.394,
+  "^op": 10.124,
+  "^or": 212.053,
+  "^os": 335.134,
+  "^ot": 351.9,
+  "^ou": 327.895,
+  "^ow": 23.131,
+  "^oy": 91.626,
+  "^oz": 71.933,
+  "^pa": 41.359,
+  "^pe": 13.541,
+  "^pi": 34.212,
+  "^po": 54.125,
+  "^pr": 0.657,
+  "^pu": 22.017,
+  "^py": 8.306,
+  "^qi": 1.97,
+  "^qu": 0.657,
+  "^ra": 468.146,
+  "^re": 439.035,
+  "^ri": 849.023,
+  "^ro": 439.737,
+  "^ru": 309.122,
+  "^ry": 628.87,
+  "^sa": 3747.857,
+  "^se": 1771.322,
+  "^sh": 5625.408,
+  "^si": 1.313,
+  "^so": 1290.176,
+  "^su": 1948.794,
+  "^sz": 1.313,
+  "^ta": 4493.003,
+  "^te": 1139.612,
+  "^th": 0.657,
+  "^ti": 14.367,
+  "^to": 3627.774,
+  "^ts": 1934.872,
+  "^tt": 0.689,
+  "^tu": 1.313,
+  "^tw": 1.523,
+  "^ua": 2.723,
+  "^ub": 97.875,
+  "^uc": 242.442,
+  "^ud": 58.421,
+  "^ue": 356.555,
+  "^uf": 9.952,
+  "^ug": 71.79,
+  "^uh": 20.228,
+  "^ui": 39.238,
+  "^uj": 83.629,
+  "^uk": 160.482,
+  "^um": 421.906,
+  "^un": 267.352,
+  "^uo": 76.89,
+  "^up": 0.689,
+  "^ur": 356.951,
+  "^us": 369.329,
+  "^ut": 284.677,
+  "^uu": 10.883,
+  "^uw": 80.101,
+  "^uy": 19.936,
+  "^uz": 68.684,
+  "^vi": 1.313,
+  "^wa": 1045.984,
+  "^we": 19.804,
+  "^wh": 0.657,
+  "^wi": 20.347,
+  "^wo": 44.179,
+  "^xa": 0.657,
+  "^xu": 0.689,
+  "^ya": 2323.814,
+  "^yo": 1898.846,
+  "^yu": 1560.944,
+  "^za": 139.946,
+  "^ze": 298.003,
+  "^zo": 55.818,
+  "^zu": 105.459,
+  "aa$": 38.596,
+  "aaa": 1.523,
+  "aab": 2.18,
+  "aac": 3.736,
+  "aad": 2.002,
+  "aag": 7.53,
+  "aai": 34.784,
+  "aaj": 5.414,
+  "aak": 89.19,
+  "aam": 23.014,
+  "aan": 38.479,
+  "aao": 6.777,
+  "aap": 1.523,
+  "aar": 54.127,
+  "aas": 34.834,
+  "aat": 24.054,
+  "aaw": 2.627,
+  "aay": 15.891,
+  "aaz": 10.941,
+  "aba": 853.754,
+  "abb": 2.627,
+  "abe": 432.611,
+  "abi": 211.221,
+  "abo": 159.527,
+  "abu": 716.546,
+  "aby": 4.15,
+  "acc": 14.995,
+  "ach": 2372.392,
+  "ada": 1879.823,
+  "add": 2.627,
+  "ade": 200.21,
+  "adi": 23.85,
+  "ado": 709.95,
+  "adu": 0.657,
+  "ady": 0.657,
+  "adz": 7.407,
+  "ae$": 745.692,
+  "aea": 7.53,
+  "aeb": 39.594,
+  "aec": 23.736,
+  "aed": 110.316,
+  "aee": 2.066,
+  "aef": 4.036,
+  "aeg": 66.87,
+  "aeh": 42.422,
+  "aei": 36.03,
+  "aej": 17.481,
+  "aek": 75.084,
+  "aem": 169.513,
+  "aen": 97.309,
+  "aeo": 10.316,
+  "aep": 0.657,
+  "aer": 39.921,
+  "aes": 61.312,
+  "aet": 43.924,
+  "aeu": 9.66,
+  "aew": 4.661,
+  "aey": 23.113,
+  "aez": 36.138,
+  "afa": 1.523,
+  "afe": 3.047,
+  "afu": 316.492,
+  "aga": 2491.377,
+  "age": 461.843,
+  "agg": 0.657,
+  "agi": 918.331,
+  "ago": 693.649,
+  "agu": 478.758,
+  "agy": 23.155,
+  "aha": 937.044,
+  "ahe": 92.289,
+  "ahi": 527.36,
+  "aho": 394.226,
+  "ahy": 5.738,
+  "ai$": 2510.114,
+  "aia": 41.832,
+  "aib": 163.324,
+  "aic": 287.821,
+  "aid": 296.148,
+  "aie": 84.28,
+  "aif": 35.441,
+  "aig": 303.188,
+  "aih": 167.745,
+  "aii": 85.627,
+  "aij": 186.161,
+  "aik": 686.138,
+  "ail": 0.657,
+  "aim": 227.631,
+  "ain": 300.402,
+  "aio": 75.395,
+  "aip": 1.523,
+  "air": 393.241,
+  "ais": 545.472,
+  "ait": 346.666,
+  "aiu": 40.732,
+  "aiw": 84.287,
+  "aiy": 113.389,
+  "aiz": 249.017,
+  "aja": 14.726,
+  "aji": 930.363,
+  "ajo": 107.29,
+  "aju": 82.279,
+  "aka": 5333.904,
+  "ake": 1581.403,
+  "aki": 3865.321,
+  "akk": 123.147,
+  "ako": 1417.381,
+  "aku": 2936.664,
+  "aky": 56.448,
+  "ala": 0.657,
+  "alh": 0.657,
+  "ali": 0.657,
+  "aly": 0.657,
+  "am$": 1.345,
+  "ama": 4408.394,
+  "amb": 1.313,
+  "ame": 809.228,
+  "ami": 3754.78,
+  "amm": 0.689,
+  "amo": 660.843,
+  "amu": 424.304,
+  "amy": 26.861,
+  "an$": 1648.958,
+  "ana": 2518.162,
+  "anb": 237.248,
+  "anc": 120.538,
+  "and": 283.541,
+  "ane": 1356.146,
+  "anf": 12.949,
+  "ang": 262.466,
+  "anh": 28.743,
+  "ani": 1920.046,
+  "anj": 326.223,
+  "ank": 283.328,
+  "anm": 178.848,
+  "ann": 284.584,
+  "ano": 1788.895,
+  "anp": 98.943,
+  "anr": 129.467,
+  "ans": 360.094,
+  "ant": 157.5,
+  "anu": 192.934,
+  "anw": 12.222,
+  "any": 132.487,
+  "anz": 207.59,
+  "ao$": 508.092,
+  "aoa": 6.636,
+  "aob": 36.411,
+  "aoc": 23.628,
+  "aod": 30.769,
+  "aoe": 17.595,
+  "aof": 2.212,
+  "aog": 52.555,
+  "aoh": 41.418,
+  "aoi": 92.106,
+  "aoj": 14.823,
+  "aok": 347.443,
+  "aom": 88.571,
+  "aon": 123.246,
+  "aoo": 80.217,
+  "aor": 72.129,
+  "aos": 85.144,
+  "aot": 84.728,
+  "aou": 63.653,
+  "aow": 3.525,
+  "aoy": 54.796,
+  "aoz": 27.363,
+  "apa": 12.803,
+  "ape": 6.855,
+  "api": 14.221,
+  "apo": 14.075,
+  "app": 55.611,
+  "apu": 6.75,
+  "ar$": 0.657,
+  "ara": 3108.478,
+  "arc": 0.657,
+  "are": 265.061,
+  "arg": 0.657,
+  "ari": 2061.829,
+  "arl": 1.523,
+  "aro": 671.329,
+  "art": 0.657,
+  "aru": 1837.45,
+  "ary": 49.329,
+  "as$": 1.313,
+  "asa": 2509.146,
+  "ase": 665.331,
+  "ash": 2777.086,
+  "aso": 289.07,
+  "ass": 62.37,
+  "asu": 1470.626,
+  "ata": 3203.724,
+  "ate": 630.273,
+  "ati": 3.047,
+  "ato": 1478.487,
+  "atr": 1.523,
+  "ats": 2613.44,
+  "att": 65.648,
+  "atu": 0.657,
+  "au$": 80.019,
+  "aub": 3.315,
+  "auc": 144.243,
+  "aud": 7.497,
+  "aue": 75.174,
+  "auf": 1.313,
+  "aug": 2.723,
+  "auh": 0.689,
+  "aui": 2.837,
+  "auj": 16.214,
+  "auk": 17.003,
+  "aum": 60.847,
+  "aun": 18.17,
+  "auo": 5.285,
+  "aur": 184.016,
+  "aus": 41.76,
+  "aut": 23.391,
+  "auw": 4.15,
+  "auy": 4.246,
+  "auz": 4.068,
+  "ava": 0.657,
+  "awa": 6108.449,
+  "awe": 48.571,
+  "awi": 3.047,
+  "awo": 59.536,
+  "awu": 0.689,
+  "aya": 1803.547,
+  "ayo": 403.513,
+  "ayu": 463.891,
+  "ayy": 0.657,
+  "aza": 693.955,
+  "aze": 258.402,
+  "azi": 0.657,
+  "azo": 185.387,
+  "azu": 958.423,
+  "azz": 0.657,
+  "ba$": 761.714,
+  "baa": 4.214,
+  "bab": 88.335,
+  "bac": 55.308,
+  "bad": 40.619,
+  "bae": 48.181,
+  "baf": 4.214,
+  "bag": 77.056,
+  "bah": 25.115,
+  "bai": 178.146,
+  "baj": 35.153,
+  "bak": 163.84,
+  "bal": 0.657,
+  "bam": 82.554,
+  "ban": 432.928,
+  "bao": 13.121,
+  "bap": 0.657,
+  "bar": 671.926,
+  "bas": 562.62,
+  "bat": 312.219,
+  "bau": 12.943,
+  "baw": 7.448,
+  "bay": 116.247,
+  "baz": 38.217,
+  "bba": 4.629,
+  "bbe": 3.283,
+  "bbo": 0.689,
+  "be$": 612.496,
+  "bea": 3.557,
+  "beb": 6.184,
+  "bec": 27.116,
+  "bed": 15.231,
+  "bee": 100.899,
+  "bef": 8.633,
+  "beg": 35.06,
+  "beh": 9.532,
+  "bei": 75.173,
+  "bej": 3.347,
+  "bek": 37.808,
+  "bel": 0.657,
+  "bem": 17.362,
+  "ben": 131.821,
+  "beo": 10.092,
+  "bep": 18.114,
+  "ber": 35.076,
+  "bes": 49.827,
+  "bet": 161.468,
+  "beu": 4.661,
+  "bew": 2.002,
+  "bey": 33.43,
+  "bez": 11.259,
+  "bi$": 274.715,
+  "bia": 19.48,
+  "bib": 24.678,
+  "bic": 11.227,
+  "bid": 20.715,
+  "bie": 19.177,
+  "bif": 10.608,
+  "big": 39.116,
+  "bih": 29.595,
+  "bii": 24.993,
+  "bij": 23.747,
+  "bik": 131.578,
+  "bim": 24.765,
+  "bin": 119.821,
+  "bio": 15.543,
+  "bir": 138.387,
+  "bis": 147.752,
+  "bit": 84.172,
+  "biu": 17.412,
+  "biw": 30.501,
+  "biy": 42.953,
+  "biz": 27.377,
+  "bo$": 482.344,
+  "boa": 2.002,
+  "bob": 1.345,
+  "boc": 14.338,
+  "bod": 18.196,
+  "boe": 7.287,
+  "bof": 3.493,
+  "bog": 31.408,
+  "boh": 12.076,
+  "boi": 21.544,
+  "boj": 10.877,
+  "bok": 189.609,
+  "bom": 27.556,
+  "bon": 127.669,
+  "boo": 4.757,
+  "bor": 241.437,
+  "bos": 94.981,
+  "bot": 51.078,
+  "bou": 427.601,
+  "bow": 2.034,
+  "boy": 15.392,
+  "boz": 12.044,
+  "bra": 0.657,
+  "bu$": 536.02,
+  "bua": 9.231,
+  "bub": 7.255,
+  "buc": 176.696,
+  "bud": 27.039,
+  "bue": 26.152,
+  "buf": 5.802,
+  "bug": 37.943,
+  "buh": 46.945,
+  "bui": 37.393,
+  "buj": 23.575,
+  "buk": 246.757,
+  "bum": 92.718,
+  "bun": 399.631,
+  "buo": 26.175,
+  "bur": 293.056,
+  "bus": 197.57,
+  "but": 202.335,
+  "buu": 14.16,
+  "buw": 2.002,
+  "buy": 50.482,
+  "buz": 30.538,
+  "by$": 1.523,
+  "bya": 17.505,
+  "byo": 34.948,
+  "byu": 8.843,
+  "ca$": 1.313,
+  "caa": 1.523,
+  "cag": 0.657,
+  "cai": 0.689,
+  "can": 1.313,
+  "car": 1.523,
+  "cch": 76.043,
+  "ce$": 0.657,
+  "cga": 0.657,
+  "cha": 202.862,
+  "che": 13.533,
+  "chi": 8441.114,
+  "cho": 2498.273,
+  "chu": 343.738,
+  "chw": 0.657,
+  "cle": 1.523,
+  "cti": 0.657,
+  "cy$": 1.523,
+  "da$": 2109.28,
+  "daa": 13.769,
+  "dab": 58.751,
+  "dac": 151.926,
+  "dad": 32.515,
+  "dae": 10.098,
+  "daf": 8.784,
+  "dag": 141.075,
+  "dah": 77.303,
+  "dai": 1347.812,
+  "daj": 26.114,
+  "dak": 511.402,
+  "dam": 227.213,
+  "dan": 1083.857,
+  "dao": 78.474,
+  "dap": 1.377,
+  "dar": 82.702,
+  "das": 136.839,
+  "dat": 297.838,
+  "dau": 24.299,
+  "daw": 39.148,
+  "day": 123.673,
+  "daz": 30.985,
+  "dda": 2.627,
+  "dde": 1.313,
+  "ddo": 0.657,
+  "de$": 433.722,
+  "dea": 14.694,
+  "deb": 30.985,
+  "dec": 16.901,
+  "ded": 12.14,
+  "dee": 3.736,
+  "def": 6.572,
+  "deg": 51.703,
+  "deh": 36.678,
+  "dei": 52.175,
+  "dej": 16.436,
+  "dek": 85.975,
+  "dem": 72.79,
+  "den": 408.421,
+  "deo": 23.703,
+  "der": 143.751,
+  "des": 62.871,
+  "det": 59.118,
+  "deu": 14.595,
+  "dew": 18.599,
+  "dey": 42.743,
+  "dez": 22.781,
+  "di$": 36.983,
+  "dia": 3.047,
+  "dib": 1.97,
+  "dic": 1.97,
+  "did": 2.627,
+  "dig": 11.163,
+  "dii": 0.657,
+  "dik": 5.253,
+  "dim": 3.283,
+  "din": 3.283,
+  "dio": 0.657,
+  "dir": 1.313,
+  "dis": 1.97,
+  "dit": 3.94,
+  "diu": 1.97,
+  "diw": 1.313,
+  "diy": 2.627,
+  "diz": 1.97,
+  "dja": 0.657,
+  "dji": 3.047,
+  "do$": 741.741,
+  "doa": 10.877,
+  "dob": 41.5,
+  "doc": 32.337,
+  "dod": 31.872,
+  "doe": 9.117,
+  "dof": 7.74,
+  "dog": 83.625,
+  "doh": 43.107,
+  "doi": 113.015,
+  "doj": 17.061,
+  "dok": 159.259,
+  "dol": 1.523,
+  "dom": 201.118,
+  "don": 174.795,
+  "doo": 85.849,
+  "dop": 3.525,
+  "dor": 181.487,
+  "dos": 61.572,
+  "dot": 55.694,
+  "dou": 1219.562,
+  "dow": 9.386,
+  "doy": 45.04,
+  "doz": 12.701,
+  "dpr": 0.657,
+  "du$": 1.313,
+  "dut": 0.689,
+  "dy$": 1.523,
+  "dyo": 0.657,
+  "dyu": 2.837,
+  "dza": 4.15,
+  "dzo": 0.689,
+  "dzu": 39.285,
+  "ea$": 26.587,
+  "eag": 3.972,
+  "eai": 27.778,
+  "eaj": 1.377,
+  "eak": 56.206,
+  "eam": 4.214,
+  "ean": 16.378,
+  "eao": 2.002,
+  "ear": 32.66,
+  "eas": 4.725,
+  "eat": 17.779,
+  "eau": 1.523,
+  "eaw": 0.689,
+  "eay": 4.57,
+  "eaz": 0.689,
+  "eba": 238.734,
+  "ebe": 41.821,
+  "ebi": 185.607,
+  "ebo": 66,
+  "ebu": 82.585,
+  "eby": 0.657,
+  "ecc": 18.042,
+  "ech": 355.489,
+  "eda": 647.629,
+  "ede": 42.961,
+  "edi": 1.97,
+  "edo": 184.245,
+  "ee$": 146.192,
+  "eeb": 2.659,
+  "eec": 1.313,
+  "eed": 14.002,
+  "eeg": 2.659,
+  "eei": 14.043,
+  "eej": 1.313,
+  "eek": 11.799,
+  "eem": 7.617,
+  "een": 14.426,
+  "eer": 4.57,
+  "ees": 4.36,
+  "eet": 5.017,
+  "eeu": 0.657,
+  "eez": 2.659,
+  "eff": 0.689,
+  "efu": 138.139,
+  "ega": 645.87,
+  "ege": 14.881,
+  "egi": 108.71,
+  "ego": 128.306,
+  "egu": 153.018,
+  "egy": 6.33,
+  "eh$": 0.657,
+  "eha": 318.172,
+  "ehe": 17.117,
+  "ehh": 1.523,
+  "ehi": 256.363,
+  "eho": 81.296,
+  "ehy": 2.869,
+  "ei$": 1639.19,
+  "eia": 33.673,
+  "eib": 90.422,
+  "eic": 130.44,
+  "eid": 97.099,
+  "eie": 68.29,
+  "eif": 32.747,
+  "eig": 157.417,
+  "eih": 104.24,
+  "eii": 56.524,
+  "eij": 210.27,
+  "eik": 256.112,
+  "eim": 112.712,
+  "ein": 126.645,
+  "eio": 25.997,
+  "eir": 149.72,
+  "eis": 411.247,
+  "eit": 157.168,
+  "eiu": 26.946,
+  "eiw": 65.114,
+  "eiy": 69.677,
+  "eiz": 98.671,
+  "eja": 4.004,
+  "eji": 261.994,
+  "ejj": 0.657,
+  "ejo": 55.354,
+  "eju": 22.554,
+  "eka": 381.823,
+  "eke": 18.763,
+  "eki": 1013.955,
+  "ekk": 49.006,
+  "eko": 432.969,
+  "eku": 199.018,
+  "eky": 8.314,
+  "elg": 0.657,
+  "elo": 1.523,
+  "ema": 378.452,
+  "eme": 39.591,
+  "emi": 409.176,
+  "emo": 511.384,
+  "emu": 169.099,
+  "emy": 8.747,
+  "en$": 1585.676,
+  "ena": 393.811,
+  "enb": 186.567,
+  "enc": 91.963,
+  "end": 171.771,
+  "ene": 92.332,
+  "enf": 7.804,
+  "eng": 223.491,
+  "enh": 38.794,
+  "eni": 205.25,
+  "enj": 352.04,
+  "enk": 222.742,
+  "enm": 167.008,
+  "enn": 184.011,
+  "eno": 765.399,
+  "enp": 103.919,
+  "enr": 125.795,
+  "ens": 296.39,
+  "ent": 168.736,
+  "enu": 75.7,
+  "enw": 10.672,
+  "eny": 105.308,
+  "enz": 146.636,
+  "eo$": 118.11,
+  "eob": 1.313,
+  "eoc": 1.97,
+  "eod": 5.446,
+  "eog": 3.315,
+  "eoh": 0.657,
+  "eoi": 8.665,
+  "eoj": 0.657,
+  "eok": 91.088,
+  "eom": 17.957,
+  "eon": 24.103,
+  "eoo": 15.36,
+  "eop": 1.523,
+  "eor": 16.077,
+  "eos": 1.97,
+  "eot": 22.25,
+  "eou": 4.246,
+  "eoy": 3.315,
+  "eoz": 1.97,
+  "epa": 2.869,
+  "epe": 0.689,
+  "epi": 1.523,
+  "epo": 1.523,
+  "epp": 48.128,
+  "epu": 2.212,
+  "era": 500.686,
+  "ere": 53.296,
+  "eri": 335.322,
+  "erl": 2.18,
+  "ero": 77.531,
+  "err": 6.094,
+  "eru": 367.252,
+  "ery": 15.876,
+  "esa": 405.322,
+  "ese": 61.195,
+  "esh": 418.678,
+  "eso": 48.156,
+  "ess": 81.188,
+  "esu": 153.028,
+  "eta": 505.216,
+  "ete": 29.085,
+  "eti": 1.523,
+  "etn": 0.657,
+  "eto": 378.557,
+  "ets": 977.884,
+  "ett": 39.737,
+  "eu$": 18.5,
+  "eub": 1.97,
+  "euc": 39.707,
+  "eud": 4.1,
+  "eue": 19.716,
+  "eui": 0.689,
+  "euj": 7.804,
+  "euk": 7.95,
+  "eum": 13.646,
+  "eun": 9.327,
+  "eur": 49.572,
+  "eus": 3.972,
+  "eut": 0.689,
+  "euw": 0.657,
+  "ew$": 1.523,
+  "ewa": 90.726,
+  "ewe": 4.57,
+  "ewi": 3.736,
+  "ewo": 16.758,
+  "exa": 0.657,
+  "ey$": 0.657,
+  "eya": 433.4,
+  "eyo": 144.256,
+  "eyu": 69.464,
+  "eyy": 0.689,
+  "eza": 264.608,
+  "eze": 15.844,
+  "ezo": 88.979,
+  "ezu": 181.705,
+  "fa$": 22.851,
+  "faf": 1.523,
+  "fah": 1.523,
+  "fam": 1.523,
+  "fan": 4.57,
+  "far": 1.523,
+  "fe$": 4.57,
+  "fei": 3.047,
+  "fer": 1.523,
+  "fes": 1.523,
+  "ffe": 1.523,
+  "ffu": 0.689,
+  "fi$": 6.094,
+  "fif": 1.523,
+  "fio": 1.523,
+  "fir": 0.657,
+  "fon": 3.047,
+  "foo": 0.657,
+  "for": 0.657,
+  "fra": 0.657,
+  "fu$": 159.741,
+  "fua": 11.863,
+  "fub": 22.644,
+  "fuc": 126.963,
+  "fud": 127.414,
+  "fue": 43.805,
+  "fuf": 4.424,
+  "fug": 33.594,
+  "fuh": 11.061,
+  "fui": 29.368,
+  "fuj": 554.961,
+  "fuk": 841.153,
+  "fum": 297.159,
+  "fun": 355.657,
+  "fuo": 7.261,
+  "fur": 409.107,
+  "fus": 351.37,
+  "fut": 238.165,
+  "fuu": 206.998,
+  "fuw": 10.13,
+  "fuy": 107.237,
+  "fuz": 9.181,
+  "ga$": 737.281,
+  "gaa": 13.185,
+  "gab": 61.795,
+  "gac": 43.934,
+  "gad": 95.717,
+  "gae": 66.341,
+  "gaf": 16.565,
+  "gag": 50.165,
+  "gah": 232.798,
+  "gai": 505.74,
+  "gaj": 35.053,
+  "gak": 569.8,
+  "gam": 569.861,
+  "gan": 572.176,
+  "gao": 176.167,
+  "gap": 0.689,
+  "gar": 268.367,
+  "gas": 594.906,
+  "gat": 489.014,
+  "gau": 86.348,
+  "gaw": 2177.56,
+  "gay": 238.594,
+  "gaz": 55.922,
+  "gch": 1.313,
+  "gdu": 0.657,
+  "ge$": 753.076,
+  "gea": 9.829,
+  "geb": 18.1,
+  "gec": 22.849,
+  "ged": 34.067,
+  "gee": 7.918,
+  "gef": 9.359,
+  "geg": 26.222,
+  "geh": 46.119,
+  "gei": 62.915,
+  "gej": 24.08,
+  "gek": 57.708,
+  "gem": 86.906,
+  "gen": 566.595,
+  "geo": 20.528,
+  "gep": 5.227,
+  "ger": 23.817,
+  "ges": 93.852,
+  "get": 215.293,
+  "geu": 9.692,
+  "gew": 5.592,
+  "gey": 34.74,
+  "gez": 33.562,
+  "ggi": 0.689,
+  "ggu": 0.657,
+  "gha": 0.657,
+  "gi$": 1084.519,
+  "gia": 8.875,
+  "gib": 32.403,
+  "gic": 44.066,
+  "gid": 61.202,
+  "gie": 17.569,
+  "gif": 15.812,
+  "gig": 58.317,
+  "gih": 84.575,
+  "gii": 36.573,
+  "gij": 29.873,
+  "gik": 131.386,
+  "gim": 112.567,
+  "gin": 284.959,
+  "gio": 66.07,
+  "gip": 0.657,
+  "gir": 120.693,
+  "gis": 193.771,
+  "git": 134.791,
+  "giu": 43.312,
+  "giw": 41.654,
+  "giy": 95.454,
+  "giz": 54.276,
+  "go$": 417.039,
+  "goa": 9.564,
+  "gob": 44.387,
+  "goc": 31.266,
+  "god": 53.326,
+  "goe": 140.903,
+  "gof": 13.057,
+  "gog": 58.693,
+  "goh": 62.422,
+  "goi": 61.015,
+  "goj": 59.145,
+  "gok": 158.958,
+  "gol": 0.657,
+  "gom": 169.658,
+  "gon": 193.459,
+  "goo": 42.815,
+  "gop": 0.657,
+  "gor": 320.367,
+  "gos": 231.752,
+  "got": 101.975,
+  "gou": 692.129,
+  "gow": 4.629,
+  "goy": 136.68,
+  "goz": 51.277,
+  "gpo": 0.657,
+  "gsi": 0.657,
+  "gto": 0.657,
+  "gtu": 0.657,
+  "gu$": 228.008,
+  "gua": 6.604,
+  "gub": 3.493,
+  "guc": 328.419,
+  "gud": 5.974,
+  "gue": 7.229,
+  "gug": 5.495,
+  "guh": 22.253,
+  "gui": 47.22,
+  "guj": 9.678,
+  "guk": 28.618,
+  "gum": 175.446,
+  "gun": 321.314,
+  "guo": 5.227,
+  "gup": 1.523,
+  "gur": 363.476,
+  "gus": 153.887,
+  "gut": 28.026,
+  "guu": 61.033,
+  "guw": 11.566,
+  "guy": 11.831,
+  "guz": 4.182,
+  "gxi": 0.657,
+  "gya": 1.377,
+  "gyo": 372.04,
+  "gyp": 0.657,
+  "gyu": 79.761,
+  "gzh": 0.657,
+  "ha$": 643.623,
+  "haa": 18.281,
+  "hab": 101.741,
+  "hac": 320.953,
+  "had": 64.873,
+  "hae": 48.907,
+  "haf": 7.918,
+  "hag": 244.337,
+  "hah": 21.345,
+  "hai": 146.872,
+  "haj": 35.149,
+  "hak": 564.004,
+  "ham": 649.408,
+  "han": 972.999,
+  "hao": 24.232,
+  "hap": 15.803,
+  "har": 1811.712,
+  "has": 571.41,
+  "hat": 813.234,
+  "hau": 14.823,
+  "haw": 12.61,
+  "hay": 251.993,
+  "haz": 105.794,
+  "he$": 59.156,
+  "hea": 2.901,
+  "heb": 34.373,
+  "hec": 4.004,
+  "hed": 13.358,
+  "hee": 29.66,
+  "heg": 11.291,
+  "hei": 498.668,
+  "hej": 5.495,
+  "hek": 50.494,
+  "hem": 5.349,
+  "hen": 81.114,
+  "her": 31.849,
+  "hes": 14.758,
+  "het": 22.583,
+  "heu": 0.689,
+  "hew": 2.212,
+  "hey": 7.448,
+  "hez": 2.723,
+  "hhe": 1.523,
+  "hhi": 0.689,
+  "hho": 1.523,
+  "hi$": 8117.802,
+  "hia": 224.61,
+  "hib": 665.576,
+  "hic": 310.082,
+  "hid": 774.317,
+  "hie": 234.529,
+  "hif": 93.444,
+  "hig": 1292.879,
+  "hih": 497.26,
+  "hii": 372.621,
+  "hij": 259.781,
+  "hik": 2363.769,
+  "him": 2431.803,
+  "hin": 2459.957,
+  "hio": 627.321,
+  "hip": 15.844,
+  "hir": 2781.063,
+  "his": 1116.071,
+  "hit": 1302.486,
+  "hiu": 214.981,
+  "hiw": 230.897,
+  "hiy": 705.814,
+  "hiz": 500.142,
+  "hnb": 0.657,
+  "ho$": 668.889,
+  "hoa": 10.997,
+  "hob": 24.462,
+  "hoc": 21.503,
+  "hod": 72.791,
+  "hoe": 18.8,
+  "hof": 8.096,
+  "hog": 47.199,
+  "hoh": 27.941,
+  "hoi": 19.191,
+  "hoj": 26.872,
+  "hok": 403.221,
+  "hom": 73.631,
+  "hon": 616.622,
+  "hoo": 25.764,
+  "hop": 4.214,
+  "hor": 408.897,
+  "hos": 320.443,
+  "hot": 119.079,
+  "hou": 4162.756,
+  "how": 3.347,
+  "hoy": 41.622,
+  "hoz": 45.384,
+  "hsi": 0.657,
+  "hsu": 0.689,
+  "hu$": 72.858,
+  "hua": 6.75,
+  "hub": 9.053,
+  "huc": 5.049,
+  "hud": 7.626,
+  "hue": 8.064,
+  "huf": 0.689,
+  "hug": 7.261,
+  "huh": 6.782,
+  "hui": 8.752,
+  "huj": 6.094,
+  "huk": 143.601,
+  "hum": 17.569,
+  "hun": 258.134,
+  "huo": 9.619,
+  "hup": 1.345,
+  "hur": 46.208,
+  "hus": 16.944,
+  "hut": 17.431,
+  "huu": 775.043,
+  "huw": 0.689,
+  "huy": 7.115,
+  "huz": 8.396,
+  "hwa": 0.657,
+  "hy$": 1.523,
+  "hya": 91.897,
+  "hyo": 163.728,
+  "hyu": 23.315,
+  "ia$": 185.267,
+  "iab": 4.182,
+  "iac": 0.657,
+  "iad": 3.283,
+  "iaf": 1.523,
+  "iag": 40.377,
+  "iah": 2.18,
+  "iai": 106.415,
+  "iaj": 6.184,
+  "iak": 129.388,
+  "iam": 26.954,
+  "ian": 122.859,
+  "iao": 15.313,
+  "iar": 65.72,
+  "ias": 50.906,
+  "iat": 26.662,
+  "iau": 0.689,
+  "iaw": 6.663,
+  "iay": 17.359,
+  "iaz": 13.568,
+  "iba": 877.774,
+  "ibb": 1.345,
+  "ibe": 177.931,
+  "ibi": 173.777,
+  "ibo": 192.531,
+  "ibu": 308.545,
+  "iby": 2.627,
+  "ica": 3.493,
+  "icc": 27.897,
+  "ich": 3108.816,
+  "ida": 1209.382,
+  "idd": 0.657,
+  "ide": 631.938,
+  "idi": 14.447,
+  "ido": 663.112,
+  "idz": 23.508,
+  "ie$": 443.969,
+  "iea": 1.523,
+  "ieb": 17.826,
+  "iec": 12.751,
+  "ied": 50.377,
+  "ief": 2.034,
+  "ieg": 16.705,
+  "ieh": 21.573,
+  "iei": 83.309,
+  "iej": 13.235,
+  "iek": 63.583,
+  "iem": 76.757,
+  "ien": 140.683,
+  "ieo": 7.95,
+  "ier": 25.3,
+  "ies": 26.823,
+  "iet": 44.958,
+  "ieu": 5.974,
+  "iew": 0.689,
+  "iey": 12.464,
+  "iez": 11.183,
+  "ifa": 9.141,
+  "iff": 1.523,
+  "ifi": 3.047,
+  "ifo": 1.523,
+  "ifu": 412.692,
+  "ig$": 0.689,
+  "iga": 1570.486,
+  "ige": 645.821,
+  "igg": 0.689,
+  "igi": 239.272,
+  "igo": 436.652,
+  "igu": 267.465,
+  "igy": 63.388,
+  "iha": 915.159,
+  "ihe": 119.317,
+  "ihh": 0.689,
+  "ihi": 554.308,
+  "iho": 522.598,
+  "ihy": 13.573,
+  "ii$": 288.829,
+  "iia": 10.818,
+  "iib": 42.965,
+  "iic": 149.449,
+  "iid": 100.969,
+  "iie": 54.841,
+  "iif": 2.066,
+  "iig": 42.107,
+  "iih": 44.815,
+  "iii": 19.766,
+  "iij": 12.815,
+  "iik": 223.625,
+  "iim": 72.018,
+  "iin": 144.824,
+  "iio": 14.046,
+  "iip": 2.034,
+  "iir": 77.078,
+  "iis": 149.243,
+  "iit": 81.254,
+  "iiu": 4.132,
+  "iiw": 81.751,
+  "iiy": 28.39,
+  "iiz": 74.279,
+  "ija": 14.306,
+  "ije": 1.523,
+  "iji": 808.866,
+  "ijo": 197.359,
+  "iju": 200.206,
+  "ika": 2033.855,
+  "ike": 1061.01,
+  "iki": 1207.285,
+  "ikk": 127.378,
+  "iko": 1581.252,
+  "iku": 1332.44,
+  "iky": 107.686,
+  "il$": 0.657,
+  "ila": 1.313,
+  "ima": 2387.94,
+  "imb": 3.047,
+  "ime": 437.662,
+  "imi": 890.401,
+  "imo": 1426.151,
+  "imp": 0.657,
+  "imu": 359.82,
+  "imy": 34.409,
+  "in$": 1315.084,
+  "ina": 1909.723,
+  "inb": 112.459,
+  "inc": 47.635,
+  "ind": 180.868,
+  "ine": 771.071,
+  "inf": 16.072,
+  "ing": 167.333,
+  "inh": 52.654,
+  "ini": 208.45,
+  "inj": 128.872,
+  "ink": 248.937,
+  "inl": 0.657,
+  "inm": 127.208,
+  "inn": 132.128,
+  "ino": 2189.075,
+  "inp": 62.174,
+  "inr": 79.264,
+  "ins": 236.811,
+  "int": 123.822,
+  "inu": 322.247,
+  "inw": 7.351,
+  "iny": 86.963,
+  "inz": 96.509,
+  "io$": 410.512,
+  "ioa": 4.725,
+  "iob": 21.544,
+  "ioc": 15.952,
+  "iod": 32.593,
+  "ioe": 9.231,
+  "iof": 2.002,
+  "iog": 51.224,
+  "ioh": 19.661,
+  "ioi": 45.51,
+  "ioj": 18.056,
+  "iok": 240.582,
+  "iom": 62.346,
+  "ion": 157.756,
+  "ioo": 89.629,
+  "iop": 0.657,
+  "ior": 68.069,
+  "ios": 37.055,
+  "iot": 67.378,
+  "iou": 123.928,
+  "iow": 1.345,
+  "ioy": 33.588,
+  "ioz": 25.133,
+  "ipa": 9.61,
+  "ipe": 1.345,
+  "ipi": 7.293,
+  "ipo": 5.77,
+  "ipp": 83.111,
+  "ira": 1582.002,
+  "ire": 194.994,
+  "iri": 1117.51,
+  "iro": 2203.521,
+  "iru": 305.391,
+  "iry": 116.69,
+  "isa": 1785.361,
+  "ise": 556.138,
+  "ish": 3033.694,
+  "iso": 508.406,
+  "iss": 98.943,
+  "isu": 549.621,
+  "ita": 2704.588,
+  "ite": 202.446,
+  "iti": 4.57,
+  "ito": 1406.475,
+  "its": 1595.698,
+  "itt": 72.365,
+  "itu": 0.657,
+  "iu$": 83.956,
+  "iub": 6.809,
+  "iuc": 124.927,
+  "iud": 22.215,
+  "iue": 57.882,
+  "iug": 10.845,
+  "iuh": 3.047,
+  "iui": 4.392,
+  "iuj": 21.459,
+  "iuk": 25.422,
+  "ium": 70.857,
+  "iun": 92.018,
+  "iuo": 6.631,
+  "iup": 1.97,
+  "iur": 148.448,
+  "ius": 30.346,
+  "iut": 18.488,
+  "iuu": 0.689,
+  "iuw": 4.597,
+  "iuy": 2.659,
+  "iuz": 13.057,
+  "iwa": 1432.803,
+  "iwe": 73.781,
+  "iwi": 6.782,
+  "iwo": 52.721,
+  "ixi": 0.657,
+  "iya": 1993.838,
+  "iyo": 1108.625,
+  "iyu": 375.322,
+  "iza": 751.663,
+  "ize": 131.297,
+  "izo": 357.511,
+  "izu": 1350.168,
+  "ja$": 37.467,
+  "jaa": 1.345,
+  "jab": 11.227,
+  "jad": 5.91,
+  "jae": 1.313,
+  "jag": 13.229,
+  "jah": 7.351,
+  "jai": 3.283,
+  "jaj": 3.525,
+  "jak": 95.117,
+  "jam": 15.091,
+  "jan": 10.635,
+  "jao": 2.627,
+  "jap": 2.18,
+  "jar": 9.71,
+  "jas": 9.295,
+  "jat": 3.379,
+  "jau": 1.523,
+  "jav": 0.657,
+  "jay": 3.283,
+  "jcg": 0.657,
+  "je$": 7.617,
+  "jea": 1.523,
+  "jeh": 1.523,
+  "jei": 1.523,
+  "jeo": 1.523,
+  "jer": 3.047,
+  "jes": 4.57,
+  "ji$": 2478.951,
+  "jia": 17.335,
+  "jib": 57.28,
+  "jic": 40.669,
+  "jid": 57.942,
+  "jie": 31.525,
+  "jif": 14.677,
+  "jig": 138.52,
+  "jih": 84.832,
+  "jii": 57.916,
+  "jij": 17.691,
+  "jik": 308.647,
+  "jim": 693.096,
+  "jin": 716.319,
+  "jio": 68.06,
+  "jip": 12.374,
+  "jir": 604.839,
+  "jis": 145.192,
+  "jit": 239.893,
+  "jiu": 33.517,
+  "jiw": 26.306,
+  "jiy": 145.747,
+  "jiz": 74.388,
+  "jjo": 0.657,
+  "jo$": 214.732,
+  "joa": 1.523,
+  "job": 4.36,
+  "joc": 1.313,
+  "jod": 2.837,
+  "joe": 3.703,
+  "jof": 2.18,
+  "jog": 6.216,
+  "joh": 5.884,
+  "joi": 4.36,
+  "joj": 3.703,
+  "jok": 10.162,
+  "jom": 8.096,
+  "jon": 21.15,
+  "joo": 1.523,
+  "jor": 6.33,
+  "jos": 17.747,
+  "jot": 4.36,
+  "jou": 1102.417,
+  "jow": 1.523,
+  "joy": 5.706,
+  "joz": 3.315,
+  "ju$": 208.742,
+  "jua": 11.443,
+  "jub": 6.54,
+  "juc": 4.15,
+  "jud": 15.593,
+  "jue": 18.339,
+  "juf": 4.392,
+  "jug": 8.396,
+  "juh": 13.711,
+  "jui": 11.201,
+  "juj": 14.726,
+  "juk": 92.926,
+  "jul": 1.523,
+  "jum": 17.983,
+  "jun": 222.512,
+  "juo": 3.047,
+  "jup": 1.523,
+  "jur": 64.617,
+  "jus": 27.27,
+  "jut": 19.781,
+  "juu": 492.969,
+  "juy": 7.95,
+  "juz": 9.888,
+  "ka$": 3707.651,
+  "kaa": 71.379,
+  "kab": 386.337,
+  "kac": 136.259,
+  "kad": 491.26,
+  "kae": 189.242,
+  "kaf": 58.044,
+  "kag": 737.535,
+  "kah": 311.282,
+  "kai": 1183.001,
+  "kaj": 323.489,
+  "kak": 1048.141,
+  "kam": 2650.542,
+  "kan": 2128.291,
+  "kao": 201.406,
+  "kap": 14.58,
+  "kar": 686.457,
+  "kas": 915.073,
+  "kat": 1263.541,
+  "kau": 103.39,
+  "kaw": 1379.324,
+  "kay": 381.105,
+  "kaz": 738.362,
+  "kde": 0.657,
+  "ke$": 2064.746,
+  "kea": 24.564,
+  "keb": 76.343,
+  "kec": 42.945,
+  "ked": 127.313,
+  "kee": 18.386,
+  "kef": 20.414,
+  "keg": 111.381,
+  "keh": 84.426,
+  "kei": 578.726,
+  "kej": 45.247,
+  "kek": 95.705,
+  "kem": 156.174,
+  "ken": 678.263,
+  "keo": 33.275,
+  "kep": 1.345,
+  "ker": 55.222,
+  "kes": 213.699,
+  "ket": 157.499,
+  "keu": 24.619,
+  "kew": 13.331,
+  "key": 96.541,
+  "kez": 64.569,
+  "ki$": 4728.085,
+  "kia": 72.307,
+  "kib": 223.661,
+  "kic": 505.782,
+  "kid": 317.572,
+  "kie": 87.324,
+  "kif": 54.11,
+  "kig": 270.449,
+  "kih": 308.207,
+  "kii": 125.695,
+  "kij": 156.722,
+  "kik": 491.614,
+  "kim": 557.497,
+  "kin": 993.216,
+  "kio": 120.734,
+  "kip": 5.738,
+  "kir": 460.64,
+  "kis": 622.191,
+  "kit": 1291.358,
+  "kiu": 100.545,
+  "kiw": 110.006,
+  "kiy": 697.987,
+  "kiz": 234.131,
+  "kka": 130.883,
+  "kke": 72.416,
+  "kki": 26.972,
+  "kko": 175.55,
+  "kku": 36.65,
+  "kky": 22.344,
+  "ko$": 2964.617,
+  "koa": 58.987,
+  "kob": 294.787,
+  "koc": 55.365,
+  "kod": 188.52,
+  "koe": 108.352,
+  "kof": 33.754,
+  "kog": 293.331,
+  "koh": 169.184,
+  "koi": 254.194,
+  "koj": 114.741,
+  "kok": 450.66,
+  "kom": 629.621,
+  "kon": 526.52,
+  "koo": 114.737,
+  "kop": 6.777,
+  "kor": 326.515,
+  "kos": 603.89,
+  "kot": 429.252,
+  "kou": 1820.464,
+  "kow": 42.933,
+  "koy": 239.19,
+  "koz": 174.458,
+  "kra": 1.523,
+  "ku$": 2437.446,
+  "kua": 66.224,
+  "kub": 614.726,
+  "kuc": 339.417,
+  "kud": 290.48,
+  "kue": 156.825,
+  "kuf": 42.859,
+  "kug": 283.63,
+  "kuh": 261.196,
+  "kui": 232.291,
+  "kuj": 349.946,
+  "kuk": 292.936,
+  "kum": 973.287,
+  "kun": 890.127,
+  "kuo": 115.011,
+  "kup": 8.857,
+  "kur": 1847.488,
+  "kus": 1033.119,
+  "kut": 417.299,
+  "kuu": 164.175,
+  "kuw": 217.586,
+  "kuy": 227.075,
+  "kuz": 267.019,
+  "kwa": 0.657,
+  "kwo": 0.689,
+  "kya": 30.193,
+  "kye": 1.523,
+  "kyo": 673.84,
+  "kyu": 311.805,
+  "lan": 1.313,
+  "lay": 0.657,
+  "leo": 1.523,
+  "lf$": 1.523,
+  "lgi": 0.657,
+  "lha": 0.657,
+  "li$": 0.689,
+  "lia": 3.525,
+  "lin": 1.313,
+  "lio": 1.523,
+  "lo$": 0.657,
+  "lod": 1.523,
+  "lon": 0.657,
+  "los": 1.523,
+  "ly$": 2.18,
+  "ma$": 4151.213,
+  "maa": 58,
+  "mab": 135.673,
+  "mac": 822.239,
+  "mad": 299.855,
+  "mae": 693.93,
+  "maf": 43.305,
+  "mag": 539.05,
+  "mah": 178.088,
+  "mai": 377.785,
+  "maj": 110.952,
+  "mak": 814.043,
+  "mal": 0.657,
+  "mam": 386.032,
+  "man": 826.516,
+  "mao": 118.817,
+  "map": 6.631,
+  "mar": 959.014,
+  "mas": 1170.144,
+  "mat": 1312.998,
+  "mau": 87.507,
+  "maw": 86.667,
+  "may": 278.564,
+  "maz": 180.098,
+  "mba": 2.18,
+  "mbe": 2.18,
+  "mbo": 0.657,
+  "mbu": 0.657,
+  "me$": 1026.124,
+  "mea": 21.126,
+  "meb": 31.145,
+  "mec": 27.395,
+  "med": 82.262,
+  "mee": 12.552,
+  "mef": 14.823,
+  "meg": 206.697,
+  "meh": 69.446,
+  "mei": 441.322,
+  "mej": 62.451,
+  "mek": 189.144,
+  "mel": 1.523,
+  "mem": 119.974,
+  "men": 299.23,
+  "meo": 52.125,
+  "mep": 0.689,
+  "mer": 104.838,
+  "mes": 127.982,
+  "met": 128.067,
+  "meu": 21.978,
+  "mew": 16.506,
+  "mey": 96.056,
+  "mez": 82.48,
+  "mi$": 3524.766,
+  "mia": 164.291,
+  "mib": 103.192,
+  "mic": 566.44,
+  "mid": 291.347,
+  "mie": 123.064,
+  "mif": 72.884,
+  "mig": 283.467,
+  "mih": 352.303,
+  "mii": 221.996,
+  "mij": 114.206,
+  "mik": 850.239,
+  "mim": 343.38,
+  "min": 1443.477,
+  "mio": 229.214,
+  "mip": 3.736,
+  "mir": 195.577,
+  "mis": 604.969,
+  "mit": 1069.471,
+  "miu": 112.222,
+  "miw": 91.44,
+  "miy": 1049.544,
+  "miz": 768.151,
+  "mmi": 0.689,
+  "mo$": 601.002,
+  "moa": 76.776,
+  "mob": 41.66,
+  "moc": 204.021,
+  "mod": 96.118,
+  "moe": 96.434,
+  "mof": 22.411,
+  "mog": 163.604,
+  "moh": 107.666,
+  "moi": 118.687,
+  "moj": 74.54,
+  "mok": 343.001,
+  "mom": 325.357,
+  "mon": 904.252,
+  "moo": 83.024,
+  "mop": 5.227,
+  "mor": 1062.876,
+  "mos": 199.006,
+  "mot": 1289.576,
+  "mou": 155.061,
+  "mow": 14.58,
+  "moy": 122.424,
+  "moz": 80.431,
+  "mpu": 0.657,
+  "msh": 0.657,
+  "mu$": 340.891,
+  "mua": 6.094,
+  "mub": 9.856,
+  "muc": 14.116,
+  "mud": 22.124,
+  "mue": 12.068,
+  "muf": 2.212,
+  "mug": 98.362,
+  "muh": 2.901,
+  "mui": 24.582,
+  "muj": 23.989,
+  "muk": 448.686,
+  "mum": 29.706,
+  "mun": 306.484,
+  "muo": 2.066,
+  "mur": 980.618,
+  "mus": 109.971,
+  "mut": 181.423,
+  "muu": 9.797,
+  "muw": 2.18,
+  "muy": 24.538,
+  "muz": 10.398,
+  "mya": 6.134,
+  "myo": 332.59,
+  "myu": 19.448,
+  "na$": 1711.456,
+  "naa": 34.896,
+  "nab": 286.975,
+  "nac": 58.016,
+  "nad": 235.532,
+  "nae": 133.768,
+  "naf": 24.318,
+  "nag": 1357.713,
+  "nah": 187.288,
+  "nai": 530.745,
+  "naj": 59.477,
+  "nak": 1856.931,
+  "nam": 979.283,
+  "nan": 752.261,
+  "nao": 331.691,
+  "nap": 5.592,
+  "nar": 772.929,
+  "nas": 346.913,
+  "nat": 458.058,
+  "nau": 54.684,
+  "naw": 129.666,
+  "nay": 167.887,
+  "naz": 138.206,
+  "nb$": 0.657,
+  "nba": 264.665,
+  "nbe": 100.627,
+  "nbi": 35.651,
+  "nbo": 164.074,
+  "nbu": 87.103,
+  "nby": 5.974,
+  "nce": 0.657,
+  "nch": 311.813,
+  "ncy": 1.523,
+  "nd$": 0.657,
+  "nda": 402.66,
+  "nde": 90.857,
+  "ndi": 8.537,
+  "ndo": 328.35,
+  "ndy": 2.18,
+  "ndz": 0.689,
+  "ne$": 1721.82,
+  "nea": 42.991,
+  "neb": 65.851,
+  "nec": 35.626,
+  "ned": 86.796,
+  "nee": 21.076,
+  "nef": 32.784,
+  "neg": 166.565,
+  "neh": 160.362,
+  "nei": 152.413,
+  "nej": 66.671,
+  "nek": 290.576,
+  "nem": 235.578,
+  "nen": 294.56,
+  "neo": 75.248,
+  "nep": 5.285,
+  "ner": 62.821,
+  "nes": 163.812,
+  "net": 220.667,
+  "neu": 26.061,
+  "new": 18.33,
+  "ney": 123.818,
+  "nez": 117.757,
+  "nfa": 9.141,
+  "nfi": 1.523,
+  "nfu": 29.061,
+  "ng$": 10.909,
+  "nga": 275.355,
+  "ngc": 1.313,
+  "ngd": 0.657,
+  "nge": 122.983,
+  "ngh": 0.657,
+  "ngi": 73.76,
+  "ngo": 247.554,
+  "ngp": 0.657,
+  "ngs": 0.657,
+  "ngt": 1.313,
+  "ngu": 80.047,
+  "ngx": 0.657,
+  "ngy": 65.498,
+  "ngz": 0.657,
+  "nha": 58.09,
+  "nhe": 11.175,
+  "nhi": 33.208,
+  "nho": 46.648,
+  "nhu": 0.657,
+  "nhy": 4.57,
+  "ni$": 1687.615,
+  "nia": 32.564,
+  "nib": 57.472,
+  "nic": 205.275,
+  "nid": 46.706,
+  "nie": 28.09,
+  "nif": 15.607,
+  "nig": 146.199,
+  "nih": 100.789,
+  "nii": 258.425,
+  "nij": 82.239,
+  "nik": 240.833,
+  "nim": 106.266,
+  "nin": 302.989,
+  "nio": 60.557,
+  "nip": 13.924,
+  "nir": 92.006,
+  "nis": 997.719,
+  "nit": 219.149,
+  "niu": 29.968,
+  "niw": 139.743,
+  "niy": 91.818,
+  "niz": 37.7,
+  "nja": 46.365,
+  "nje": 7.617,
+  "nji": 627.226,
+  "njo": 196.142,
+  "nju": 164.409,
+  "nka": 272.354,
+  "nke": 95.549,
+  "nki": 126.729,
+  "nko": 285.121,
+  "nku": 92.052,
+  "nky": 98.546,
+  "nli": 0.657,
+  "nma": 236.565,
+  "nme": 81.214,
+  "nmi": 103.892,
+  "nmo": 83.567,
+  "nmu": 44.418,
+  "nmy": 34.192,
+  "nna": 231.672,
+  "nne": 64.862,
+  "nni": 46.948,
+  "nno": 343.863,
+  "nnu": 17.061,
+  "nny": 31.609,
+  "no$": 2343.813,
+  "noa": 44.993,
+  "nob": 653.105,
+  "noc": 109.731,
+  "nod": 219.589,
+  "noe": 103.341,
+  "nof": 28.865,
+  "nog": 285.45,
+  "noh": 398.109,
+  "noi": 193.519,
+  "noj": 167.062,
+  "nok": 768.073,
+  "nom": 670.763,
+  "non": 302.605,
+  "noo": 187.162,
+  "nop": 6.102,
+  "nor": 434.608,
+  "nos": 775.189,
+  "not": 294.705,
+  "nou": 747.115,
+  "now": 76.903,
+  "noy": 226.303,
+  "noz": 140.206,
+  "npa": 57.668,
+  "npe": 74.846,
+  "npi": 18.22,
+  "npo": 105.929,
+  "npu": 72.992,
+  "npy": 3.557,
+  "nra": 61.882,
+  "nre": 34.741,
+  "nri": 107.464,
+  "nro": 97.388,
+  "nru": 12.52,
+  "nry": 96.964,
+  "nsa": 222.813,
+  "nse": 258.121,
+  "nsh": 516.047,
+  "nsi": 1.313,
+  "nso": 91.449,
+  "nsu": 125.379,
+  "nta": 252.158,
+  "nte": 100.055,
+  "nti": 0.657,
+  "nto": 192.34,
+  "nts": 35.624,
+  "ntu": 0.657,
+  "nu$": 76.579,
+  "nua": 0.657,
+  "nub": 12.076,
+  "nuc": 9.578,
+  "nud": 13.536,
+  "nue": 23.16,
+  "nuf": 2.066,
+  "nug": 29.534,
+  "nuh": 9.359,
+  "nui": 63.002,
+  "nuj": 4.392,
+  "nuk": 259.292,
+  "num": 397.04,
+  "nun": 92.568,
+  "nuo": 11.621,
+  "nur": 52.449,
+  "nus": 52.185,
+  "nut": 25.338,
+  "nuu": 8.46,
+  "nuw": 8.574,
+  "nuy": 10.188,
+  "nuz": 5.349,
+  "nwa": 38.853,
+  "ny$": 0.657,
+  "nya": 219.004,
+  "nyo": 168.049,
+  "nyu": 173.757,
+  "nza": 304.955,
+  "nze": 88.91,
+  "nzo": 102.749,
+  "nzu": 71.355,
+  "oa$": 54.697,
+  "oab": 1.313,
+  "oac": 0.657,
+  "oad": 1.97,
+  "oae": 0.689,
+  "oag": 8.601,
+  "oai": 34.779,
+  "oaj": 3.347,
+  "oak": 83.504,
+  "oam": 20.473,
+  "oan": 46.251,
+  "oao": 7.944,
+  "oar": 47.708,
+  "oas": 40.441,
+  "oat": 15.593,
+  "oaw": 2.691,
+  "oay": 7.854,
+  "oaz": 8.633,
+  "oba": 551.538,
+  "obb": 3.315,
+  "obe": 249.083,
+  "obi": 227.873,
+  "obo": 200.032,
+  "obu": 632.823,
+  "oby": 1.97,
+  "oc$": 0.657,
+  "occ": 8.779,
+  "och": 803.15,
+  "oda": 889.296,
+  "ode": 153.902,
+  "odi": 12.897,
+  "odo": 333.994,
+  "ody": 1.523,
+  "odz": 3.047,
+  "oe$": 415.644,
+  "oeb": 15.57,
+  "oec": 14.479,
+  "oed": 50.185,
+  "oef": 0.689,
+  "oeg": 24.827,
+  "oeh": 14.102,
+  "oei": 32.455,
+  "oej": 5.942,
+  "oek": 34.324,
+  "oem": 48.067,
+  "oen": 59.335,
+  "oeo": 4.182,
+  "oer": 11.767,
+  "oes": 10.667,
+  "oet": 17.668,
+  "oeu": 3.493,
+  "oey": 8.25,
+  "oez": 12.19,
+  "ofa": 1.523,
+  "ofu": 257.201,
+  "oga": 1074.319,
+  "oge": 61.053,
+  "ogi": 414.495,
+  "ogo": 282.542,
+  "ogu": 240.176,
+  "ogy": 15.739,
+  "oha": 801.074,
+  "ohe": 100.784,
+  "ohh": 1.523,
+  "ohi": 386.153,
+  "oho": 192.315,
+  "ohs": 0.657,
+  "ohy": 15.543,
+  "oi$": 405.117,
+  "oia": 2.627,
+  "oib": 31.744,
+  "oic": 139.644,
+  "oid": 85.002,
+  "oie": 30.407,
+  "oif": 4.693,
+  "oig": 67.252,
+  "oih": 17.271,
+  "oii": 15.602,
+  "oij": 17.832,
+  "oik": 194.45,
+  "oim": 52.05,
+  "oin": 99.492,
+  "oio": 9.467,
+  "oip": 1.313,
+  "oir": 62.729,
+  "ois": 149.586,
+  "oit": 78.21,
+  "oiu": 7.384,
+  "oiw": 91.455,
+  "oiy": 21.193,
+  "oiz": 59.78,
+  "oja": 7.53,
+  "oji": 555.263,
+  "ojo": 179.005,
+  "oju": 67.127,
+  "oka": 1696.383,
+  "oke": 199.846,
+  "oki": 1247.762,
+  "okk": 131.978,
+  "oko": 1196.304,
+  "oku": 2755.368,
+  "oky": 33.375,
+  "olf": 1.523,
+  "oli": 0.657,
+  "oma": 1045.459,
+  "omb": 1.313,
+  "ome": 594.765,
+  "omi": 1423.385,
+  "omo": 1171.358,
+  "omu": 282.998,
+  "omy": 27.486,
+  "on$": 1151.4,
+  "ona": 723.378,
+  "onb": 84.775,
+  "onc": 31.723,
+  "ond": 142.811,
+  "one": 482.116,
+  "onf": 0.689,
+  "ong": 144.712,
+  "onh": 15.575,
+  "oni": 278.52,
+  "onj": 162.95,
+  "onk": 104.935,
+  "onm": 71.916,
+  "onn": 83.91,
+  "ono": 1586.593,
+  "onp": 35.374,
+  "onr": 26.508,
+  "ons": 193.79,
+  "ont": 85.299,
+  "onu": 104.391,
+  "onw": 4.214,
+  "ony": 71.405,
+  "onz": 73.763,
+  "oo$": 275.395,
+  "ooa": 52.727,
+  "oob": 100.826,
+  "ooc": 29.31,
+  "ood": 111.908,
+  "ooe": 28.959,
+  "oof": 33.25,
+  "oog": 187.649,
+  "ooh": 144.042,
+  "ooi": 103.17,
+  "ooj": 62.611,
+  "ook": 402.58,
+  "oom": 206.116,
+  "oon": 187.632,
+  "ooo": 52.421,
+  "oor": 199.632,
+  "oos": 224.818,
+  "oot": 282.323,
+  "oou": 61.015,
+  "oow": 41.29,
+  "ooy": 112.068,
+  "ooz": 89.202,
+  "opa": 4.903,
+  "ope": 2.723,
+  "oph": 1.523,
+  "opi": 5.081,
+  "opo": 8.816,
+  "opp": 60.263,
+  "opu": 5.916,
+  "ora": 486.907,
+  "ore": 187.929,
+  "orh": 0.689,
+  "ori": 3029.312,
+  "orm": 0.657,
+  "oro": 870.569,
+  "oru": 132.846,
+  "ory": 62.518,
+  "os$": 1.523,
+  "osa": 957.319,
+  "ose": 443.19,
+  "osh": 2623.27,
+  "oso": 363.018,
+  "oss": 17.914,
+  "osu": 539.541,
+  "ota": 891.173,
+  "ote": 213.386,
+  "oth": 1.523,
+  "oto": 2100.6,
+  "ots": 606.219,
+  "ott": 45.96,
+  "ou$": 9190.045,
+  "oua": 68.857,
+  "oub": 394.146,
+  "ouc": 502.607,
+  "oud": 497.163,
+  "oue": 323.543,
+  "ouf": 91.025,
+  "oug": 979.464,
+  "ouh": 297.564,
+  "oui": 300.566,
+  "ouj": 880.984,
+  "ouk": 719.342,
+  "oum": 553.684,
+  "oun": 519.006,
+  "ouo": 96.55,
+  "oup": 2.002,
+  "our": 577.921,
+  "ous": 1026.466,
+  "out": 439.006,
+  "ouu": 120.516,
+  "ouw": 57.736,
+  "ouy": 294.898,
+  "ouz": 475.553,
+  "ow$": 2.627,
+  "owa": 304.457,
+  "owe": 33.515,
+  "owi": 4.57,
+  "owo": 8.962,
+  "oy$": 0.657,
+  "oya": 1043.671,
+  "oyo": 533.148,
+  "oyu": 189.575,
+  "oyy": 3.315,
+  "oza": 457.038,
+  "oze": 76.393,
+  "ozo": 145.915,
+  "ozu": 329.153,
+  "pa$": 40.063,
+  "pab": 2.002,
+  "pac": 23.808,
+  "pad": 1.97,
+  "pag": 2.659,
+  "pah": 0.657,
+  "pai": 10.284,
+  "pak": 17.181,
+  "pam": 4.839,
+  "pan": 26.686,
+  "pao": 2.212,
+  "pap": 5.113,
+  "par": 28.14,
+  "pas": 10.494,
+  "pat": 15.785,
+  "pau": 1.523,
+  "paz": 1.97,
+  "pe$": 21.704,
+  "peb": 0.657,
+  "pec": 3.525,
+  "pee": 1.97,
+  "peg": 0.657,
+  "peh": 0.657,
+  "pei": 83.087,
+  "pej": 0.657,
+  "pek": 8.16,
+  "pen": 7.918,
+  "pep": 0.689,
+  "pet": 3.557,
+  "pez": 0.657,
+  "phi": 3.047,
+  "pi$": 22.23,
+  "pia": 8.274,
+  "pib": 0.657,
+  "pih": 0.689,
+  "pii": 3.047,
+  "pik": 20.201,
+  "pim": 0.657,
+  "pin": 24.319,
+  "pio": 1.345,
+  "pip": 3.493,
+  "pir": 12.724,
+  "pis": 0.689,
+  "pit": 3.557,
+  "piw": 0.689,
+  "piy": 1.523,
+  "piz": 0.657,
+  "po$": 63.872,
+  "poa": 1.523,
+  "poc": 2.18,
+  "pod": 1.345,
+  "poe": 1.523,
+  "pog": 1.313,
+  "poh": 0.657,
+  "poi": 0.657,
+  "poj": 1.523,
+  "pok": 7.74,
+  "pom": 1.523,
+  "pon": 33.101,
+  "poo": 1.313,
+  "pop": 12.187,
+  "por": 24.524,
+  "pos": 2.066,
+  "pot": 9.141,
+  "pou": 116.468,
+  "poy": 0.657,
+  "ppa": 54.992,
+  "ppe": 31.236,
+  "pph": 1.523,
+  "ppi": 12.368,
+  "ppo": 77.28,
+  "ppu": 68.158,
+  "ppy": 3.557,
+  "prk": 0.657,
+  "pru": 0.657,
+  "pt$": 0.657,
+  "pu$": 70.439,
+  "pua": 1.523,
+  "pub": 1.313,
+  "puc": 4.15,
+  "pug": 4.597,
+  "puk": 33.375,
+  "pum": 2.18,
+  "pun": 3.703,
+  "pup": 0.689,
+  "pur": 20.461,
+  "pus": 2.869,
+  "put": 0.657,
+  "puu": 38.961,
+  "puy": 1.313,
+  "puz": 1.345,
+  "pya": 1.345,
+  "pyo": 9.505,
+  "pyu": 4.57,
+  "qia": 0.657,
+  "qin": 0.657,
+  "qix": 0.657,
+  "que": 0.657,
+  "ra$": 4580.995,
+  "raa": 28.355,
+  "rab": 161.528,
+  "rac": 85.342,
+  "rad": 214.878,
+  "rae": 31.201,
+  "raf": 30.763,
+  "rag": 335.029,
+  "rah": 167.028,
+  "rai": 557.749,
+  "raj": 76.436,
+  "rak": 685.57,
+  "ral": 0.657,
+  "ram": 323.793,
+  "ran": 524.634,
+  "rao": 145.988,
+  "rap": 4.214,
+  "rar": 95.721,
+  "ras": 393.298,
+  "rat": 269.582,
+  "rau": 69.7,
+  "raw": 50.541,
+  "ray": 174.759,
+  "raz": 127.131,
+  "rct": 0.657,
+  "re$": 250.866,
+  "rea": 25.364,
+  "reb": 17.449,
+  "rec": 7.497,
+  "red": 22.086,
+  "ree": 11.799,
+  "ref": 8.096,
+  "reg": 25.133,
+  "reh": 36.173,
+  "rei": 379.072,
+  "rej": 8.51,
+  "rek": 80.55,
+  "rem": 66.011,
+  "ren": 302.137,
+  "reo": 24.123,
+  "rep": 5.017,
+  "rer": 23.298,
+  "res": 53.654,
+  "ret": 69.463,
+  "reu": 9.774,
+  "rew": 4.392,
+  "rey": 42.375,
+  "rez": 19.305,
+  "rg$": 0.657,
+  "rge": 0.657,
+  "rha": 0.689,
+  "ri$": 3618.043,
+  "ria": 151.732,
+  "rib": 122.115,
+  "ric": 78.938,
+  "rid": 160.315,
+  "rie": 112.517,
+  "rif": 50.826,
+  "rig": 249.545,
+  "rih": 240.008,
+  "rii": 244.089,
+  "rij": 45.078,
+  "rik": 697.062,
+  "rim": 371.98,
+  "rin": 711.44,
+  "rio": 128.182,
+  "rip": 9.263,
+  "rir": 100.586,
+  "ris": 419.731,
+  "rit": 450.312,
+  "riu": 95.305,
+  "riw": 48.396,
+  "riy": 308.227,
+  "riz": 155.971,
+  "rk$": 0.657,
+  "rke": 0.657,
+  "rli": 0.657,
+  "rlo": 1.523,
+  "rly": 1.523,
+  "rma": 0.657,
+  "rmo": 0.657,
+  "ro$": 1370.698,
+  "roa": 20.712,
+  "rob": 101.523,
+  "roc": 46.663,
+  "rod": 73.456,
+  "roe": 25.819,
+  "rof": 20.843,
+  "rog": 122.34,
+  "roh": 95.822,
+  "roi": 99.243,
+  "roj": 32.362,
+  "rok": 602.482,
+  "rom": 179.484,
+  "ron": 158.802,
+  "roo": 54.878,
+  "rop": 22.995,
+  "ror": 54.312,
+  "ros": 204.539,
+  "rot": 136.335,
+  "rou": 2125.549,
+  "row": 19.401,
+  "roy": 58.377,
+  "roz": 77.664,
+  "rri": 1.523,
+  "rry": 4.57,
+  "rta": 0.657,
+  "ru$": 1570.867,
+  "rua": 28.297,
+  "rub": 92.222,
+  "ruc": 35.885,
+  "rud": 63.694,
+  "rue": 44.76,
+  "ruf": 22.682,
+  "rug": 149.472,
+  "ruh": 115.519,
+  "rui": 133.225,
+  "ruj": 44.045,
+  "ruk": 318.94,
+  "rum": 344.292,
+  "run": 169.48,
+  "ruo": 64.748,
+  "rup": 7.407,
+  "rur": 118.748,
+  "rus": 227.268,
+  "rut": 199.308,
+  "ruu": 68.022,
+  "ruw": 33.827,
+  "ruy": 82.281,
+  "ruz": 38.274,
+  "ry$": 5.227,
+  "rya": 6.394,
+  "ryo": 551.546,
+  "ryu": 548.722,
+  "sa$": 1274.218,
+  "saa": 49.333,
+  "sab": 254.62,
+  "sac": 135.837,
+  "sad": 399.162,
+  "sae": 100.373,
+  "saf": 37.729,
+  "sag": 384.745,
+  "sah": 229.26,
+  "sai": 740.976,
+  "saj": 83.837,
+  "sak": 2564.95,
+  "sam": 392.241,
+  "san": 1236.53,
+  "sao": 124.183,
+  "sap": 9.952,
+  "sar": 306.443,
+  "sas": 457.509,
+  "sat": 745.547,
+  "sau": 39.556,
+  "saw": 1123.092,
+  "say": 212.822,
+  "saz": 102.754,
+  "se$": 823.19,
+  "sea": 13.655,
+  "seb": 59.714,
+  "sec": 48.377,
+  "sed": 90.672,
+  "see": 12.009,
+  "sef": 7.74,
+  "seg": 118.815,
+  "seh": 34.963,
+  "sei": 822.65,
+  "sej": 22.448,
+  "sek": 579.675,
+  "sem": 96.249,
+  "sen": 913.075,
+  "seo": 25.781,
+  "sep": 7.197,
+  "ser": 150.146,
+  "ses": 74.195,
+  "set": 308.98,
+  "seu": 17.928,
+  "sew": 8.008,
+  "sey": 46.893,
+  "sez": 39.025,
+  "sha": 361.53,
+  "she": 12.009,
+  "shi": 14142.08,
+  "sho": 1314.716,
+  "shu": 1095.332,
+  "si$": 1.97,
+  "sia": 1.313,
+  "sib": 0.657,
+  "sic": 1.523,
+  "sie": 0.657,
+  "sin": 0.657,
+  "siu": 0.657,
+  "so$": 210.851,
+  "soa": 6.28,
+  "sob": 84.065,
+  "soc": 9.467,
+  "sod": 85.57,
+  "soe": 66.778,
+  "sof": 16.442,
+  "sog": 116.237,
+  "soh": 37.851,
+  "soi": 50.482,
+  "soj": 34.061,
+  "sok": 182.163,
+  "som": 160.056,
+  "son": 501.297,
+  "soo": 46.018,
+  "sop": 4.392,
+  "sor": 153.002,
+  "sos": 69.671,
+  "sot": 161.555,
+  "sou": 786.086,
+  "sow": 13.541,
+  "soy": 52.96,
+  "soz": 29.89,
+  "sr$": 0.657,
+  "ss$": 1.523,
+  "ssa": 58.632,
+  "sse": 50.743,
+  "ssh": 115.52,
+  "ssi": 1.313,
+  "sso": 42.177,
+  "ssr": 0.657,
+  "ssu": 8.995,
+  "str": 0.657,
+  "su$": 2715.448,
+  "sua": 75.525,
+  "sub": 413.924,
+  "suc": 227.507,
+  "sud": 239.154,
+  "sue": 413.63,
+  "suf": 40.145,
+  "sug": 1276.443,
+  "suh": 344.457,
+  "sui": 652.697,
+  "suj": 347.2,
+  "suk": 2075.394,
+  "sum": 1124.64,
+  "sun": 1153.936,
+  "suo": 168.567,
+  "sup": 21.289,
+  "sur": 585.717,
+  "sus": 426.465,
+  "sut": 529.953,
+  "suu": 184.87,
+  "suw": 165.483,
+  "suy": 327.597,
+  "suz": 404.138,
+  "sze": 1.313,
+  "ta$": 2952.612,
+  "taa": 49.059,
+  "tab": 252.649,
+  "tac": 241.666,
+  "tad": 437.024,
+  "tae": 90.105,
+  "taf": 30.497,
+  "tag": 412.974,
+  "tah": 208.263,
+  "tai": 636.325,
+  "taj": 100.105,
+  "tak": 2660.484,
+  "tal": 0.657,
+  "tam": 937.057,
+  "tan": 1872.663,
+  "tao": 171.981,
+  "tap": 17.207,
+  "tar": 787.226,
+  "tas": 290.78,
+  "tat": 743.731,
+  "tau": 78.319,
+  "taw": 96.912,
+  "tay": 245.096,
+  "taz": 144.723,
+  "tch": 0.657,
+  "te$": 421.842,
+  "tea": 11.922,
+  "teb": 31.394,
+  "tec": 21.083,
+  "ted": 25.197,
+  "tee": 3.347,
+  "tef": 4.424,
+  "teg": 79.813,
+  "teh": 35.934,
+  "tei": 325.294,
+  "tej": 15.748,
+  "tek": 114.944,
+  "tem": 57.259,
+  "ten": 532.975,
+  "teo": 17.003,
+  "tep": 11.201,
+  "ter": 487.127,
+  "tes": 65.953,
+  "tet": 229.719,
+  "teu": 11.055,
+  "tew": 9.053,
+  "tex": 0.657,
+  "tey": 37.732,
+  "tez": 28.221,
+  "tha": 0.657,
+  "the": 1.523,
+  "thy": 1.523,
+  "ti$": 7.617,
+  "tia": 5.227,
+  "tic": 0.657,
+  "tik": 1.523,
+  "tim": 1.523,
+  "tin": 3.703,
+  "tio": 3.047,
+  "tip": 1.523,
+  "tis": 1.523,
+  "tna": 0.657,
+  "to$": 2175.658,
+  "toa": 43.802,
+  "tob": 217.68,
+  "toc": 122.816,
+  "tod": 138.586,
+  "toe": 35.406,
+  "tof": 27.027,
+  "tog": 260.444,
+  "toh": 168.263,
+  "toi": 177.797,
+  "toj": 89.656,
+  "tok": 1170.52,
+  "tom": 1271.673,
+  "ton": 450.75,
+  "too": 250.291,
+  "top": 8.875,
+  "tor": 582.012,
+  "tos": 626.089,
+  "tot": 164.109,
+  "tou": 1386.638,
+  "tow": 68.895,
+  "toy": 475.629,
+  "toz": 94.413,
+  "tra": 2.18,
+  "tsa": 0.689,
+  "tsi": 0.657,
+  "tsu": 8417.863,
+  "tta": 98.323,
+  "tte": 32.181,
+  "tth": 1.523,
+  "tto": 97.172,
+  "tts": 23.117,
+  "tu$": 0.657,
+  "tun": 2.627,
+  "tur": 0.657,
+  "two": 1.523,
+  "ty$": 1.523,
+  "ua$": 75.669,
+  "uaa": 1.523,
+  "uab": 1.345,
+  "uag": 2.659,
+  "uai": 36.276,
+  "uaj": 2.723,
+  "uak": 60.936,
+  "uam": 16.451,
+  "uan": 114.373,
+  "uao": 2.18,
+  "uar": 12.756,
+  "uas": 19.848,
+  "uat": 12.578,
+  "uaw": 0.657,
+  "uay": 4.57,
+  "uaz": 2.659,
+  "uba": 493.155,
+  "ubb": 1.313,
+  "ube": 183.839,
+  "ubi": 139.039,
+  "ubo": 724.203,
+  "ubu": 310.679,
+  "uby": 4.392,
+  "ucc": 6.33,
+  "uch": 2507.925,
+  "uda": 878.076,
+  "udd": 1.313,
+  "ude": 201.494,
+  "udi": 15.103,
+  "udj": 3.047,
+  "udo": 482.828,
+  "udz": 6.636,
+  "ue$": 648.334,
+  "uea": 7.658,
+  "ueb": 26.251,
+  "uec": 15.377,
+  "ued": 57.276,
+  "uee": 2.755,
+  "uef": 9.45,
+  "ueg": 45.906,
+  "ueh": 37.425,
+  "uei": 138.567,
+  "uej": 16.436,
+  "uek": 107.621,
+  "uem": 159.537,
+  "uen": 273.489,
+  "ueo": 17.107,
+  "uer": 19.188,
+  "ues": 54.529,
+  "uet": 93.484,
+  "ueu": 8.136,
+  "uew": 4.789,
+  "uey": 22.959,
+  "uez": 18.453,
+  "ufa": 4.57,
+  "ufe": 1.523,
+  "ufi": 1.523,
+  "ufo": 1.523,
+  "ufu": 275.368,
+  "uga": 1217.991,
+  "uge": 486.013,
+  "ugi": 738.044,
+  "ugo": 373.162,
+  "ugu": 442.541,
+  "ugy": 74.927,
+  "uha": 548.574,
+  "uhe": 125.801,
+  "uhi": 410.674,
+  "uho": 354.561,
+  "uhy": 10.964,
+  "ui$": 560.506,
+  "uia": 7.439,
+  "uib": 28.408,
+  "uic": 181.222,
+  "uid": 63.987,
+  "uie": 35.397,
+  "uif": 6.362,
+  "uig": 55.343,
+  "uih": 36.906,
+  "uii": 17.627,
+  "uij": 34.943,
+  "uik": 191.974,
+  "uim": 48.093,
+  "uin": 216.127,
+  "uio": 13.235,
+  "uir": 55.246,
+  "uis": 180.235,
+  "uit": 79.813,
+  "uiu": 8.542,
+  "uiw": 56.125,
+  "uiy": 23.525,
+  "uiz": 37.051,
+  "uja": 47.693,
+  "uje": 1.523,
+  "uji": 2136.406,
+  "ujo": 237.102,
+  "uju": 182.915,
+  "uka": 2131.014,
+  "ukd": 0.657,
+  "uke": 957.107,
+  "uki": 1881.298,
+  "ukk": 33.305,
+  "uko": 823.269,
+  "uku": 1384.545,
+  "uky": 105.16,
+  "uli": 2.212,
+  "um$": 0.657,
+  "uma": 1908.328,
+  "ume": 693.52,
+  "umi": 2309.726,
+  "umo": 555.571,
+  "ums": 0.657,
+  "umu": 248.158,
+  "umy": 52.85,
+  "un$": 616.778,
+  "una": 1318.078,
+  "unb": 37.046,
+  "unc": 22.133,
+  "und": 54.939,
+  "une": 981.884,
+  "unf": 2.212,
+  "ung": 84.67,
+  "unh": 18.582,
+  "uni": 652.053,
+  "unj": 71.017,
+  "unk": 110.41,
+  "unm": 38.868,
+  "unn": 51.382,
+  "uno": 1196.99,
+  "unp": 32.803,
+  "unr": 49.925,
+  "uns": 128.037,
+  "unt": 46.134,
+  "unu": 89.146,
+  "unw": 4.392,
+  "uny": 54.384,
+  "unz": 43.47,
+  "uo$": 201.585,
+  "uoa": 1.313,
+  "uob": 5.317,
+  "uoc": 8.008,
+  "uod": 12.733,
+  "uoe": 0.657,
+  "uof": 0.689,
+  "uog": 10.731,
+  "uoh": 2.723,
+  "uoi": 8.875,
+  "uoj": 2.002,
+  "uok": 122.475,
+  "uom": 36.898,
+  "uon": 79.843,
+  "uoo": 16.851,
+  "uor": 16.944,
+  "uos": 12.14,
+  "uot": 26.835,
+  "uou": 123.823,
+  "uow": 0.689,
+  "uoy": 10.731,
+  "uoz": 8.072,
+  "up$": 0.657,
+  "upa": 11.183,
+  "upe": 2.659,
+  "upi": 11.831,
+  "upo": 15.137,
+  "upp": 2.002,
+  "upu": 8.875,
+  "ura": 2921.776,
+  "ure": 317.094,
+  "urg": 0.657,
+  "uri": 1067.678,
+  "urk": 0.657,
+  "urm": 0.657,
+  "uro": 1344.227,
+  "uru": 1008.025,
+  "ury": 137.072,
+  "usa": 1318.53,
+  "use": 515.345,
+  "ush": 1815.306,
+  "usi": 1.523,
+  "uso": 246.264,
+  "uss": 19.145,
+  "ust": 0.657,
+  "usu": 699.645,
+  "uta": 1309.272,
+  "utc": 0.657,
+  "ute": 231.858,
+  "uti": 1.523,
+  "uto": 724.968,
+  "uts": 632.355,
+  "utt": 27.918,
+  "uty": 1.523,
+  "uu$": 1367.126,
+  "uua": 28.291,
+  "uub": 82.868,
+  "uuc": 114.291,
+  "uud": 111.941,
+  "uue": 99.523,
+  "uuf": 27.092,
+  "uug": 194.665,
+  "uuh": 104.126,
+  "uui": 66.593,
+  "uuj": 183.336,
+  "uuk": 281.034,
+  "uum": 141.337,
+  "uun": 203.19,
+  "uuo": 46.718,
+  "uup": 2.18,
+  "uur": 285.914,
+  "uus": 307.475,
+  "uut": 129.588,
+  "uuu": 24.173,
+  "uuw": 11.411,
+  "uuy": 61.596,
+  "uuz": 119.967,
+  "uwa": 555.468,
+  "uwe": 62.282,
+  "uwi": 12.187,
+  "uwo": 27.276,
+  "uya": 729.298,
+  "uyi": 1.523,
+  "uyo": 322.122,
+  "uyu": 320.718,
+  "uza": 533.41,
+  "uze": 157.814,
+  "uzo": 184.656,
+  "uzu": 687.803,
+  "va$": 0.657,
+  "vie": 1.313,
+  "wa$": 5331.38,
+  "waa": 16.323,
+  "wab": 94.804,
+  "wac": 82.934,
+  "wad": 275.598,
+  "wae": 38.967,
+  "waf": 21.978,
+  "wag": 203.817,
+  "wah": 100.765,
+  "wai": 163.715,
+  "waj": 80.026,
+  "wak": 936.631,
+  "wam": 207.192,
+  "wan": 396.302,
+  "wao": 54.172,
+  "wap": 4.214,
+  "war": 492.655,
+  "was": 373.248,
+  "wat": 437.857,
+  "wau": 40.107,
+  "waw": 23.192,
+  "way": 87.099,
+  "waz": 115.078,
+  "we$": 178.062,
+  "wec": 0.689,
+  "wei": 1.523,
+  "wej": 1.523,
+  "wek": 21.328,
+  "wem": 18.071,
+  "wen": 9.141,
+  "wer": 6.094,
+  "wet": 4.57,
+  "wew": 1.523,
+  "wha": 0.657,
+  "wi$": 24.229,
+  "wik": 6.094,
+  "win": 4.424,
+  "wio": 1.523,
+  "wis": 7.617,
+  "wit": 3.047,
+  "wiw": 3.736,
+  "wo$": 131.825,
+  "woa": 1.523,
+  "wob": 0.657,
+  "woc": 3.047,
+  "wod": 1.523,
+  "woe": 1.523,
+  "wog": 0.657,
+  "woi": 5.227,
+  "woj": 1.523,
+  "wok": 11.353,
+  "wom": 3.047,
+  "won": 6.604,
+  "wor": 16.758,
+  "wos": 7.617,
+  "wot": 7.617,
+  "wou": 1.523,
+  "wow": 4.57,
+  "woy": 2.18,
+  "woz": 2.869,
+  "wul": 0.689,
+  "xan": 0.657,
+  "xas": 0.657,
+  "xia": 1.313,
+  "xu$": 0.689,
+  "ya$": 2236.858,
+  "yaa": 21.126,
+  "yab": 264.43,
+  "yac": 198.11,
+  "yad": 179.23,
+  "yae": 91.769,
+  "yaf": 23.049,
+  "yag": 326.571,
+  "yah": 158.311,
+  "yai": 76.596,
+  "yaj": 80.805,
+  "yak": 592.749,
+  "yam": 2078.086,
+  "yan": 519.19,
+  "yao": 93.911,
+  "yap": 3.703,
+  "yar": 86.332,
+  "yas": 1014.122,
+  "yat": 360.327,
+  "yau": 65.027,
+  "yaw": 48.256,
+  "yay": 89.087,
+  "yaz": 98.435,
+  "yey": 1.523,
+  "yi$": 1.523,
+  "yo$": 806.44,
+  "yoa": 16.191,
+  "yob": 48.785,
+  "yoc": 15.237,
+  "yod": 89,
+  "yoe": 19.781,
+  "yof": 21.395,
+  "yog": 58.66,
+  "yoh": 103.528,
+  "yoi": 99.139,
+  "yoj": 48.638,
+  "yok": 673.917,
+  "yom": 210.708,
+  "yon": 435.838,
+  "yoo": 33.381,
+  "yop": 1.97,
+  "yor": 343.603,
+  "yos": 1027.325,
+  "yot": 192.243,
+  "you": 2353.045,
+  "yow": 20.406,
+  "yoy": 40.049,
+  "yoz": 58.137,
+  "ypt": 0.657,
+  "yu$": 306.775,
+  "yua": 26.321,
+  "yub": 45.638,
+  "yuc": 11.411,
+  "yud": 47.124,
+  "yue": 27.334,
+  "yuf": 20.706,
+  "yug": 56.235,
+  "yuh": 66.391,
+  "yui": 99.275,
+  "yuj": 19.055,
+  "yuk": 624.923,
+  "yum": 312.452,
+  "yun": 207.719,
+  "yuo": 15.625,
+  "yup": 1.523,
+  "yur": 186.11,
+  "yus": 94.005,
+  "yut": 59.5,
+  "yuu": 1786.999,
+  "yuw": 13.509,
+  "yuy": 40.391,
+  "yuz": 83.951,
+  "yya": 4.661,
+  "za$": 168.281,
+  "zaa": 2.723,
+  "zab": 84.389,
+  "zac": 4.629,
+  "zad": 2.691,
+  "zae": 103.021,
+  "zaf": 2.212,
+  "zag": 18.803,
+  "zah": 18.056,
+  "zai": 151.457,
+  "zaj": 0.657,
+  "zak": 919.411,
+  "zam": 72.645,
+  "zan": 448.096,
+  "zao": 26.205,
+  "zar": 44.132,
+  "zas": 53.614,
+  "zat": 108.744,
+  "zau": 4.182,
+  "zaw": 890.83,
+  "zay": 21.007,
+  "zaz": 3.94,
+  "ze$": 211.497,
+  "zea": 2.212,
+  "zeb": 5.349,
+  "zec": 14.721,
+  "zed": 4.871,
+  "zee": 0.689,
+  "zef": 2.034,
+  "zeg": 14.575,
+  "zeh": 12.561,
+  "zei": 28.486,
+  "zej": 1.345,
+  "zek": 103.249,
+  "zem": 19.159,
+  "zen": 524.925,
+  "zeo": 6.695,
+  "zer": 23.242,
+  "zes": 9.564,
+  "zet": 24.987,
+  "zeu": 1.377,
+  "zew": 2.034,
+  "zey": 7.384,
+  "zez": 7.019,
+  "zho": 0.657,
+  "zil": 0.657,
+  "zo$": 68.153,
+  "zoa": 2.18,
+  "zob": 6.631,
+  "zoc": 0.657,
+  "zod": 2.691,
+  "zoe": 78.915,
+  "zof": 0.689,
+  "zog": 10.106,
+  "zoh": 6.823,
+  "zoi": 16.979,
+  "zok": 41.214,
+  "zom": 29.362,
+  "zon": 195.351,
+  "zoo": 6.905,
+  "zor": 29.137,
+  "zos": 6.102,
+  "zot": 6.727,
+  "zou": 607.668,
+  "zow": 2.002,
+  "zoy": 2.034,
+  "zoz": 2.034,
+  "zu$": 769.818,
+  "zua": 16.798,
+  "zub": 30.897,
+  "zuc": 62.697,
+  "zud": 27.404,
+  "zue": 70.313,
+  "zuf": 9.149,
+  "zug": 82.23,
+  "zuh": 124.347,
+  "zui": 184.785,
+  "zuj": 14.554,
+  "zuk": 698.52,
+  "zum": 722.714,
+  "zun": 212.378,
+  "zuo": 48.892,
+  "zup": 1.345,
+  "zur": 226.309,
+  "zus": 144.143,
+  "zut": 114.331,
+  "zuu": 26.689,
+  "zuw": 33.016,
+  "zuy": 92.329,
+  "zuz": 9.692,
+  "zzo": 0.657
+ }
+}

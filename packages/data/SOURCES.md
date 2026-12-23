@@ -9,7 +9,7 @@ Checked on 23 December 2026.
 | File | Unique names | Enough? |
 | --- | --- | --- |
 | slavic.csv | 484 | For a prototype |
-| japanese.csv | 146 | No, add JMnedict |
+| japanese.csv | 146 | Yes, with JMnedict |
 | arabic.csv | 165, first names only | No |
 | norse.csv | 131, modern Nordic | No |
 
@@ -28,7 +28,7 @@ Do not use `philipperemy/name-dataset`: its data comes from a Facebook leak.
 ## Obligations if the site is public
 
 - Credit EDRDG (JMnedict) and GeoNames on an About page, with links to their licenses.
-- Data derived from JMnedict must stay under CC BY-SA 4.0. Keep `generated/japanese.json` as its own file and say so here.
+- Data derived from JMnedict must stay under CC BY-SA 4.0. This covers `generated/japanese.json` and `generated/holdout/japanese.json`, which are kept as their own files.
 
 ## Wikidata count (not tested)
 

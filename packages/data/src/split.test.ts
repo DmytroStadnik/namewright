@@ -1,0 +1,31 @@
+import { expect, it } from "vitest";
+import { splitName } from "./split";
+
+it.each([
+  ["ana", "ana"],
+  ["ivanov", "iva-nov"],
+  ["petrovski", "pe-trov-ski"],
+  ["kovalenko", "ko-va-len-ko"],
+  ["mirkovich", "mir-ko-vich"],
+  ["tatyana", "ta-tya-na"],
+  ["sergey", "ser-gey"],
+  ["dmitry", "dmi-try"],
+])("splits Slavic %s into %s", (name, expected) => {
+  expect(splitName(name, "slavic").join("-")).toBe(expected);
+});
+
+it.each([
+  ["kenzou", "ken-zou"],
+  ["kyoutarou", "kyou-ta-rou"],
+  ["inoue", "ino-ue"],
+  ["nikkou", "nik-kou"],
+  ["natsumi", "na-tsu-mi"],
+  ["etchuu", "et-chuu"],
+  ["ryouko", "ryou-ko"],
+])("splits Japanese %s into %s", (name, expected) => {
+  expect(splitName(name, "japanese").join("-")).toBe(expected);
+});
+
+it("handles names without vowels", () => {
+  expect(splitName("krk", "slavic")).toEqual(["krk"]);
+});
