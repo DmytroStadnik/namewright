@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: fantasy-name-generator
+    runtime: static
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: apps/web/dist

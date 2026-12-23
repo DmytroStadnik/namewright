@@ -1,0 +1,135 @@
+# Design
+
+A browser tool that builds fantasy names from 2-4 letter parts, blends four language groups in the proportions the user sets, and repairs combinations that don't fit.
+
+## Scope
+
+- Groups: Slavic, Norse / Germanic (`norse`), Japanese, Arabic
+- Name types: character, clan, place, word
+- Mix: every name blends the chosen groups; the percentages don't split the list
+- Output: Latin letters only, no accents or apostrophes, first letter capitalized
+- Left out of version 1: accounts, a server, a parts editor, name meanings, other alphabets
+
+## Controls
+
+| Control | Options | Effect |
+| --- | --- | --- |
+| Group mix | Linked sliders, always 100% in total | Sets how likely each part is to be picked |
+| Name type | Character, clan, place, word | Chooses the endings and prefixes; word uses none |
+| Length | Short, medium, long | 2, 3 or 4 parts, counting the ending or prefix |
+| Sound | Masculine, neutral, feminine | Favors matching endings; characters only |
+| Realism | 0-100 | Sets how strict repair and ranking are |
+| Lock | Tap a part of a name | Keeps that part and rerolls the others |
+| Favorite | Star on a name | Saves it in this browser |
+
+A three-part name can't show a 10% share. Groups below about 20% appear in some names and not in others.
+
+## Generation pipeline
+
+1. Build 60 candidates: pick weighted parts, join them, add an ending or prefix.
+2. Score the mix of each and find its strongest group.
+3. Repair with that group's rules, within the edit limit.
+4. Score again and drop names that drifted too far.
+5. Remove near-duplicates (edit distance 1), rank by drift and show the best 10.
+
+If fewer than 10 survive, build another batch, up to 5 batches in total, then show what there is.
+
+**Picking.** `weight(part) = sum over groups of mix[group] * part.weights[group]`. Use only parts allowed in that position.
+
+**Joining.** Merge a doubled letter at a seam. Avoid three vowels in a row by picking again, up to 5 tries.
+
+**Locked parts.** Each result keeps its original parts beside the repaired text. A locked part goes back in as its original text at the same index, then the whole name is repaired again. Repair may still change letters in it, but prefers edits elsewhere.
+
+## Scoring
+
+Measures the mix a name actually has.
+
+1. Split `^name$` into overlapping letter triples.
+2. For each triple `t` and each available group `g`, with smoothing `a` (start at 0.1), group total `N` and vocabulary size `V`:
+
+   `p(t|g) = (count(t,g) + a) / (N(g) + a * V)`
+
+3. Turn these into shares: `share(g|t) = p(t|g)^k / sum over groups of p(t|g)^k`.
+4. Average the shares over the name's triples. The result is its measured mix.
+
+`k` sharpens the shares. Calibrate it on real names so that a typical name scores at least 80% for its own group. Without this, 100% on a slider can't be reached. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
+
+`drift` is the largest gap between any group's measured and chosen share, in points.
+
+## Repair
+
+Hard rules cover impossible combinations, soft rules untypical ones. Starting set:
+
+| Group | Hard rules | Soft rules |
+| --- | --- | --- |
+| Slavic | th -> t, w -> v | ae -> a |
+| Norse / Germanic | zh -> s, at most 3 consonants in a row | sh -> sk |
+| Japanese | Break up consonant clusters with a vowel, l -> r, final consonant only n | v -> b |
+| Arabic | p -> b, no cluster at the start | e -> i, o -> u |
+
+- `sh`, `ch`, `zh`, `kh` and `th` count as one consonant.
+- Japanese allows `n` before a consonant, doubled consonants, `ts`, and a consonant before `y` plus a vowel. Insert `o` after `t` or `d`, otherwise `u`.
+- One rule applied at one place is one edit.
+- Example: `kastmori` with Japanese strongest -> `kasutomori` (2 edits).
+
+## Realism
+
+| Realism | Rules applied | Maximum edits | Maximum drift |
+| --- | --- | --- | --- |
+| 0-33, strange | Hard | 1 | 30 |
+| 34-66, believable | Hard | 2 | 20 |
+| 67-100, close to real | Hard and soft | 3 | 25 |
+
+A name still breaking a hard rule at the edit limit is dropped, except in the strange range. All these limits are first guesses to tune by ear.
+
+## Data
+
+Names come from real lists. Only affixes and repair rules are written by hand.
+
+1. Collect at least 500 names per group.
+2. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound.
+3. Convert spelling with the table below.
+4. Cut names at syllable boundaries into parts of 2-4 letters.
+5. Count parts per group and position. Drop parts seen fewer than 3 times, or 2 when a group has under 1,000 names.
+6. Divide by the group's total, so a longer list doesn't dominate.
+7. Count letter triples per group, then write JSON.
+
+### Spelling conversion
+
+Apply the country row first, then the general row. The `country` column is in the raw files.
+
+| Applies to | Conversion |
+| --- | --- |
+| PL | sz -> sh, cz -> ch, rz and z with dot -> zh, ch -> kh, w -> v, l with stroke -> l, j -> y, c before a vowel other than i -> ts |
+| CZ, SK | ch -> kh, j -> y, r with caron -> r, c -> ts |
+| HR, BA, SI, RS, ME, MK | j -> y, c -> ts, d with stroke -> dzh |
+| Japanese | Drop macrons (o with macron -> o) |
+| Norse | thorn -> th, eth -> d, ae ligature -> ae, o with stroke -> o; drop the Old Norse case ending -r after a consonant (Einarr -> Einar) |
+| General | s with caron -> sh, c with caron or acute -> ch, z with caron -> zh, then remove remaining accents, apostrophes and hyphens |
+
+Accented letters such as c with caron must not be hit by the plain `c` rule. Some Serbian, Montenegrin and Macedonian names in the list are already anglicized, so check samples before applying the `j` and `c` rows to them.
+
+### Affixes
+
+| Group | Clan | Place | Masculine | Feminine |
+| --- | --- | --- | --- | --- |
+| Slavic | -ski, -enko | -grad, -pol | -mir, -slav | -mila, -ana |
+| Norse / Germanic | -son, -sen | -heim, -vik | -ulf, -ar | -dis, -hild |
+| Japanese | -moto, -mura | -yama, -kawa | -ro, -ta | -ko, -mi |
+| Arabic | al-, Bani | Dar, Wadi | -im, -ir | -a, -iya |
+
+Repair treats a prefix with a space or hyphen as a separate word.
+
+## Favorites
+
+Local storage, one key, with a version number:
+
+`{ version: 1, items: [{ id, text, settings, createdAt }] }`
+
+Wrap every read and write in try/catch. Broken data must never crash the page. Include a copy-all button, because clearing browser data deletes favorites.
+
+## Open questions
+
+- Does Wikidata hold at least 500 Slavic and 500 Arabic names?
+- Norse: Old Norse plus Icelandic is suggested, because modern lists are full of international names. Still to be confirmed.
+- Should a result that matches a real name be hidden or marked?

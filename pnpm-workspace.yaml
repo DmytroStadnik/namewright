@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - esbuild
+# Node version pnpm downloads and uses for this project's scripts
+useNodeVersion: 24.24.0
