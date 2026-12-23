@@ -68,14 +68,9 @@ Spec: Data, Repair.
 Done when: the checks from steps 1, 3 and 4 pass for all four groups.
 Show me: 20 names for each group at 100%, and 20 for an even four-way mix.
 
-## [ ] 7. Deploy
+## [x] 7. Latin, Greek and Anglo-Saxon
 
-- Check `render.yaml` against the current Render docs, then walk me through connecting the repository. I have little DevOps experience.
-- If the site will be public, add an About page with the credits from `packages/data/SOURCES.md`.
-
-## [x] 8. Latin, Greek and Anglo-Saxon
-
-Spec: Data, Scoring, Repair, Controls. Done before step 7.
+Spec: Data, Scoring, Repair, Controls.
 
 - Add the three groups with names from Wiktionary (`pnpm data:fetch latin greek anglosaxon`).
 - Test Anglo-Saxon against Norse first, by cross-validation. If the pair misses its targets, stop and tell me.
