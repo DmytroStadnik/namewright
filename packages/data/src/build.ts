@@ -28,7 +28,7 @@ for (const { id, names, shared, options } of await loadNames()) {
 
   console.log(`\n== ${id}`);
   console.log(`names ${names.size} (${[...kinds].map(([k, n]) => `${k} ${n}`).join(", ")})`);
-  console.log(`csv names dropped as shared ${shared}, held back ${heldBack.length}, used ${used.size}`);
+  console.log(`dropped as shared ${shared}, held back ${heldBack.length}, used ${used.size}`);
   console.log(`parts ${data.parts.length} seen at least ${options.minCount} times (start ${at("start")}, mid ${at("mid")}, end ${at("end")})`);
   console.log(`triples ${Object.keys(data.triples).length}`);
   console.log(`top 40: ${data.parts.slice(0, 40).map((p) => p.text).join(" ")}`);

@@ -1,8 +1,8 @@
-import { createScorer, type GroupId } from "@namegen/core";
+import { createScorer, GROUP_IDS } from "@namegen/core";
 import { expect, it } from "vitest";
-import japanese from "../generated/holdout/japanese.json";
-import slavic from "../generated/holdout/slavic.json";
+import { pairsOf, pickGroups, TARGETS } from "./compare";
 import { evaluate } from "./evaluate";
+import { heldBack } from "./heldBack";
 import { dataset } from "./index";
 
 it("averages the results and lists the worst names first", () => {
@@ -17,11 +17,16 @@ it("averages the results and lists the worst names first", () => {
   expect(result.misses.map((m) => m.name)).toEqual(["b", "c", "a"]);
 });
 
-it.each<[GroupId, string[]]>([
-  ["slavic", slavic],
-  ["japanese", japanese],
-])("held-back %s names reach the targets of step 3", (id, names) => {
-  const { correct, ownShare } = evaluate(createScorer(dataset.groups), id, names);
-  expect(correct).toBeGreaterThanOrEqual(0.85);
-  expect(ownShare).toBeGreaterThanOrEqual(0.8);
+it.each(pairsOf(GROUP_IDS))("held-back %s and %s names reach the targets for pairs", (...pair) => {
+  const scorer = createScorer(pickGroups(dataset.groups, pair));
+  for (const id of pair) {
+    const { correct, ownShare } = evaluate(scorer, id, heldBack[id]);
+    expect(correct).toBeGreaterThanOrEqual(TARGETS.pair.correct);
+    expect(ownShare).toBeGreaterThanOrEqual(TARGETS.pair.ownShare);
+  }
+});
+
+it.each(GROUP_IDS)("held-back %s names stand out among all four groups", (id) => {
+  const { correct } = evaluate(createScorer(dataset.groups), id, heldBack[id]);
+  expect(correct).toBeGreaterThanOrEqual(TARGETS.all.correct);
 });

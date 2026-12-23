@@ -77,7 +77,7 @@ for (const id of GROUP_IDS) {
 }
 
 const locked: LockedPart[] = options.lock.map((lock) => {
-  const [, index, text] = /^(\d+):([a-z]+)$/.exec(lock) ?? fail(`Can't read --lock ${lock}`);
+  const [, index, text] = /^(\d+):([A-Za-z]+[ -]?)$/.exec(lock) ?? fail(`Can't read --lock ${lock}`);
   return { index: Number(index), text: text! };
 });
 

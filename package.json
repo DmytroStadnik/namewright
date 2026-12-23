@@ -11,6 +11,7 @@
     "names": "tsx packages/data/src/names.ts",
     "calibrate": "tsx packages/data/src/calibrate.ts",
     "eval": "tsx packages/data/src/eval.ts",
+    "data:fetch": "tsx packages/data/src/fetch.ts",
     "data:build": "tsx packages/data/src/build.ts",
     "typecheck": "pnpm -r typecheck",
     "check": "pnpm typecheck && pnpm test && pnpm build"

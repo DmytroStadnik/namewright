@@ -26,6 +26,27 @@ it.each([
   expect(splitName(name, "japanese").join("-")).toBe(expected);
 });
 
+it.each([
+  ["ashild", "as-hild"],
+  ["eyvind", "ey-vind"],
+  ["geirmund", "geir-mund"],
+  ["thorbjorg", "thor-bjorg"],
+  ["hallgils", "hall-gils"],
+  ["bryndis", "bryn-dis"],
+])("splits Norse %s into %s", (name, expected) => {
+  expect(splitName(name, "norse").join("-")).toBe(expected);
+});
+
+it.each([
+  ["maghribi", "magh-ri-bi"],
+  ["haidar", "hai-dar"],
+  ["hamza", "ham-za"],
+  ["khadija", "kha-di-ja"],
+  ["yahya", "yah-ya"],
+])("splits Arabic %s into %s", (name, expected) => {
+  expect(splitName(name, "arabic").join("-")).toBe(expected);
+});
+
 it("handles names without vowels", () => {
   expect(splitName("krk", "slavic")).toEqual(["krk"]);
 });

@@ -14,6 +14,8 @@ export const DATA_CONFIG = {
   maxPartLength: 4,
   /** Longest JMnedict name kept, counted after spelling conversion. */
   maxJmnedictLength: 10,
+  /** Most Slavic surnames taken from Wikidata, so they don't crowd out the given names. */
+  maxExtraSurnames: 3000,
 } as const;
 
 export const GENERATE_CONFIG = {
@@ -57,7 +59,7 @@ export const SCORE_CONFIG = {
   /** How much a triple counts the evidence of the one next to it. */
   neighbour: 0.25,
   /** Sharpens the shares. Chosen with `pnpm calibrate`. */
-  sharpness: 0.75,
+  sharpness: 1.5,
   /** Frequency given to a triple no chosen group has, when measuring familiarity. */
   unseenFrequency: 1e-6,
 } as const;
@@ -68,7 +70,8 @@ export const CALIBRATION_CONFIG = {
   seed: 1,
   /** Most names tested per group and fold. */
   sample: 500,
-  sharpnessSteps: [0.25, 0.375, 0.5, 0.625, 0.75, 1, 1.5, 2],
-  /** Own-group share to reach in both groups: the target of 80% plus a margin. */
-  minShare: 0.82,
+  sharpnessSteps: [0.5, 0.75, 1, 1.5, 2, 3],
+  neighbourSteps: [0.25, 0.35, 0.5],
+  /** Own-group share to reach in every pair of groups: the target of step 3. */
+  minShare: 0.8,
 } as const;

@@ -1,5 +1,7 @@
 import type { Dataset, Group, GroupId, Part } from "@namegen/core";
+import arabic from "../generated/arabic.json";
 import japanese from "../generated/japanese.json";
+import norse from "../generated/norse.json";
 import slavic from "../generated/slavic.json";
 import { affixes } from "./affixes";
 import type { GroupData } from "./group";
@@ -12,9 +14,7 @@ export function mergeGroups(all: GroupData[]): Dataset {
   const parts = new Map<string, Part>();
   const groups: Partial<Record<GroupId, Group>> = {};
   for (const { id, parts: groupParts, triples } of all) {
-    const rules = groupRules[id];
-    if (!rules) throw new Error(`No repair rules for ${id}`);
-    groups[id] = { id, triples, ...rules };
+    groups[id] = { id, triples, ...groupRules[id] };
     for (const { text, weights } of groupParts) {
       const part = parts.get(text) ?? {
         text,
@@ -29,4 +29,4 @@ export function mergeGroups(all: GroupData[]): Dataset {
   return { parts: [...parts.values()], affixes, groups };
 }
 
-export const dataset: Dataset = mergeGroups([slavic, japanese] as GroupData[]);
+export const dataset: Dataset = mergeGroups([slavic, norse, japanese, arabic] as GroupData[]);

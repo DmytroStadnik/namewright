@@ -32,7 +32,7 @@ A three-part name can't show a 10% share. Groups below about 20% appear in some 
 2. Score the mix of each and find its strongest group among the chosen ones.
 3. Repair with that group's rules, within the edit limit.
 4. Score again and drop names that drifted too far.
-5. Rank by drift and familiarity (see Realism), remove near-duplicates (edit distance 1) and show the best 10. At most 3 of 10 may end in the same part, unless the list can't be filled otherwise or that part is locked. With locked parts, near-duplicates may fill a short list.
+5. Rank by drift and familiarity (see Realism), remove near-duplicates (edit distance 1) and show the best 10. At most 3 of 10 may share an ending or prefix, unless the list can't be filled otherwise or that part is locked. With locked parts, near-duplicates may fill a short list.
 
 If fewer than 10 survive, build another batch, up to 5 batches in total, then show what there is.
 
@@ -56,10 +56,10 @@ Measures the mix a name actually has.
    `p(t|g) = (count(t,g) + a) / (N(g) + a * V)`
 
 3. Let neighbours help: `e(t|g)` is the sum of `log p(u|g) * 0.25^d` over all triples `u` in the name, where `d` is the distance from `t`. An unclear `iva` leans Slavic when `nov` follows. Stronger settings push blended names towards one group.
-4. Turn these into shares: `share(g|t) = exp(k * e(t|g)) / sum over groups of exp(k * e(t|g))`.
+4. Compare only the groups in the chosen mix; a single group is compared with all four. Turn the sums into shares: `share(g|t) = exp(k * e(t|g)) / sum over groups of exp(k * e(t|g))`.
 5. Average the shares over the name's triples. The result is its measured mix.
 
-`k` sharpens the shares; calibration gave 0.75. Calibrate it on real names so that a typical name scores at least 80% for its own group. Without this, 100% on a slider can't be reached. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
+`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 80% for its own group. Without this, 100% on a slider can't be reached. The targets hold for each pair of groups: 85% of held-back names score highest for their own group, with an average own share of 80%. Among all four groups at once, 80% must score highest. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
 
 `drift` is the largest gap between any group's measured and chosen share, in points.
 
@@ -74,7 +74,8 @@ Hard rules cover impossible combinations, soft rules untypical ones. Starting se
 | Japanese | Break up consonant clusters with a vowel, l -> r, final consonant only n | v -> b |
 | Arabic | p -> b, no cluster at the start | e -> i, o -> u |
 
-- `sh`, `ch`, `zh`, `kh` and `th` count as one consonant.
+- `sh`, `ch`, `zh`, `kh`, `th`, `gh` and `dh` count as one consonant. A `j` after a consonant, as in `bjorn`, doesn't count.
+- Arabic opens a cluster at the start with `i`: `mbarek` -> `mibarek`.
 - Japanese allows `n` before a consonant, doubled consonants, `ts`, and a consonant before `y` plus a vowel. Insert `o` after `t` or `d`, otherwise `u`.
 - One rule applied at one place is one edit.
 - Example: `kastmori` with Japanese strongest -> `kasutomori` (2 edits).
@@ -102,7 +103,7 @@ These chances run in a straight line between the two ends:
 
 Names come from real lists. Only affixes and repair rules are written by hand.
 
-1. Collect at least 500 names per group.
+1. Collect at least 500 names per group. `pnpm data:fetch` downloads the larger lists into `raw/`. Use at most 3,000 surnames from them per group.
 2. Convert spelling with the table below.
 3. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound. Always compare all four lists in `raw/`, even when building only some groups, so that Arabic names in the Bosnian data don't count as Slavic. Comparing after conversion catches spelling variants.
 4. Cut names at syllable boundaries into parts of 2-4 letters.
@@ -123,6 +124,8 @@ Apply the country row first, then the general row. The `country` column is in th
 | HR, BA, SI, RS, ME | j -> y, c -> ts, d with stroke -> dzh |
 | MK | j -> y, c -> ch, d with stroke -> dzh. The list lost its accents, so its c stands for c with caron |
 | BY | j -> y, ch -> kh, u with breve -> v |
+| Icelandic | Drop the ending -ur after a consonant (Eymundur -> Eymund) |
+| Arabic | Drop the article (Al-Asir -> Asir), French ou -> u |
 | Japanese | Write long vowels out: o with macron -> ou, u with macron -> uu |
 | Norse | thorn -> th, eth -> d, ae ligature -> ae, o with stroke -> o; drop the Old Norse case ending -r after a consonant (Einarr -> Einar) |
 | General | s with caron -> sh, c with caron or acute -> ch, z with caron -> zh, then remove remaining accents, apostrophes and hyphens |
@@ -134,11 +137,9 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 | Group | Clan | Place | Masculine | Feminine |
 | --- | --- | --- | --- | --- |
 | Slavic | -ski, -enko, -ov, -vich, -chuk | -grad, -pol, -ovo, -itsa, -gora | -mir, -slav, -dan, -bor, -rad | -mila, -ana, -ina, -ena, -ka |
-| Norse / Germanic | -son, -sen | -heim, -vik | -ulf, -ar | -dis, -hild |
+| Norse / Germanic | -son, -sen, -ing, -ung, -gard | -heim, -vik, -dal, -fjord, -borg | -ulf, -ar, -mund, -grim, -bjorn | -dis, -hild, -run, -frid, -ny |
 | Japanese | -moto, -mura, -saki, -shita, -naka | -yama, -kawa, -shima, -hama, -saka | -ro, -ta, -ki, -to, -suke | -ko, -mi, -ka, -na, -ne |
-| Arabic | al-, Bani | Dar, Wadi | -im, -ir | -a, -iya |
-
-Norse and Arabic get their longer lists in step 6.
+| Arabic | al-, Bani, Abu, Ibn, -awi | Dar, Wadi, Bir, Jebel, -iya | -im, -ir, -id, -ud, -an | -a, -iya, -ima, -ina, -ada |
 
 Repair treats a prefix with a space or hyphen as a separate word.
 
@@ -154,6 +155,4 @@ Wrap every read and write in try/catch. Broken data must never crash the page. I
 
 ## Open questions
 
-- Does Wikidata hold at least 500 Slavic and 500 Arabic names?
-- Norse: Old Norse plus Icelandic is suggested, because modern lists are full of international names. Still to be confirmed.
 - Should a result that matches a real name be hidden or marked?

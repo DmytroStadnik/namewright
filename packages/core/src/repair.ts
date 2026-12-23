@@ -57,8 +57,8 @@ export function breaksRules(text: string, group: Group): boolean {
   }
   let run = 0;
   for (const unit of toUnits(text)) {
-    // y glides between consonants and vowels, so it doesn't count either way.
-    if (unit === "y") continue;
+    // A y, or a j after a consonant as in "bjorn", glides into the vowel and doesn't count.
+    if (unit === "y" || (unit === "j" && run > 0)) continue;
     run = /[aeiou]/.test(unit) ? 0 : run + 1;
     if (run > group.maxCluster) return true;
   }

@@ -74,6 +74,23 @@ describe("convertName", () => {
       ["Ivar", "ivar"],
     ]);
   });
+  describe("Icelandic", () => {
+    check("norse", ["IS"], [
+      ["Eymundur", "eymund"],
+      ["Þórður", "thord"],
+      ["Gunnar", "gunnar"],
+    ]);
+  });
+  describe("Arabic", () => {
+    check("arabic", ["AR"], [
+      ["Al-Asir", "asir"],
+      ["As-Samaraʾi", "samarai"],
+      ["Souad", "suad"],
+      ["Khalīl", "khalil"],
+      ["Asʻad", "asad"],
+      ["Alya", "alya"],
+    ]);
+  });
   describe("General", () => {
     check("slavic", ["RU"], [
       ["Šima", "shima"],

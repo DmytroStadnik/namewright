@@ -37,6 +37,27 @@ describe("generated names", () => {
     expect(full).toBeGreaterThanOrEqual(95);
   });
 
+  it.each<[string, Partial<Mix>]>([
+    ["Norse", { norse: 1 }],
+    ["Arabic", { arabic: 1 }],
+    ["Norse and Arabic", { norse: 0.6, arabic: 0.4 }],
+    ["an even four-way mix", { slavic: 0.25, norse: 0.25, japanese: 0.25, arabic: 0.25 }],
+  ])("fill the list for %s", (_, shares) => {
+    const mix = { slavic: 0, norse: 0, japanese: 0, arabic: 0, ...shares };
+    for (const type of ["character", "clan", "place"] as const) {
+      let full = 0;
+      for (let seed = 1; seed <= 20; seed++) {
+        const names = generateNames(dataset, { ...base, mix, type, seed });
+        if (names.length === 10) full++;
+        // Letters only, plus a space or hyphen from a prefix.
+        for (const { text } of names) expect(text).toMatch(/^([A-Z][a-z]+ |al-)?[A-Z][a-z]+$/);
+        const prefixed = names.filter(({ text }) => text.startsWith("al-") || text.startsWith("Dar "));
+        expect(prefixed.length).toBeLessThanOrEqual(6);
+      }
+      expect(full).toBeGreaterThanOrEqual(19);
+    }
+  });
+
   it("changes clearly between low and high realism", () => {
     const names = (realism: number) => generateNames(dataset, { ...base, realism }).map((n) => n.text);
     const strange = new Set(names(10));

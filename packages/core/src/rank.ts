@@ -1,8 +1,8 @@
 import { GENERATE_CONFIG } from "./config";
-import { buildCandidate, capitalize } from "./generate";
+import { buildCandidate, capitalize, preparePools, type PartPools } from "./generate";
 import { realismLevel } from "./realism";
 import { repairName } from "./repair";
-import { createRng } from "./rng";
+import { createRng, type Rng } from "./rng";
 import { createScorer, driftBetween, strongestGroup, type Scorer } from "./score";
 import { GROUP_IDS, type Dataset, type GeneratedName, type Mix, type Segment, type Settings } from "./types";
 
@@ -33,10 +33,11 @@ function tryName(
   dataset: Dataset,
   settings: Settings,
   scorer: Scorer,
-  rng: ReturnType<typeof createRng>,
+  rng: Rng,
+  pools: PartPools,
 ): Ranked | undefined {
   const level = realismLevel(settings.realism);
-  const { prefix, body, owners, parts } = buildCandidate(dataset, settings, rng);
+  const { prefix, body, owners, parts } = buildCandidate(dataset, settings, rng, pools);
 
   // Only the chosen groups may repair a name.
   const measured = scorer.measure(prefix + body);
@@ -65,7 +66,7 @@ function tryName(
   return { text: full, parts, segments, measuredMix, drift, edits, rank };
 }
 
-/** Takes the best names that differ enough, with at most `sameEnding` per last part. */
+/** Takes the best names that differ enough, with at most `sameEnding` per ending or prefix. */
 function pickBest(
   pool: Ranked[],
   count: number,
@@ -73,18 +74,28 @@ function pickBest(
   isDuplicate = isNearDuplicate,
 ): Ranked[] {
   const best: Ranked[] = [];
-  const endings = new Map<string, number>();
+  const uses = new Map<string, number>();
   for (const name of pool) {
     if (best.length === count) break;
-    const ending = name.parts.at(-1)!;
-    const used = endings.get(ending) ?? 0;
-    if (used >= sameEnding) continue;
+    // A prefix such as "Dar " repeats just as noticeably as an ending.
+    const repeats = name.parts.filter((part, i) => i === name.parts.length - 1 || /[ -]$/.test(part));
+    if (repeats.some((part) => (uses.get(part) ?? 0) >= sameEnding)) continue;
     const text = name.text.toLowerCase();
     if (best.some((other) => isDuplicate(other.text.toLowerCase(), text))) continue;
     best.push(name);
-    endings.set(ending, used + 1);
+    for (const part of repeats) uses.set(part, (uses.get(part) ?? 0) + 1);
   }
   return best;
+}
+
+/**
+ * A blend is only compared with its own groups: how Norse a Slavic and Japanese name sounds
+ * doesn't matter. A single group needs the others to be compared with.
+ */
+export function groupsToCompare(dataset: Dataset, mix: Mix): Dataset["groups"] {
+  const chosen = GROUP_IDS.filter((id) => mix[id] > 0 && dataset.groups[id]);
+  if (chosen.length < 2) return dataset.groups;
+  return Object.fromEntries(chosen.map((id) => [id, dataset.groups[id]]));
 }
 
 /**
@@ -95,15 +106,18 @@ export function generateNames(dataset: Dataset, settings: Settings): GeneratedNa
   const { count, length, locked, seed } = settings;
   const { batchSize, maxBatches, partCount, sameEndingShare } = GENERATE_CONFIG;
   const rng = createRng(seed);
-  const scorer = createScorer(dataset.groups);
-  const endingLocked = locked.some((lock) => lock.index === partCount[length] - 1);
-  const sameEnding = endingLocked ? count : Math.ceil(count * sameEndingShare);
+  const pools = preparePools(dataset, settings.mix);
+  const scorer = createScorer(groupsToCompare(dataset, settings.mix));
+  const affixLocked = locked.some(
+    (lock) => lock.index === partCount[length] - 1 || /[ -]$/.test(lock.text),
+  );
+  const sameEnding = affixLocked ? count : Math.ceil(count * sameEndingShare);
 
   const pool: Ranked[] = [];
   let best: Ranked[] = [];
   for (let batch = 0; batch < maxBatches && best.length < count; batch++) {
     for (let i = 0; i < batchSize; i++) {
-      const name = tryName(dataset, settings, scorer, rng);
+      const name = tryName(dataset, settings, scorer, rng, pools);
       if (name) pool.push(name);
     }
     pool.sort((a, b) => a.rank - b.rank || (a.text < b.text ? -1 : 1));

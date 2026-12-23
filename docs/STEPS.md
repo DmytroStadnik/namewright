@@ -59,7 +59,7 @@ Spec: Controls, Favorites.
 Done when: tests cover the slider logic and loading missing, broken or old favorites.
 Show me: the running page.
 
-## [ ] 6. Norse and Arabic
+## [x] 6. Norse and Arabic
 
 Spec: Data, Repair.
 

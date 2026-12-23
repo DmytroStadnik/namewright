@@ -1,8 +1,9 @@
+import type { GroupId } from "@namegen/core";
 import { describe, expect, it } from "vitest";
 import { groupRules } from "./rules";
 
-function applyHard(name: string, group: "slavic" | "japanese"): string {
-  return groupRules[group]!.rules
+function applyHard(name: string, group: GroupId): string {
+  return groupRules[group].rules
     .filter((rule) => rule.severity === "hard")
     .reduce((text, rule) => text.replace(new RegExp(rule.pattern, "g"), rule.fix), name);
 }
@@ -22,6 +23,17 @@ describe("Japanese rules", () => {
     "leave %s alone",
     (name) => expect(applyHard(name, "japanese")).toBe(name),
   );
+});
+
+it("Arabic rules replace p and open a cluster at the start", () => {
+  expect(applyHard("paruk", "arabic")).toBe("baruk");
+  expect(applyHard("mbarek", "arabic")).toBe("mibarek");
+  expect(applyHard("ghrib", "arabic")).toBe("ghirib");
+  for (const name of ["ghazi", "khalid", "yahya", "hamza"]) expect(applyHard(name, "arabic")).toBe(name);
+});
+
+it("Norse rules replace zh", () => {
+  expect(applyHard("zhorgrim", "norse")).toBe("sorgrim");
 });
 
 it("Slavic rules replace th and w", () => {

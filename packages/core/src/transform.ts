@@ -11,7 +11,7 @@ const RELATED = new Map(PAIRS.flatMap(([a, b]) => [[a!, b!], [b!, a!]]));
 
 /** Letters, with pairs such as "ch" that count as one consonant kept together. */
 export function toUnits(text: string): string[] {
-  return text.match(/sh|ch|zh|kh|th|ts|./g) ?? [];
+  return text.match(/sh|ch|zh|kh|th|ts|gh|dh|./g) ?? [];
 }
 
 function pickIndex(units: string[], allowed: (unit: string) => boolean, rng: Rng): number {

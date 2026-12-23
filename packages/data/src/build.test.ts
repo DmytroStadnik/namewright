@@ -1,31 +1,27 @@
-import { readFileSync } from "node:fs";
-import { DATA_CONFIG, GROUP_IDS, type GroupId } from "@namegen/core";
+import { GROUP_IDS } from "@namegen/core";
 import { describe, expect, it } from "vitest";
-import heldBackJapanese from "../generated/holdout/japanese.json";
-import heldBackSlavic from "../generated/holdout/slavic.json";
+import arabic from "../generated/arabic.json";
+import norse from "../generated/norse.json";
 import slavic from "../generated/slavic.json";
 import { buildGroup, holdBack } from "./group";
+import { heldBack } from "./heldBack";
 import { dataset, mergeGroups } from "./index";
-import { parseCsv, toNameList, withoutShared, type Kind, type NameList } from "./sources";
+import { loadNames } from "./load";
+import type { Kind, NameList } from "./sources";
 
-const readList = (id: GroupId): NameList =>
-  toNameList(parseCsv(readFileSync(new URL(`../raw/${id}.csv`, import.meta.url), "utf8")), id);
-
-function cleanSlavic(): NameList {
-  return withoutShared(readList("slavic"), GROUP_IDS.filter((id) => id !== "slavic").map(readList));
-}
+// Only the Japanese data needs JMnedict, which isn't in the repository.
+const loaded = (await loadNames({ jmnedict: false })).filter(({ id }) => id !== "japanese");
 
 describe("generated data", () => {
-  // Slavic doesn't depend on JMnedict, so it can be rebuilt anywhere.
-  it("matches a fresh build", () => {
-    const { used, heldBack } = holdBack(cleanSlavic());
-    const minCount = DATA_CONFIG.minPartCountSmall;
-    expect(buildGroup("slavic", used, { minCount, balanceKinds: false })).toEqual(slavic);
-    expect(heldBack).toEqual(heldBackSlavic);
+  it.each(loaded)("matches a fresh build of $id", ({ id, names, options }) => {
+    const files = { slavic, norse, arabic, japanese: undefined };
+    const fresh = holdBack(names);
+    expect(buildGroup(id, fresh.used, options)).toEqual(files[id]);
+    expect(fresh.heldBack).toEqual(heldBack[id]);
   });
 
   it("has at least 100 parts per group, all of 2-4 letters", () => {
-    for (const id of ["slavic", "japanese"] as const) {
+    for (const id of GROUP_IDS) {
       const uses = ["start", "mid", "end"] as const;
       const parts = dataset.parts.filter((part) => uses.some((use) => part.weights[use][id] > 0));
       expect(parts.length).toBeGreaterThanOrEqual(100);
@@ -36,10 +32,10 @@ describe("generated data", () => {
     }
   });
 
-  it("keeps other groups' names out of the Slavic list", () => {
-    const names = cleanSlavic();
-    expect(names.has("ahmed")).toBe(false);
-    expect(heldBackJapanese.some((name) => names.has(name))).toBe(false);
+  it("has no name in two groups", () => {
+    const all = [...loaded.flatMap(({ names }) => [...names.keys()]), ...heldBack.japanese];
+    expect(new Set(all).size).toBe(all.length);
+    expect(loaded.find(({ id }) => id === "slavic")!.names.has("ahmed")).toBe(false);
   });
 });
 

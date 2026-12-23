@@ -1,36 +1,64 @@
 import { DATA_CONFIG, type GroupId } from "@namegen/core";
 
-/** Pairs that count as one consonant and are never cut. */
-const UNIT = /sh|ch|zh|kh|th|ts|./g;
-const VOWELS = new Set(["a", "e", "i", "o", "u"]);
+/** Pairs that count as one consonant and are never cut. In "Ashildur", s and h are two. */
+const UNITS: Record<GroupId, RegExp> = {
+  slavic: /sh|ch|zh|kh|th|ts|./g,
+  japanese: /sh|ch|zh|kh|th|ts|./g,
+  norse: /th|./g,
+  arabic: /sh|ch|kh|th|gh|dh|./g,
+};
 
 /** Consonant groups that may open a syllable. A single consonant always may. */
-const SLAVIC_ONSETS = new Set(
-  (
-    "sk st sl sm sn sp sv sr zd zl zm zn zv zr br bl dr gr gl gn kr kl kv kn pr pl tr tv vl vr " +
-    "khr khl khv ml mr shk sht shl shm shn shp shv zhd chr str skr spr spl skl skv stv zdr"
-  ).split(" "),
-);
+const ONSETS: Record<GroupId, ReadonlySet<string>> = {
+  slavic: new Set(
+    (
+      "sk st sl sm sn sp sv sr zd zl zm zn zv zr br bl dr gr gl gn kr kl kv kn pr pl tr tv vl vr " +
+      "khr khl khv ml mr shk sht shl shm shn shp shv zhd chr str skr spr spl skl skv stv zdr"
+    ).split(" "),
+  ),
+  norse: new Set(
+    (
+      "bj bl br dr dj fj fl fr gj gl gn gr hj hl hn hr hv kj kl kn kr kv lj mj nj pl pr sj sk sl sm sn " +
+      "sp st sv thj thr thv tj tr tv skj skr spr stj str"
+    ).split(" "),
+  ),
+  japanese: new Set(),
+  arabic: new Set(),
+};
+
+/** Groups where y before a vowel belongs to the consonant in front of it, as in "nya". */
+const GLIDES: readonly GroupId[] = ["slavic", "japanese"];
+
+/** Vowel pairs that form one syllable. */
+const DIPHTHONGS: Partial<Record<GroupId, readonly string[]>> = {
+  norse: ["ei", "ey", "au", "ae", "oy"],
+  arabic: ["ai", "ei", "au"],
+};
 
 function mayOpenSyllable(units: string[], group: GroupId): boolean {
   if (units.length <= 1) return true;
-  // A y before a vowel belongs to the consonant in front of it, as in "nya".
-  if (units.at(-1) === "y") return units.length === 2 || mayOpenSyllable(units.slice(0, -1), group);
-  return group === "slavic" && SLAVIC_ONSETS.has(units.join(""));
+  if (units.at(-1) === "y" && GLIDES.includes(group)) {
+    return units.length === 2 || mayOpenSyllable(units.slice(0, -1), group);
+  }
+  return ONSETS[group].has(units.join(""));
 }
 
-function findVowels(units: string[]): boolean[] {
+function findVowels(units: string[], group: GroupId): boolean[] {
   return units.map((unit, i) => {
-    if (VOWELS.has(unit)) return true;
-    // Elsewhere y is a consonant: "yana", "sergey".
-    return unit === "y" && !VOWELS.has(units[i - 1] ?? "") && !VOWELS.has(units[i + 1] ?? "");
+    if (/^[aeiou]$/.test(unit)) return true;
+    if (unit !== "y") return false;
+    // In Norse names y is always a vowel. Elsewhere it is one only between consonants.
+    const isVowel = (other: string | undefined) => /^[aeiou]$/.test(other ?? "");
+    return group === "norse" || (!isVowel(units[i - 1]) && !isVowel(units[i + 1]));
   });
 }
 
-/** "ou" and "uu" are one long vowel in Japanese, but not in "inoue". */
-function isLongVowel(units: string[], i: number): boolean {
-  if (units[i + 1] !== "u") return false;
-  return units[i] === "u" || (units[i] === "o" && units[i + 2] !== "e");
+/** Whether this vowel and the next one are a single long vowel or diphthong. */
+function isVowelPair(units: string[], i: number, group: GroupId): boolean {
+  const next = units[i + 1];
+  if (group !== "japanese") return DIPHTHONGS[group]?.includes(`${units[i]}${next}`) ?? false;
+  // "ou" and "uu", but not in "inoue".
+  return next === "u" && (units[i] === "u" || (units[i] === "o" && units[i + 2] !== "e"));
 }
 
 /**
@@ -62,8 +90,8 @@ function mergeSingles(syllables: string[]): string[] {
  * A syllable can be longer than a part may be; the caller skips those.
  */
 export function splitName(name: string, group: GroupId): string[] {
-  const units = name.match(UNIT) ?? [];
-  const vowels = findVowels(units);
+  const units = name.match(UNITS[group]) ?? [];
+  const vowels = findVowels(units, group);
   const cuts: number[] = [];
   let last = -1;
   for (let i = 0; i < units.length; i++) {
@@ -73,7 +101,7 @@ export function splitName(name: string, group: GroupId): string[] {
       while (cut < i && !mayOpenSyllable(units.slice(cut, i), group)) cut++;
       cuts.push(cut);
     }
-    if (group === "japanese" && isLongVowel(units, i)) i++;
+    if (isVowelPair(units, i, group)) i++;
     last = i;
   }
   const edges = [0, ...cuts, units.length];

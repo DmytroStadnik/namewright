@@ -36,7 +36,11 @@ const BY_COUNTRY: Record<string, Replacer> = {
 };
 
 const japanese = table({ ō: "ou", ū: "uu" });
-const norse = table({ þ: "th", ð: "d", æ: "ae", ø: "o" });
+const norse = table({ þ: "th", ð: "d", æ: "ae", œ: "oe", ø: "o" });
+// "ou" is the French spelling of u, and ı the Turkish undotted i.
+const arabic = table({ ou: "u", ı: "i" });
+/** The article, also in its assimilated forms: "Al-Asir", "As-Samarai". */
+const ARTICLE = /^(a[ldnrstz]|ash|el)-/;
 const general = table({ š: "sh", č: "ch", ć: "ch", ž: "zh" });
 
 /** Turns a name from a source list into plain a-z letters. */
@@ -46,9 +50,11 @@ export function convertName(name: string, group: GroupId, country: string): stri
   if (group === "japanese") text = japanese(text);
   if (group === "norse") {
     text = norse(text);
-    if (country === OLD_NORSE) text = text.replace(/([^aeiouyáéíóúýö])r$/, "$1");
+    if (country === OLD_NORSE) text = text.replace(/([^aeiouyáéíóúýöǫ])r$/, "$1");
+    if (country === "IS") text = text.replace(/([^aeiouyáéíóúýö])ur$/, "$1");
   }
+  if (group === "arabic") text = arabic(text.replace(ARTICLE, ""));
   return general(text)
     .normalize("NFD")
-    .replace(/[\u0300-\u036f'’ʻ`-]/g, "");
+    .replace(/[\u0300-\u036f'’ʻʼʾʿ`-]/g, "");
 }

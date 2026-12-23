@@ -1,4 +1,4 @@
-import type { GroupId } from "@namegen/core";
+import { DATA_CONFIG, type GroupId } from "@namegen/core";
 import { convertName } from "./convert";
 
 export type Kind = "given" | "surname" | "place";
@@ -24,11 +24,15 @@ export function addName(list: NameList, text: string, kind: Kind): void {
   else list.set(text, new Set([kind]));
 }
 
-export function toNameList(names: Iterable<RawName>, group: GroupId): NameList {
+/** Names that don't convert to a-z are an error, or left out if `lenient`. */
+export function toNameList(names: Iterable<RawName>, group: GroupId, lenient = false): NameList {
   const list: NameList = new Map();
   for (const { name, kind, country } of names) {
     const text = convertName(name, group, country);
-    if (!/^[a-z]+$/.test(text)) throw new Error(`"${name}" converts to "${text}", not a-z`);
+    if (!/^[a-z]+$/.test(text) || (lenient && text.length < DATA_CONFIG.minPartLength)) {
+      if (lenient) continue;
+      throw new Error(`"${name}" converts to "${text}", not a-z`);
+    }
     addName(list, text, kind);
   }
   return list;

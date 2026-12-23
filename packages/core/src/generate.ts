@@ -53,6 +53,18 @@ function joinBody(slots: (Slot | undefined)[]): { body: string; owners: number[]
   return { body, owners };
 }
 
+/** The parts a mix can use in each position, with their weights. */
+export type PartPools = Record<Position, { text: string; weight: number }[]>;
+
+/** Works the weights out once, so a whole batch of names can share them. */
+export function preparePools(dataset: Dataset, mix: Mix): PartPools {
+  const pool = (position: Position) =>
+    dataset.parts
+      .map((part) => ({ text: part.text, weight: mixWeight(part.weights[position], mix) }))
+      .filter((part) => part.weight > 0);
+  return { start: pool("start"), mid: pool("mid"), end: pool("end") };
+}
+
 function affixesFor(dataset: Dataset, { type, sound }: Settings): Affix[] {
   return dataset.affixes.filter(
     (affix) =>
@@ -95,18 +107,19 @@ function fits(slots: (Slot | undefined)[], index: number): boolean {
 }
 
 /** Builds one name from weighted parts, some of them transformed. Repair and scoring come later. */
-export function buildCandidate(dataset: Dataset, settings: Settings, rng: Rng): BuiltName {
+export function buildCandidate(
+  dataset: Dataset,
+  settings: Settings,
+  rng: Rng,
+  pools = preparePools(dataset, settings.mix),
+): BuiltName {
   const slots = fixedSlots(dataset, settings, rng);
   const first = slots[0]?.role === "prefix" ? 1 : 0;
   for (let i = first; i < slots.length; i++) {
     if (slots[i]) continue;
     const position: Position = i === first ? "start" : i === slots.length - 1 ? "end" : "mid";
     for (let tries = 0; tries < GENERATE_CONFIG.joinTries; tries++) {
-      const part = pickWeighted(
-        dataset.parts,
-        (p) => mixWeight(p.weights[position], settings.mix),
-        rng,
-      );
+      const part = pickWeighted(pools[position], (p) => p.weight, rng);
       if (!part) throw new Error("No name parts for this mix");
       const changed = rng() < transformChance(settings);
       slots[i] = { text: changed ? transformPart(part.text, rng) : part.text, role: "part" };

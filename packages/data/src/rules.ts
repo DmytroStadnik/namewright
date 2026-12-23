@@ -2,12 +2,14 @@ import type { Group, GroupId } from "@namegen/core";
 
 export type GroupRules = Pick<Group, "rules" | "maxCluster" | "allowedFinals">;
 
+/** One consonant, with letter pairs such as "kh" counted as one. */
+const ARABIC_CONSONANT = "(sh|ch|kh|th|gh|dh|[cdgkstz](?!h)|[bfhjlmnpqrvwx])";
 const CONSONANT = "[bcdfghjklmnpqrstvwxz]";
 /** What may follow a consonant in Japanese: a vowel, y plus a vowel, or the same consonant. */
 const BREAKS = `(?=y?${CONSONANT}|y$)(?!\\1)`;
 
 /** Rules run in this order. */
-export const groupRules: Partial<Record<GroupId, GroupRules>> = {
+export const groupRules: Record<GroupId, GroupRules> = {
   slavic: {
     rules: [
       { pattern: "th", fix: "t", severity: "hard" },
@@ -15,6 +17,24 @@ export const groupRules: Partial<Record<GroupId, GroupRules>> = {
       { pattern: "ae", fix: "a", severity: "soft" },
     ],
     maxCluster: 4,
+    allowedFinals: "any",
+  },
+  norse: {
+    rules: [
+      { pattern: "zh", fix: "s", severity: "hard" },
+      { pattern: "sh", fix: "sk", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: "any",
+  },
+  arabic: {
+    rules: [
+      { pattern: "p", fix: "b", severity: "hard" },
+      { pattern: `^${ARABIC_CONSONANT}(?=${CONSONANT})`, fix: "$1i", severity: "hard" },
+      { pattern: "e", fix: "i", severity: "soft" },
+      { pattern: "o", fix: "u", severity: "soft" },
+    ],
+    maxCluster: 2,
     allowedFinals: "any",
   },
   japanese: {
