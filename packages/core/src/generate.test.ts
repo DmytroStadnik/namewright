@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { buildCandidate, type BuiltName } from "./generate";
 import { createRng } from "./rng";
-import type { Affix, Dataset, GroupId, Part, Position, Settings } from "./types";
+import { perGroup, type Affix, type Dataset, type GroupId, type Part, type Position, type Settings } from "./types";
 
-const none = { slavic: 0, norse: 0, japanese: 0, arabic: 0 };
+const none = perGroup();
 
 function part(text: string, group: GroupId, positions: Position[] = ["start", "mid", "end"]): Part {
   const at = (p: Position) => ({ ...none, [group]: positions.includes(p) ? 1 : 0 });

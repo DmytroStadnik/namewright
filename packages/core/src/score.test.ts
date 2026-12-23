@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createScorer, driftBetween, lettersInTriples, strongestGroup } from "./score";
-import type { Group, GroupId, Mix } from "./types";
+import { perGroup, type Group, type GroupId, type Mix } from "./types";
 
-const none: Mix = { slavic: 0, norse: 0, japanese: 0, arabic: 0 };
+const none: Mix = perGroup();
 
 function group(id: GroupId, names: string[]): Group {
   const triples: Record<string, number> = {};

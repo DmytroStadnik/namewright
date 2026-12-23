@@ -13,6 +13,7 @@ export const groupRules: Record<GroupId, GroupRules> = {
   slavic: {
     rules: [
       { pattern: "th", fix: "t", severity: "hard" },
+      { pattern: "ph", fix: "f", severity: "hard" },
       { pattern: "w", fix: "v", severity: "hard" },
       { pattern: "ae", fix: "a", severity: "soft" },
     ],
@@ -29,6 +30,7 @@ export const groupRules: Record<GroupId, GroupRules> = {
   },
   arabic: {
     rules: [
+      { pattern: "ph", fix: "f", severity: "hard" },
       { pattern: "p", fix: "b", severity: "hard" },
       { pattern: `^${ARABIC_CONSONANT}(?=${CONSONANT})`, fix: "$1i", severity: "hard" },
       { pattern: "e", fix: "i", severity: "soft" },
@@ -37,9 +39,38 @@ export const groupRules: Record<GroupId, GroupRules> = {
     maxCluster: 2,
     allowedFinals: "any",
   },
+  anglosaxon: {
+    rules: [
+      { pattern: "zh", fix: "s", severity: "hard" },
+      { pattern: "v", fix: "f", severity: "soft" },
+    ],
+    maxCluster: 4,
+    allowedFinals: "any",
+  },
+  latin: {
+    rules: [
+      { pattern: "[sz]h", fix: "s", severity: "hard" },
+      { pattern: "w", fix: "v", severity: "hard" },
+      { pattern: "k(?!h)", fix: "c", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: "any",
+  },
+  greek: {
+    rules: [
+      { pattern: "[sz]h", fix: "s", severity: "hard" },
+      { pattern: "[vw]", fix: "b", severity: "hard" },
+      { pattern: "j", fix: "i", severity: "hard" },
+      // Greek words end in a vowel, n, r, s or x.
+      { pattern: "([bcdfgklmptz]|[cpt]h)$", fix: "$1os", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: "any",
+  },
   japanese: {
     rules: [
       { pattern: "l", fix: "r", severity: "hard" },
+      { pattern: "ph", fix: "f", severity: "hard" },
       // A y without a vowel after it is a vowel itself: "myko" -> "miko".
       { pattern: "y(?![aeiou])", fix: "i", severity: "hard" },
       // "ts", "th" and "tch" stay.

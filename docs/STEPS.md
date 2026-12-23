@@ -72,3 +72,16 @@ Show me: 20 names for each group at 100%, and 20 for an even four-way mix.
 
 - Check `render.yaml` against the current Render docs, then walk me through connecting the repository. I have little DevOps experience.
 - If the site will be public, add an About page with the credits from `packages/data/SOURCES.md`.
+
+## [x] 8. Latin, Greek and Anglo-Saxon
+
+Spec: Data, Scoring, Repair, Controls. Done before step 7.
+
+- Add the three groups with names from Wiktionary (`pnpm data:fetch latin greek anglosaxon`).
+- Test Anglo-Saxon against Norse first, by cross-validation. If the pair misses its targets, stop and tell me.
+- Keep Greek names out of the Latin list.
+- Show only the groups in the mix, up to four, each with a remove button, and a menu to add one. The page must still fit in 800 x 600 without scrolling.
+- Add the new sources to `packages/data/SOURCES.md` and the credits page.
+
+Done when: every pair of groups reaches the scoring targets, and each group at 100% fills its list.
+Show me: 20 names for each new group at 100%, and some blends.

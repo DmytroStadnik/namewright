@@ -1,5 +1,5 @@
 import { SCORE_CONFIG } from "./config";
-import { GROUP_IDS, type Dataset, type GroupId, type Mix } from "./types";
+import { GROUP_IDS, perGroup, type Dataset, type GroupId, type Mix } from "./types";
 
 export type ScoreSettings = { smoothing: number; neighbour: number; sharpness: number };
 
@@ -12,8 +12,6 @@ export type Scorer = {
    */
   familiarity: (name: string, chosen: Mix) => number;
 };
-
-const emptyMix = (): Mix => ({ slavic: 0, norse: 0, japanese: 0, arabic: 0 });
 
 /** Overlapping letter triples, with "^" at the start and "$" at the end of each word. */
 export function lettersInTriples(name: string): string[] {
@@ -51,7 +49,7 @@ export function createScorer(
 
   return {
     measure(name) {
-      const mix = emptyMix();
+      const mix: Mix = perGroup();
       const triples = lettersInTriples(name);
       if (triples.length === 0) return mix;
       const evidence = models.map(({ logP }) => addNeighbours(triples.map(logP), neighbour));

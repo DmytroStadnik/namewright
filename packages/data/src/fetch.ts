@@ -2,8 +2,9 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /**
- * Downloads extra names into ../raw. Run by hand with `pnpm data:fetch`: the sources change
- * over time, so the saved files are what the build uses.
+ * Downloads extra names into ../raw. Run by hand with `pnpm data:fetch`, or name the groups to
+ * fetch, as in `pnpm data:fetch latin greek`. The sources change over time, so the saved files
+ * are what the build uses.
  */
 const RAW = fileURLToPath(new URL("../raw", import.meta.url));
 const HEADERS = { "User-Agent": "name-list-fetch/1.0" };
@@ -70,29 +71,84 @@ async function fetchWikidata({ id, country, labels, types }: Language): Promise<
   });
 }
 
-async function fetchOldNorse(): Promise<string[]> {
-  const rows: string[] = [];
-  for (const [category, gender] of [["male", "M"], ["female", "F"]]) {
+type Category = { name: string; kind: "given" | "surname"; gender: string };
+
+const GIVEN_NAMES: Category[] = [
+  { name: "male given names", kind: "given", gender: "M" },
+  { name: "female given names", kind: "given", gender: "F" },
+];
+
+/** Family names and bynames are saved as surnames. */
+const ROMAN_NAMES: Category[] = ["nomina gentilia", "praenomina", "cognomina"].map((name) => ({
+  name,
+  kind: "surname",
+  gender: "",
+}));
+
+const WIKTIONARY: Record<string, { language: string; country: string; categories: Category[] }[]> = {
+  norse: [{ language: "Old Norse", country: "NON", categories: GIVEN_NAMES }],
+  latin: [{ language: "Latin", country: "LA", categories: [...GIVEN_NAMES, ...ROMAN_NAMES] }],
+  greek: [{ language: "Ancient Greek", country: "GRC", categories: GIVEN_NAMES }],
+  anglosaxon: [
+    { language: "Old English", country: "ANG", categories: GIVEN_NAMES },
+    { language: "Old High German", country: "GOH", categories: GIVEN_NAMES },
+    { language: "Old Saxon", country: "OSX", categories: GIVEN_NAMES },
+    { language: "Gothic", country: "GOT", categories: GIVEN_NAMES.slice(0, 1) },
+  ],
+};
+
+/** One word in the script of its language. */
+const ONE_WORD = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Gothic}\p{M}]+$/u;
+
+async function fetchCategory(title: string): Promise<string[]> {
+  const titles: string[] = [];
+  let next: Record<string, string> = {};
+  do {
     const query = new URLSearchParams({
       action: "query", format: "json", list: "categorymembers", cmtype: "page", cmlimit: "500",
-      cmtitle: `Category:Old Norse ${category} given names`,
+      cmtitle: `Category:${title}`, ...next,
     });
     const answer = JSON.parse(
       await get(`https://en.wiktionary.org/w/api.php?${query}`, "application/json"),
-    ) as { query: { categorymembers: { title: string }[] } };
-    for (const { title } of answer.query.categorymembers) {
-      if (LATIN_WORD.test(title)) rows.push(`${title.normalize("NFC")},given,${gender},NON`);
+    ) as {
+      query: { categorymembers: { title: string }[] };
+      continue?: { cmcontinue: string };
+    };
+    titles.push(...answer.query.categorymembers.map((page) => page.title));
+    next = answer.continue ? { cmcontinue: answer.continue.cmcontinue } : {};
+    // The site turns away anything faster.
+    await wait(6000);
+  } while (next.cmcontinue);
+  return titles;
+}
+
+async function fetchWiktionary(group: string): Promise<string[]> {
+  const rows: string[] = [];
+  for (const { language, country, categories } of WIKTIONARY[group]!) {
+    for (const { name, kind, gender } of categories) {
+      for (const title of await fetchCategory(`${language} ${name}`)) {
+        // Names known only by reconstruction: "Reconstruction:Gothic/...".
+        const word = title.split("/").at(-1)!.normalize("NFC");
+        if (ONE_WORD.test(word)) rows.push(`${word},${kind},${gender},${country}`);
+      }
     }
   }
   return rows;
 }
 
-for (const [group, languages] of Object.entries(WIKIDATA)) {
-  const rows: string[] = [];
-  for (const language of languages) {
-    rows.push(...(await fetchWikidata(language)));
-    await wait(2000);
+const known = [...new Set([...Object.keys(WIKIDATA), ...Object.keys(WIKTIONARY)])];
+const asked = process.argv.slice(2);
+const unknown = asked.filter((group) => !known.includes(group));
+if (unknown.length > 0) throw new Error(`Unknown: ${unknown.join(", ")}. Use ${known.join(", ")}`);
+
+for (const group of asked.length > 0 ? asked : known) {
+  if (WIKIDATA[group]) {
+    const rows: string[] = [];
+    for (const language of WIKIDATA[group]) {
+      rows.push(...(await fetchWikidata(language)));
+      await wait(2000);
+    }
+    save(`wikidata-${group}.csv`, rows);
   }
-  save(`wikidata-${group}.csv`, rows);
+  if (WIKTIONARY[group]) save(`wiktionary-${group}.csv`, await fetchWiktionary(group));
 }
-save("wiktionary-norse.csv", await fetchOldNorse());

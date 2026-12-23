@@ -44,6 +44,12 @@ export function moveSlider(
   return { ...percents, [moved]: next, ...Object.fromEntries(others.map((id, i) => [id, shares[i]])) };
 }
 
+/** Adds a group with an equal share. The others keep their proportions. */
+export function addGroup(percents: Percents, groups: readonly GroupId[], added: GroupId): Percents {
+  const next = [...groups, added];
+  return moveSlider(percents, next, added, TOTAL / next.length);
+}
+
 export function toMix(percents: Percents): Mix {
   return Object.fromEntries(GROUP_IDS.map((id) => [id, percents[id] / TOTAL])) as Mix;
 }

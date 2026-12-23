@@ -29,6 +29,8 @@ export const GENERATE_CONFIG = {
   maxBatches: 5,
   /** Largest share of a list that may end in the same part. */
   sameEndingShare: 0.3,
+  /** Same for the last two letters, so "nus", "dus" and "lus" don't fill a Latin list. */
+  sameLettersShare: 0.5,
 } as const;
 
 /** What the realism setting changes. Chances run in a straight line from 0 to 100. */

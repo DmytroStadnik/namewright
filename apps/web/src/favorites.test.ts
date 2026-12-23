@@ -1,3 +1,4 @@
+import { perGroup, type GroupId } from "@namegen/core";
 import { describe, expect, it } from "vitest";
 import { loadControls, saveControls } from "./controls";
 import { loadFavorites, saveFavorites, type Favorite } from "./favorites";
@@ -67,7 +68,7 @@ describe("favorites", () => {
 
 describe("controls", () => {
   const defaults = {
-    percents: { slavic: 60, norse: 0, japanese: 40, arabic: 0 },
+    groups: ["slavic", "japanese"], percents: perGroup({ slavic: 60, japanese: 40 }),
     type: "character", length: "medium", sound: "neutral", realism: 50,
   };
 
@@ -76,6 +77,26 @@ describe("controls", () => {
     const controls = { ...loadControls(store, ["slavic", "japanese"]), type: "clan" as const, realism: 80 };
     saveControls(store, controls);
     expect(loadControls(store, ["slavic", "japanese"])).toEqual(controls);
+  });
+
+  const all: GroupId[] = ["slavic", "norse", "latin", "greek", "arabic", "japanese"];
+  const saved = (settings: object) => loadControls(storeWith(JSON.stringify({ settings })), all);
+
+  it("find the groups in settings saved before groups could be removed", () => {
+    const { groups, percents } = saved({ percents: { slavic: 0, norse: 70, japanese: 0, arabic: 30 } });
+    expect(groups).toEqual(["norse", "arabic"]);
+    expect(percents).toEqual(perGroup({ norse: 70, arabic: 30 }));
+  });
+
+  it("keep a chosen group at 0% and the order of the groups", () => {
+    const { groups, percents } = saved({ groups: ["latin", "slavic"], percents: { latin: 0, slavic: 100 } });
+    expect(groups).toEqual(["latin", "slavic"]);
+    expect(percents).toEqual(perGroup({ slavic: 100 }));
+  });
+
+  it("drop unknown groups and any past the limit", () => {
+    expect(saved({ groups: ["elvish"], percents: {} })).toMatchObject({ groups: ["slavic", "japanese"] });
+    expect(saved({ groups: [...all, "slavic"], percents: {} }).groups).toHaveLength(4);
   });
 
   it("fall back to the defaults for missing or invalid values", () => {

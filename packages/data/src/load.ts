@@ -35,9 +35,48 @@ async function addJmnedict(names: NameList, others: NameList[]): Promise<void> {
   }
 }
 
+const LATIN_ENDING = /(i?us|e?us|a|es|o|on|as|is|e)$/;
+const GREEK_ENDING = /(i?os|e?us|a|es|o|on|as|is|e)$/;
+
+const BORROWED = /[yz]|[ptcr]h/;
+
+/** The part of a Greek or Latin name that stays the same when it moves between the two. */
+function classicalStem(name: string, ending: RegExp): string {
+  return name
+    .replace(ending, "")
+    .replace(/ae/g, "ai")
+    .replace(/oe/g, "oi")
+    .replace(/ou/g, "u")
+    .replace(/c(?!h)/g, "k")
+    .replace(/ei/g, "i");
+}
+
+/**
+ * Many Greek names also have a Latin form, such as Hippolytus. A family name or byname is
+ * Roman and leaves the Greek list; any other name is Greek and leaves the Latin list. So does
+ * a Latin given name with letters that Latin used for borrowed words.
+ */
+function separateClassical(latin: NameList, greek: NameList): void {
+  const minStem = 3;
+  const stems = new Map<string, string[]>();
+  for (const name of greek.keys()) {
+    const stem = classicalStem(name, GREEK_ENDING);
+    if (stem.length >= minStem) stems.set(stem, [...(stems.get(stem) ?? []), name]);
+  }
+  for (const [name, kinds] of latin) {
+    const twins = stems.get(classicalStem(name, LATIN_ENDING));
+    if (!kinds.has("surname")) {
+      if (twins || BORROWED.test(name)) latin.delete(name);
+    } else for (const twin of twins ?? []) greek.delete(twin);
+  }
+}
+
 /** Reads the CSV files of one group: the starter list and the larger downloaded ones. */
 function readLists(id: GroupId): NameList {
-  const names = toNameList(parseCsv(readFileSync(`${RAW}/${id}.csv`, "utf8")), id);
+  const starter = `${RAW}/${id}.csv`;
+  const names = existsSync(starter)
+    ? toNameList(parseCsv(readFileSync(starter, "utf8")), id)
+    : new Map();
   const extra: NameList = new Map();
   for (const file of [`wikidata-${id}.csv`, `wiktionary-${id}.csv`]) {
     if (!existsSync(`${RAW}/${file}`)) continue;
@@ -61,6 +100,7 @@ function readLists(id: GroupId): NameList {
  */
 export async function loadNames({ jmnedict = true } = {}): Promise<LoadedGroup[]> {
   const lists = new Map(GROUP_IDS.map((id) => [id, readLists(id)]));
+  separateClassical(lists.get("latin")!, lists.get("greek")!);
   const loaded: LoadedGroup[] = [];
   for (const id of GROUP_IDS) {
     const all = lists.get(id)!;

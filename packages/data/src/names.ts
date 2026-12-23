@@ -12,6 +12,7 @@ import {
 import { dataset } from "./index";
 
 const HELP = `pnpm names --slavic 60 --japanese 40 [options]
+  Groups: ${GROUP_IDS.join(", ")}
   --type     character, clan, place, word (default character)
   --length   short, medium, long (default medium)
   --sound    masculine, neutral, feminine (default neutral)
@@ -38,14 +39,15 @@ function toNumber(option: string, value: string): number {
   return number;
 }
 
+const groupOptions = Object.fromEntries(
+  GROUP_IDS.map((id) => [id, { type: "string", default: "0" }]),
+) as Record<GroupId, { type: "string"; default: string }>;
+
 function readOptions() {
   try {
     return parseArgs({
       options: {
-        slavic: { type: "string", default: "0" },
-        norse: { type: "string", default: "0" },
-        japanese: { type: "string", default: "0" },
-        arabic: { type: "string", default: "0" },
+        ...groupOptions,
         type: { type: "string", default: "character" },
         length: { type: "string", default: "medium" },
         sound: { type: "string", default: "neutral" },

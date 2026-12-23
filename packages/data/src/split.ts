@@ -6,6 +6,9 @@ const UNITS: Record<GroupId, RegExp> = {
   japanese: /sh|ch|zh|kh|th|ts|./g,
   norse: /th|./g,
   arabic: /sh|ch|kh|th|gh|dh|./g,
+  anglosaxon: /th|./g,
+  latin: /qu|ch|ph|th|rh|./g,
+  greek: /ch|ph|th|rh|./g,
 };
 
 /** Consonant groups that may open a syllable. A single consonant always may. */
@@ -24,15 +27,34 @@ const ONSETS: Record<GroupId, ReadonlySet<string>> = {
   ),
   japanese: new Set(),
   arabic: new Set(),
+  anglosaxon: new Set(
+    (
+      "bl br cl cn cr cw dr dw fl fr gl gn gr hl hn hr hw kl kn kr pl pr sc sk sl sm sn sp st sw " +
+      "scr spr str thr thw tr tw wl wr"
+    ).split(" "),
+  ),
+  latin: new Set("bl br cl cr dr fl fr gl gn gr pl pr phr phl sc sp st str scr spr tr thr chr".split(" ")),
+  greek: new Set(
+    (
+      "bl br gl gn gr dr kl kn kr kt mn pl pn pr ps pt sk sm sp st str skl spl sph sth sch tl tr " +
+      "phl phr phth chl chr chth thl thn thr"
+    ).split(" "),
+  ),
 };
 
 /** Groups where y before a vowel belongs to the consonant in front of it, as in "nya". */
 const GLIDES: readonly GroupId[] = ["slavic", "japanese"];
 
+/** In the other groups y is always a vowel. */
+const Y_AS_CONSONANT: readonly GroupId[] = ["slavic", "japanese", "arabic"];
+
 /** Vowel pairs that form one syllable. */
 const DIPHTHONGS: Partial<Record<GroupId, readonly string[]>> = {
   norse: ["ei", "ey", "au", "ae", "oy"],
   arabic: ["ai", "ei", "au"],
+  anglosaxon: ["ae", "ea", "eo", "ie", "oe", "ei", "ai", "au", "iu", "uo"],
+  latin: ["ae", "au", "oe", "eu"],
+  greek: ["ai", "au", "ei", "eu", "oi", "ou", "yi"],
 };
 
 function mayOpenSyllable(units: string[], group: GroupId): boolean {
@@ -47,9 +69,10 @@ function findVowels(units: string[], group: GroupId): boolean[] {
   return units.map((unit, i) => {
     if (/^[aeiou]$/.test(unit)) return true;
     if (unit !== "y") return false;
-    // In Norse names y is always a vowel. Elsewhere it is one only between consonants.
+    if (!Y_AS_CONSONANT.includes(group)) return true;
+    // Here it is a vowel only between consonants.
     const isVowel = (other: string | undefined) => /^[aeiou]$/.test(other ?? "");
-    return group === "norse" || (!isVowel(units[i - 1]) && !isVowel(units[i + 1]));
+    return !isVowel(units[i - 1]) && !isVowel(units[i + 1]);
   });
 }
 

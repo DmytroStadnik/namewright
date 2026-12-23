@@ -1,7 +1,7 @@
-import type { Affix, GroupId } from "@namegen/core";
+import { perGroup, type Affix, type GroupId } from "@namegen/core";
 
 function only(group: GroupId, weight: number): Affix["weights"] {
-  return { slavic: 0, norse: 0, japanese: 0, arabic: 0, [group]: weight };
+  return perGroup({ [group]: weight });
 }
 
 /** The weights of one call add up to 1, so a longer list doesn't dominate. */
@@ -37,6 +37,24 @@ const TABLES: Record<GroupId, AffixTable> = {
     place: ["yama", "kawa", "shima", "hama", "saka"],
     masculine: ["ro", "ta", "ki", "to", "suke"],
     feminine: ["ko", "mi", "ka", "na", "ne"],
+  },
+  anglosaxon: {
+    clan: ["ing", "ling", "ingas", "kin", "wara"],
+    place: ["ham", "ton", "burg", "ford", "wick"],
+    masculine: ["wulf", "ric", "red", "wine", "bald"],
+    feminine: ["gifu", "burg", "thryth", "flaed", "wen"],
+  },
+  latin: {
+    clan: ["ius", "anus", "inus", "illus", "Gens "],
+    place: ["um", "ia", "ium", "Castra ", "Portus "],
+    masculine: ["us", "ius", "o", "ax", "or"],
+    feminine: ["a", "ia", "illa", "ina", "ula"],
+  },
+  greek: {
+    clan: ["ides", "ades", "idai", "adai", "eios"],
+    place: ["polis", "os", "eia", "ia", "ene"],
+    masculine: ["os", "es", "on", "as", "eus"],
+    feminine: ["e", "is", "eia", "ia", "ippe"],
   },
   arabic: {
     clan: ["al-", "Bani ", "Abu ", "Ibn ", "awi"],

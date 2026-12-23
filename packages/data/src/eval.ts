@@ -19,7 +19,7 @@ for (const pair of pairsOf(GROUP_IDS)) {
   }
 }
 
-console.log(`\n== all four (target: highest ${percent(TARGETS.all.correct)})`);
+console.log(`\n== all groups (target: highest ${percent(TARGETS.all.correct)})`);
 const scorer = createScorer(dataset.groups);
 for (const id of GROUP_IDS) {
   const { correct, ownShare, misses } = evaluate(scorer, id, heldBack[id]);

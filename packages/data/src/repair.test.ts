@@ -1,4 +1,4 @@
-import { generateNames, repairName, type RepairOptions, type Settings } from "@namegen/core";
+import { perGroup, generateNames, repairName, type RepairOptions, type Settings } from "@namegen/core";
 import { describe, expect, it } from "vitest";
 import { dataset } from "./index";
 
@@ -35,7 +35,7 @@ describe("repairName", () => {
 
 describe("generateNames", () => {
   const base: Settings = {
-    mix: { slavic: 1, norse: 0, japanese: 0, arabic: 0 },
+    mix: perGroup({ slavic: 1 }),
     type: "character", length: "medium", sound: "masculine",
     realism: 90, locked: [], seed: 1, count: 10,
   };

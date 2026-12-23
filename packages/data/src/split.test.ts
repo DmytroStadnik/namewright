@@ -47,6 +47,18 @@ it.each([
   expect(splitName(name, "arabic").join("-")).toBe(expected);
 });
 
+it.each([
+  ["wulfthryth", "anglosaxon", "wulf-thryth"],
+  ["aelfwine", "anglosaxon", "aelf-wi-ne"],
+  ["volumnius", "latin", "vo-lum-ni-us"],
+  ["quintilla", "latin", "quin-til-la"],
+  ["aurelia", "latin", "au-re-lia"],
+  ["agathokles", "greek", "aga-tho-kles"],
+  ["eurydike", "greek", "eu-ry-di-ke"],
+] as const)("splits %s (%s) into %s", (name, group, expected) => {
+  expect(splitName(name, group).join("-")).toBe(expected);
+});
+
 it("handles names without vowels", () => {
   expect(splitName("krk", "slavic")).toEqual(["krk"]);
 });

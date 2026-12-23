@@ -4,7 +4,7 @@ import { realismLevel } from "./realism";
 import { repairName } from "./repair";
 import { createRng, type Rng } from "./rng";
 import { createScorer, driftBetween, strongestGroup, type Scorer } from "./score";
-import { GROUP_IDS, type Dataset, type GeneratedName, type Mix, type Segment, type Settings } from "./types";
+import { GROUP_IDS, type Dataset, type GeneratedName, type GroupId, type Mix, type Segment, type Settings } from "./types";
 
 type Ranked = GeneratedName & { rank: number };
 
@@ -66,11 +66,11 @@ function tryName(
   return { text: full, parts, segments, measuredMix, drift, edits, rank };
 }
 
-/** Takes the best names that differ enough, with at most `sameEnding` per ending or prefix. */
+/** Takes the best names that differ enough, within the limits for repeated endings. */
 function pickBest(
   pool: Ranked[],
   count: number,
-  sameEnding: number,
+  most: { part: number; letters: number },
   isDuplicate = isNearDuplicate,
 ): Ranked[] {
   const best: Ranked[] = [];
@@ -79,23 +79,39 @@ function pickBest(
     if (best.length === count) break;
     // A prefix such as "Dar " repeats just as noticeably as an ending.
     const repeats = name.parts.filter((part, i) => i === name.parts.length - 1 || /[ -]$/.test(part));
-    if (repeats.some((part) => (uses.get(part) ?? 0) >= sameEnding)) continue;
+    if (repeats.some((part) => (uses.get(part) ?? 0) >= most.part)) continue;
     const text = name.text.toLowerCase();
+    const letters = `...${text.slice(-2)}`;
+    if ((uses.get(letters) ?? 0) >= most.letters) continue;
     if (best.some((other) => isDuplicate(other.text.toLowerCase(), text))) continue;
     best.push(name);
-    for (const part of repeats) uses.set(part, (uses.get(part) ?? 0) + 1);
+    for (const part of [...repeats, letters]) uses.set(part, (uses.get(part) ?? 0) + 1);
   }
   return best;
 }
 
 /**
  * A blend is only compared with its own groups: how Norse a Slavic and Japanese name sounds
- * doesn't matter. A single group needs the others to be compared with.
+ * doesn't matter. A single group is compared with each other group in turn, and the closest
+ * rival counts. That way the result doesn't sink with every group that gets added.
  */
-export function groupsToCompare(dataset: Dataset, mix: Mix): Dataset["groups"] {
-  const chosen = GROUP_IDS.filter((id) => mix[id] > 0 && dataset.groups[id]);
-  if (chosen.length < 2) return dataset.groups;
-  return Object.fromEntries(chosen.map((id) => [id, dataset.groups[id]]));
+export function scorerFor({ groups }: Dataset, mix: Mix): Scorer {
+  const ids = GROUP_IDS.filter((id) => groups[id]);
+  const pick = (chosen: GroupId[]) =>
+    createScorer(Object.fromEntries(chosen.map((id) => [id, groups[id]])));
+  const chosen = ids.filter((id) => mix[id] > 0);
+  const [only] = chosen;
+  if (!only) return createScorer(groups);
+  const alone = pick(chosen);
+  if (chosen.length > 1 || ids.length === 1) return alone;
+  const pairs = ids.filter((id) => id !== only).map((rival) => pick([only, rival]));
+  return {
+    measure: (name) =>
+      pairs
+        .map((pair) => pair.measure(name))
+        .reduce((lowest, next) => (next[only] < lowest[only] ? next : lowest)),
+    familiarity: alone.familiarity,
+  };
 }
 
 /**
@@ -104,14 +120,17 @@ export function groupsToCompare(dataset: Dataset, mix: Mix): Dataset["groups"] {
  */
 export function generateNames(dataset: Dataset, settings: Settings): GeneratedName[] {
   const { count, length, locked, seed } = settings;
-  const { batchSize, maxBatches, partCount, sameEndingShare } = GENERATE_CONFIG;
+  const { batchSize, maxBatches, partCount, sameEndingShare, sameLettersShare } = GENERATE_CONFIG;
   const rng = createRng(seed);
   const pools = preparePools(dataset, settings.mix);
-  const scorer = createScorer(groupsToCompare(dataset, settings.mix));
+  const scorer = scorerFor(dataset, settings.mix);
   const affixLocked = locked.some(
     (lock) => lock.index === partCount[length] - 1 || /[ -]$/.test(lock.text),
   );
-  const sameEnding = affixLocked ? count : Math.ceil(count * sameEndingShare);
+  const anyEnding = { part: count, letters: count };
+  const limits = affixLocked
+    ? anyEnding
+    : { part: Math.ceil(count * sameEndingShare), letters: Math.ceil(count * sameLettersShare) };
 
   const pool: Ranked[] = [];
   let best: Ranked[] = [];
@@ -121,13 +140,13 @@ export function generateNames(dataset: Dataset, settings: Settings): GeneratedNa
       if (name) pool.push(name);
     }
     pool.sort((a, b) => a.rank - b.rank || (a.text < b.text ? -1 : 1));
-    best = pickBest(pool, count, sameEnding);
+    best = pickBest(pool, count, limits);
   }
   // Repeated endings are better than a short list.
-  if (best.length < count) best = pickBest(pool, count, count);
+  if (best.length < count) best = pickBest(pool, count, anyEnding);
   // With locked parts, similar names are often all there is.
   if (best.length < count && locked.length > 0) {
-    best = pickBest(pool, count, count, (a, b) => a === b);
+    best = pickBest(pool, count, anyEnding, (a, b) => a === b);
   }
   return best.map(({ rank: _, ...name }) => name);
 }

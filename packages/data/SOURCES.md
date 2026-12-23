@@ -21,6 +21,9 @@ These were downloaded with `pnpm data:fetch` on 23 December 2026:
 | wikidata-norse.csv | Wikidata: Icelandic given names | CC0 | 3,012 |
 | wikidata-arabic.csv | Wikidata: Arabic names | CC0 | 2,381 |
 | wiktionary-norse.csv | [Wiktionary, Old Norse given names](https://en.wiktionary.org/wiki/Category:Old_Norse_given_names) | CC BY-SA 4.0 | 155 |
+| wiktionary-latin.csv | Wiktionary: Latin given names, praenomina, nomina gentilia and cognomina | CC BY-SA 4.0 | 1,821 |
+| wiktionary-greek.csv | Wiktionary: Ancient Greek given names | CC BY-SA 4.0 | 1,074 |
+| wiktionary-anglosaxon.csv | Wiktionary: Old English, Old High German, Old Saxon and Gothic given names | CC BY-SA 4.0 | 1,645 |
 
 ## Not in the repository
 
@@ -41,4 +44,4 @@ Do not use `philipperemy/name-dataset`: its data comes from a Facebook leak.
 
 - Credit EDRDG (JMnedict) and Wiktionary on an About page, with links to their licenses. This is `apps/web/about.html`; update it when a source changes.
 - Data derived from JMnedict must stay under CC BY-SA 4.0. This covers `generated/japanese.json` and `generated/holdout/japanese.json`, which are kept as their own files.
-- The same goes for data derived from Wiktionary: `raw/wiktionary-norse.csv`, `generated/norse.json` and `generated/holdout/norse.json`.
+- The same goes for data derived from Wiktionary: every `raw/wiktionary-*.csv` file, and `norse.json`, `anglosaxon.json`, `latin.json` and `greek.json` in `generated/` and `generated/holdout/`.

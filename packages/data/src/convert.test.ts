@@ -91,6 +91,36 @@ describe("convertName", () => {
       ["Alya", "alya"],
     ]);
   });
+  describe("Anglo-Saxon and Gothic", () => {
+    check("anglosaxon", ["ANG"], [
+      ["Wulfþryþ", "wulfthryth"],
+      ["Æþelræd", "aethelraed"],
+      ["Cūðwine", "cuthwine"],
+    ]);
+    check("anglosaxon", ["GOT"], [
+      ["𐍅𐌿𐌻𐍆𐌹𐌻𐌰", "wulfila"],
+      ["𐌰𐌻𐌰𐍂𐌴𐌹𐌺𐍃", "alariks"],
+    ]);
+  });
+  describe("Latin", () => {
+    check("latin", ["LA"], [
+      ["Volumnius", "volumnius"],
+      ["Julius", "iulius"],
+      ["Cæcilia", "caecilia"],
+    ]);
+  });
+  describe("Greek", () => {
+    check("greek", ["GRC"], [
+      ["Ἀγαμέμνων", "agamemnon"],
+      ["Ἀγχίσης", "anchises"],
+      ["Ἡρακλῆς", "herakles"],
+      ["Αἵμων", "haimon"],
+      ["Ῥέα", "rhea"],
+      ["Εὐρυδίκη", "eurydike"],
+      ["Ψαμάθη", "psamathe"],
+      ["Λουκᾶς", "loukas"],
+    ]);
+  });
   describe("General", () => {
     check("slavic", ["RU"], [
       ["Šima", "shima"],

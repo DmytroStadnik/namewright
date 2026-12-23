@@ -65,7 +65,8 @@ header {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
@@ -120,6 +121,40 @@ legend {
   height: 1.5rem;
   margin: 0;
   accent-color: var(--accent);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.group .slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.remove {
+  min-width: 2rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.remove:hover {
+  color: var(--ink);
+}
+
+.add {
+  width: 100%;
+  min-height: 2rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--panel);
 }
 
 .options {

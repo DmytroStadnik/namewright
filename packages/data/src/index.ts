@@ -1,13 +1,14 @@
-import type { Dataset, Group, GroupId, Part } from "@namegen/core";
+import { perGroup, type Dataset, type Group, type GroupId, type Part } from "@namegen/core";
+import anglosaxon from "../generated/anglosaxon.json";
 import arabic from "../generated/arabic.json";
+import greek from "../generated/greek.json";
 import japanese from "../generated/japanese.json";
+import latin from "../generated/latin.json";
 import norse from "../generated/norse.json";
 import slavic from "../generated/slavic.json";
 import { affixes } from "./affixes";
 import type { GroupData } from "./group";
 import { groupRules } from "./rules";
-
-const noWeights = () => ({ slavic: 0, norse: 0, japanese: 0, arabic: 0 });
 
 /** Combines the group files: a part that several groups have becomes one part. */
 export function mergeGroups(all: GroupData[]): Dataset {
@@ -18,7 +19,7 @@ export function mergeGroups(all: GroupData[]): Dataset {
     for (const { text, weights } of groupParts) {
       const part = parts.get(text) ?? {
         text,
-        weights: { start: noWeights(), mid: noWeights(), end: noWeights() },
+        weights: { start: perGroup(), mid: perGroup(), end: perGroup() },
       };
       part.weights.start[id] = weights.start ?? 0;
       part.weights.mid[id] = weights.mid ?? 0;
@@ -29,4 +30,12 @@ export function mergeGroups(all: GroupData[]): Dataset {
   return { parts: [...parts.values()], affixes, groups };
 }
 
-export const dataset: Dataset = mergeGroups([slavic, norse, japanese, arabic] as GroupData[]);
+export const dataset: Dataset = mergeGroups([
+  slavic,
+  norse,
+  anglosaxon,
+  latin,
+  greek,
+  arabic,
+  japanese,
+] as GroupData[]);

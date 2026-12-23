@@ -9,15 +9,18 @@ import {
 } from "@namegen/core";
 import { dataset } from "@namegen/data";
 import { useEffect, useState } from "react";
-import { LENGTHS, loadControls, NAME_TYPES, saveControls, SOUNDS, type Controls } from "./controls";
+import { LENGTHS, loadControls, MAX_GROUPS, NAME_TYPES, saveControls, SOUNDS, type Controls } from "./controls";
 import { loadFavorites, saveFavorites, type Favorite } from "./favorites";
-import { moveSlider, toMix } from "./sliders";
+import { addGroup, moveSlider, toMix, toPercents } from "./sliders";
 import { browserStore } from "./storage";
 
 const COUNT = 10;
 const LABELS: Record<GroupId, string> = {
   slavic: "Slavic",
   norse: "Norse",
+  anglosaxon: "Anglo-Saxon",
+  latin: "Latin",
+  greek: "Greek",
   japanese: "Japanese",
   arabic: "Arabic",
 };
@@ -31,7 +34,7 @@ function randomNumber(): number {
   return crypto.getRandomValues(new Uint32Array(1))[0]!;
 }
 
-function generate({ percents, ...controls }: Controls, locked: LockedPart[]): Result {
+function generate({ percents, groups: _, ...controls }: Controls, locked: LockedPart[]): Result {
   const settings: Settings = {
     ...controls,
     mix: toMix(percents),
@@ -195,7 +198,7 @@ export function App() {
     }
   }
 
-  const { percents, type, length, sound, realism } = controls;
+  const { groups, percents, type, length, sound, realism } = controls;
   return (
     <main>
       <header>
@@ -213,15 +216,51 @@ export function App() {
       >
         <fieldset className="mix">
           <legend>Mix</legend>
-          {available.map((id) => (
-            <Slider
-              key={id}
-              label={LABELS[id]}
-              value={percents[id]}
-              text={`${percents[id]}%`}
-              onChange={(value) => change({ percents: moveSlider(percents, available, id, value) })}
-            />
+          {groups.map((id) => (
+            <div key={id} className="group">
+              <Slider
+                label={LABELS[id]}
+                value={percents[id]}
+                text={`${percents[id]}%`}
+                onChange={(value) => change({ percents: moveSlider(percents, groups, id, value) })}
+              />
+              {groups.length > 1 && (
+                <button
+                  type="button"
+                  className="remove"
+                  aria-label={`Remove ${LABELS[id]}`}
+                  onClick={() => {
+                    const rest = groups.filter((group) => group !== id);
+                    change({ groups: rest, percents: toPercents(percents, rest) });
+                  }}
+                >
+                  ×
+                </button>
+              )}
+            </div>
           ))}
+          {groups.length < MAX_GROUPS && (
+            <select
+              className="add"
+              aria-label="Add a group"
+              value=""
+              onChange={(event) => {
+                const id = event.target.value as GroupId;
+                change({ groups: [...groups, id], percents: addGroup(percents, groups, id) });
+              }}
+            >
+              <option value="" disabled>
+                Add a group
+              </option>
+              {available
+                .filter((id) => !groups.includes(id))
+                .map((id) => (
+                  <option key={id} value={id}>
+                    {LABELS[id]}
+                  </option>
+                ))}
+            </select>
+          )}
         </fieldset>
         <Choice label="Type" options={NAME_TYPES} value={type} onChange={(v) => change({ type: v })} />
         <Choice label="Length" options={LENGTHS} value={length} onChange={(v) => change({ length: v })} />

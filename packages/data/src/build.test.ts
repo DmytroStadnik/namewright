@@ -1,6 +1,9 @@
 import { GROUP_IDS } from "@namegen/core";
 import { describe, expect, it } from "vitest";
+import anglosaxon from "../generated/anglosaxon.json";
 import arabic from "../generated/arabic.json";
+import greek from "../generated/greek.json";
+import latin from "../generated/latin.json";
 import norse from "../generated/norse.json";
 import slavic from "../generated/slavic.json";
 import { buildGroup, holdBack } from "./group";
@@ -14,7 +17,7 @@ const loaded = (await loadNames({ jmnedict: false })).filter(({ id }) => id !== 
 
 describe("generated data", () => {
   it.each(loaded)("matches a fresh build of $id", ({ id, names, options }) => {
-    const files = { slavic, norse, arabic, japanese: undefined };
+    const files = { slavic, norse, anglosaxon, latin, greek, arabic, japanese: undefined };
     const fresh = holdBack(names);
     expect(buildGroup(id, fresh.used, options)).toEqual(files[id]);
     expect(fresh.heldBack).toEqual(heldBack[id]);
@@ -36,6 +39,13 @@ describe("generated data", () => {
     const all = [...loaded.flatMap(({ names }) => [...names.keys()]), ...heldBack.japanese];
     expect(new Set(all).size).toBe(all.length);
     expect(loaded.find(({ id }) => id === "slavic")!.names.has("ahmed")).toBe(false);
+  });
+
+  it("keeps Greek names out of the Latin list, and Roman names out of the Greek one", () => {
+    const namesOf = (group: string) => loaded.find(({ id }) => id === group)!.names;
+    expect(namesOf("latin").has("hippolytus")).toBe(false);
+    expect(namesOf("latin").has("claudius")).toBe(true);
+    expect(namesOf("greek").has("klaudios")).toBe(false);
   });
 });
 

@@ -43,6 +43,35 @@ const arabic = table({ ou: "u", ı: "i" });
 const ARTICLE = /^(a[ldnrstz]|ash|el)-/;
 const general = table({ š: "sh", č: "ch", ć: "ch", ž: "zh" });
 
+const oldEnglish = table({ þ: "th", ð: "th", ƿ: "w", æ: "ae", œ: "oe" });
+const latin = table({ æ: "ae", œ: "oe", j: "i" });
+
+const letters = (from: string, to: string) =>
+  new Map([...from].map((letter, i) => [letter, to.split(" ")[i]!]));
+
+const GOTHIC = letters("𐌰𐌱𐌲𐌳𐌴𐌵𐌶𐌷𐌸𐌹𐌺𐌻𐌼𐌽𐌾𐌿𐍀𐍂𐍃𐍄𐍅𐍆𐍇𐍈𐍉", "a b g d e q z h th i k l m n j u p r s t w f x hw o");
+const GREEK = letters("αβγδεζηθικλμνξοπρσςτυφχψω", "a b g d e z e th i k l m n x o p r s s t y ph ch ps o");
+
+function gothic(name: string): string {
+  const text = [...name].map((letter) => GOTHIC.get(letter) ?? letter).join("");
+  // "ei" was a long i, and "gg" sounded as in "finger".
+  return text.replace(/ei/g, "i").replace(/g(?=[gkq])/g, "n");
+}
+
+const ROUGH_BREATHING = "\u0314";
+
+function greek(name: string): string {
+  const marked = name.normalize("NFD");
+  // The mark for an h at the start sits on the first or second vowel, or on an r.
+  const breathing = marked.slice(0, 5).includes(ROUGH_BREATHING);
+  const plain = marked.replace(/\p{M}/gu, "").replace(/γ(?=[γκξχ])/g, "ν");
+  const text = plain
+    .replace(/([αεοη])υ/g, "$1u")
+    .replace(/./gu, (letter) => GREEK.get(letter) ?? letter);
+  if (!breathing) return text;
+  return text.startsWith("r") ? text.replace("r", "rh") : `h${text}`;
+}
+
 /** Turns a name from a source list into plain a-z letters. */
 export function convertName(name: string, group: GroupId, country: string): string {
   let text = name.normalize("NFC").toLowerCase();
@@ -53,6 +82,9 @@ export function convertName(name: string, group: GroupId, country: string): stri
     if (country === OLD_NORSE) text = text.replace(/([^aeiouyáéíóúýöǫ])r$/, "$1");
     if (country === "IS") text = text.replace(/([^aeiouyáéíóúýö])ur$/, "$1");
   }
+  if (group === "anglosaxon") text = country === "GOT" ? gothic(text) : oldEnglish(text);
+  if (group === "latin") text = latin(text);
+  if (group === "greek") text = greek(text);
   if (group === "arabic") text = arabic(text.replace(ARTICLE, ""));
   return general(text)
     .normalize("NFD")

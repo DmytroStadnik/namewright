@@ -1,10 +1,10 @@
 # Design
 
-A browser tool that builds fantasy names from 2-4 letter parts, blends four language groups in the proportions the user sets, and repairs combinations that don't fit.
+A browser tool that builds fantasy names from 2-4 letter parts, blends up to four of seven language groups in the proportions the user sets, and repairs combinations that don't fit.
 
 ## Scope
 
-- Groups: Slavic, Norse / Germanic (`norse`), Japanese, Arabic
+- Groups: Slavic, Norse (`norse`), Anglo-Saxon with Old High German, Old Saxon and Gothic (`anglosaxon`), Latin, Ancient Greek (`greek`), Arabic, Japanese
 - Name types: character, clan, place, word
 - Mix: every name blends the chosen groups; the percentages don't split the list
 - Output: Latin letters only, no accents or apostrophes, first letter capitalized
@@ -14,7 +14,7 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends four lang
 
 | Control | Options | Effect |
 | --- | --- | --- |
-| Group mix | Linked sliders, always 100% in total | Sets how likely each part is to be picked |
+| Group mix | 1-4 groups, added from a menu and removed with a button. Linked sliders, always 100% in total | Sets how likely each part is to be picked |
 | Name type | Character, clan, place, word | Chooses the endings and prefixes, which are sometimes left out; word uses none |
 | Length | Short, medium, long | 2, 3 or 4 parts, counting the ending or prefix |
 | Sound | Masculine, neutral, feminine | Favors matching endings; characters only |
@@ -26,7 +26,7 @@ Names change only when the user presses the button, which also picks a new seed.
 
 The content fits in 800 x 600 pixels without scrolling. Names and favorites share one panel, and only a long list of favorites scrolls inside it. Phones get one column and may scroll a little.
 
-A three-part name can't show a 10% share. Groups below about 20% appear in some names and not in others.
+A three-part name can't show a 10% share. Groups below about 20% appear in some names and not in others. This is also why a mix has at most four groups.
 
 ## Generation pipeline
 
@@ -34,7 +34,7 @@ A three-part name can't show a 10% share. Groups below about 20% appear in some 
 2. Score the mix of each and find its strongest group among the chosen ones.
 3. Repair with that group's rules, within the edit limit.
 4. Score again and drop names that drifted too far.
-5. Rank by drift and familiarity (see Realism), remove near-duplicates (edit distance 1) and show the best 10. At most 3 of 10 may share an ending or prefix, unless the list can't be filled otherwise or that part is locked. With locked parts, near-duplicates may fill a short list.
+5. Rank by drift and familiarity (see Realism), remove near-duplicates (edit distance 1) and show the best 10. At most 3 of 10 may share an ending or prefix, and at most 5 of 10 the last two letters, unless the list can't be filled otherwise or that part is locked. With locked parts, near-duplicates may fill a short list.
 
 If fewer than 10 survive, build another batch, up to 5 batches in total, then show what there is.
 
@@ -58,10 +58,10 @@ Measures the mix a name actually has.
    `p(t|g) = (count(t,g) + a) / (N(g) + a * V)`
 
 3. Let neighbours help: `e(t|g)` is the sum of `log p(u|g) * 0.25^d` over all triples `u` in the name, where `d` is the distance from `t`. An unclear `iva` leans Slavic when `nov` follows. Stronger settings push blended names towards one group.
-4. Compare only the groups in the chosen mix; a single group is compared with all four. Turn the sums into shares: `share(g|t) = exp(k * e(t|g)) / sum over groups of exp(k * e(t|g))`.
+4. Compare only the groups in the chosen mix. A single group is compared with each other group in turn, and the result with its closest rival counts, so adding groups doesn't lower the scores. Turn the sums into shares: `share(g|t) = exp(k * e(t|g)) / sum over groups of exp(k * e(t|g))`.
 5. Average the shares over the name's triples. The result is its measured mix.
 
-`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 80% for its own group. Without this, 100% on a slider can't be reached. The targets hold for each pair of groups: 85% of held-back names score highest for their own group, with an average own share of 80%. Among all four groups at once, 80% must score highest. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
+`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 80% for its own group. Without this, 100% on a slider can't be reached. The targets hold for each pair of groups: 85% of held-back names score highest for their own group, with an average own share of 80%. Among all seven groups at once, 70% must score highest. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
 
 `drift` is the largest gap between any group's measured and chosen share, in points.
 
@@ -71,12 +71,15 @@ Hard rules cover impossible combinations, soft rules untypical ones. Starting se
 
 | Group | Hard rules | Soft rules |
 | --- | --- | --- |
-| Slavic | th -> t, w -> v | ae -> a |
-| Norse / Germanic | zh -> s, at most 3 consonants in a row | sh -> sk |
-| Japanese | Break up consonant clusters with a vowel, l -> r, final consonant only n | v -> b |
-| Arabic | p -> b, no cluster at the start | e -> i, o -> u |
+| Slavic | th -> t, ph -> f, w -> v | ae -> a |
+| Norse | zh -> s, at most 3 consonants in a row | sh -> sk |
+| Anglo-Saxon | zh -> s, at most 4 consonants in a row | v -> f |
+| Latin | sh and zh -> s, w -> v | k -> c |
+| Greek | sh and zh -> s, v and w -> b, j -> i | A final consonant other than n, r, s or x gets -os |
+| Japanese | Break up consonant clusters with a vowel, l -> r, ph -> f, final consonant only n | v -> b |
+| Arabic | ph -> f, p -> b, no cluster at the start | e -> i, o -> u |
 
-- `sh`, `ch`, `zh`, `kh`, `th`, `gh` and `dh` count as one consonant. A `j` after a consonant, as in `bjorn`, doesn't count.
+- `sh`, `ch`, `zh`, `kh`, `th`, `ph`, `gh` and `dh` count as one consonant. A `j` after a consonant, as in `bjorn`, doesn't count.
 - Arabic opens a cluster at the start with `i`: `mbarek` -> `mibarek`.
 - Japanese allows `n` before a consonant, doubled consonants, `ts`, and a consonant before `y` plus a vowel. Insert `o` after `t` or `d`, otherwise `u`.
 - One rule applied at one place is one edit.
@@ -107,13 +110,15 @@ Names come from real lists. Only affixes and repair rules are written by hand.
 
 1. Collect at least 500 names per group. `pnpm data:fetch` downloads the larger lists into `raw/`. Use at most 3,000 surnames from them per group.
 2. Convert spelling with the table below.
-3. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound. Always compare all four lists in `raw/`, even when building only some groups, so that Arabic names in the Bosnian data don't count as Slavic. Comparing after conversion catches spelling variants.
+3. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound. Always compare all the lists in `raw/`, even when building only some groups, so that Arabic names in the Bosnian data don't count as Slavic. Comparing after conversion catches spelling variants.
 4. Cut names at syllable boundaries into parts of 2-4 letters.
 5. Count parts per group and position. Drop parts seen fewer than 3 times, or 2 when a group has under 1,000 names.
 6. Divide by the group's total for that position, so a longer list doesn't dominate.
 7. Count letter triples per group, then write JSON.
 
 JMnedict is far larger than the other lists and includes foreign names. Skip entries with two or more katakana in a row, which are mostly foreign, entries of several words, and names over 10 letters. Given names, surnames and places get equal total weight, so the many places don't dominate. If a remaining JMnedict name matches another group's list, drop it from the Japanese side only, so JMnedict never removes a name from another group.
+
+Many Greek names also have a Latin form, such as Hippolytus. Latin given names leave the list if the Greek list has the same name with a Greek ending, or if they contain y, z, ph, th, ch or rh, which Latin used for borrowed words. Roman family names and bynames, such as Claudius, stay in Latin and leave the Greek list.
 
 ### Spelling conversion
 
@@ -130,6 +135,10 @@ Apply the country row first, then the general row. The `country` column is in th
 | Arabic | Drop the article (Al-Asir -> Asir), French ou -> u |
 | Japanese | Write long vowels out: o with macron -> ou, u with macron -> uu |
 | Norse | thorn -> th, eth -> d, ae ligature -> ae, o with stroke -> o; drop the Old Norse case ending -r after a consonant (Einarr -> Einar) |
+| Anglo-Saxon | thorn and eth -> th, ae ligature -> ae, oe ligature -> oe, wynn -> w |
+| Gothic | Gothic letters -> Latin ones, ei -> i, gg -> ng |
+| Latin | ae ligature -> ae, j -> i |
+| Greek | Greek letters -> Latin ones: eta -> e, theta -> th, xi -> x, phi -> ph, chi -> ch, psi -> ps, omega -> o. Upsilon -> y, or u after a vowel. Gamma before another g, k, x or ch -> n. Rough breathing -> h |
 | General | s with caron -> sh, c with caron or acute -> ch, z with caron -> zh, then remove remaining accents, apostrophes and hyphens |
 
 Accented letters such as c with caron must not be hit by the plain `c` rule.
@@ -139,7 +148,10 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 | Group | Clan | Place | Masculine | Feminine |
 | --- | --- | --- | --- | --- |
 | Slavic | -ski, -enko, -ov, -vich, -chuk | -grad, -pol, -ovo, -itsa, -gora | -mir, -slav, -dan, -bor, -rad | -mila, -ana, -ina, -ena, -ka |
-| Norse / Germanic | -son, -sen, -ing, -ung, -gard | -heim, -vik, -dal, -fjord, -borg | -ulf, -ar, -mund, -grim, -bjorn | -dis, -hild, -run, -frid, -ny |
+| Norse | -son, -sen, -ing, -ung, -gard | -heim, -vik, -dal, -fjord, -borg | -ulf, -ar, -mund, -grim, -bjorn | -dis, -hild, -run, -frid, -ny |
+| Anglo-Saxon | -ing, -ling, -ingas, -kin, -wara | -ham, -ton, -burg, -ford, -wick | -wulf, -ric, -red, -wine, -bald | -gifu, -burg, -thryth, -flaed, -wen |
+| Latin | -ius, -anus, -inus, -illus, Gens | -um, -ia, -ium, Castra, Portus | -us, -ius, -o, -ax, -or | -a, -ia, -illa, -ina, -ula |
+| Greek | -ides, -ades, -idai, -adai, -eios | -polis, -os, -eia, -ia, -ene | -os, -es, -on, -as, -eus | -e, -is, -eia, -ia, -ippe |
 | Japanese | -moto, -mura, -saki, -shita, -naka | -yama, -kawa, -shima, -hama, -saka | -ro, -ta, -ki, -to, -suke | -ko, -mi, -ka, -na, -ne |
 | Arabic | al-, Bani, Abu, Ibn, -awi | Dar, Wadi, Bir, Jebel, -iya | -im, -ir, -id, -ud, -an | -a, -iya, -ima, -ina, -ada |
 

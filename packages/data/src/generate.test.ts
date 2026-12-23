@@ -1,8 +1,8 @@
-import { driftBetween, generateNames, realismLevel, type Mix, type Settings } from "@namegen/core";
+import { perGroup, driftBetween, generateNames, realismLevel, type Mix, type Settings } from "@namegen/core";
 import { describe, expect, it } from "vitest";
 import { dataset } from "./index";
 
-const mixOf = (slavic: number): Mix => ({ slavic, norse: 0, japanese: 1 - slavic, arabic: 0 });
+const mixOf = (slavic: number): Mix => perGroup({ slavic, japanese: 1 - slavic });
 
 const base: Settings = {
   mix: mixOf(0.6), type: "character", length: "medium", sound: "neutral",
@@ -41,9 +41,14 @@ describe("generated names", () => {
     ["Norse", { norse: 1 }],
     ["Arabic", { arabic: 1 }],
     ["Norse and Arabic", { norse: 0.6, arabic: 0.4 }],
+    ["Anglo-Saxon", { anglosaxon: 1 }],
+    ["Latin", { latin: 1 }],
+    ["Greek", { greek: 1 }],
+    ["Latin and Anglo-Saxon", { latin: 0.6, anglosaxon: 0.4 }],
+    ["Greek and Japanese", { greek: 0.6, japanese: 0.4 }],
     ["an even four-way mix", { slavic: 0.25, norse: 0.25, japanese: 0.25, arabic: 0.25 }],
   ])("fill the list for %s", (_, shares) => {
-    const mix = { slavic: 0, norse: 0, japanese: 0, arabic: 0, ...shares };
+    const mix = perGroup(shares);
     for (const type of ["character", "clan", "place"] as const) {
       let full = 0;
       for (let seed = 1; seed <= 20; seed++) {
@@ -55,6 +60,14 @@ describe("generated names", () => {
         expect(prefixed.length).toBeLessThanOrEqual(6);
       }
       expect(full).toBeGreaterThanOrEqual(19);
+    }
+  });
+
+  it("ends at most half of a Latin list in -us", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const names = generateNames(dataset, { ...base, mix: perGroup({ latin: 1 }), seed });
+      expect(names).toHaveLength(10);
+      expect(names.filter(({ text }) => text.endsWith("us")).length).toBeLessThanOrEqual(5);
     }
   });
 

@@ -1,4 +1,4 @@
-import { createScorer, GROUP_IDS } from "@namegen/core";
+import { perGroup, createScorer, GROUP_IDS } from "@namegen/core";
 import { expect, it } from "vitest";
 import { pairsOf, pickGroups, TARGETS } from "./compare";
 import { evaluate } from "./evaluate";
@@ -8,7 +8,7 @@ import { dataset } from "./index";
 it("averages the results and lists the worst names first", () => {
   const mixes: Record<string, number> = { a: 0.9, b: 0.3, c: 0.6 };
   const scorer = {
-    measure: (name: string) => ({ slavic: mixes[name]!, japanese: 1 - mixes[name]!, norse: 0, arabic: 0 }),
+    measure: (name: string) => perGroup({ slavic: mixes[name]!, japanese: 1 - mixes[name]! }),
     familiarity: () => 0,
   };
   const result = evaluate(scorer, "slavic", ["a", "b", "c"]);
@@ -26,7 +26,7 @@ it.each(pairsOf(GROUP_IDS))("held-back %s and %s names reach the targets for pai
   }
 });
 
-it.each(GROUP_IDS)("held-back %s names stand out among all four groups", (id) => {
+it.each(GROUP_IDS)("held-back %s names stand out among all groups", (id) => {
   const { correct } = evaluate(createScorer(dataset.groups), id, heldBack[id]);
   expect(correct).toBeGreaterThanOrEqual(TARGETS.all.correct);
 });
