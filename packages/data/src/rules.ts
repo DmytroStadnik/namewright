@@ -50,6 +50,8 @@ export const groupRules: Record<GroupId, GroupRules> = {
   latin: {
     rules: [
       { pattern: "[sz]h", fix: "s", severity: "hard" },
+      // The transformations can turn "us" into "uz".
+      { pattern: "z$", fix: "s", severity: "hard" },
       { pattern: "w", fix: "v", severity: "hard" },
       { pattern: "k(?!h)", fix: "c", severity: "soft" },
     ],

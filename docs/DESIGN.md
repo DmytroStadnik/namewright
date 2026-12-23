@@ -34,7 +34,7 @@ A three-part name can't show a 10% share. Groups below about 20% appear in some 
 2. Score the mix of each and find its strongest group among the chosen ones.
 3. Repair with that group's rules, within the edit limit.
 4. Score again and drop names that drifted too far.
-5. Rank by drift and familiarity (see Realism), remove near-duplicates (edit distance 1) and show the best 10. At most 3 of 10 may share an ending or prefix, and at most 5 of 10 the last two letters, unless the list can't be filled otherwise or that part is locked. With locked parts, near-duplicates may fill a short list.
+5. Rank by drift and familiarity (see Realism), remove near-duplicates (edit distance 1) and show the best 10. At most 3 of 10 may share an ending and at most 5 the last two letters. At most 2 of 10 may share the first two letters. At most 3 of 10 may have a prefix, each a different one. These limits hold unless the list can't be filled otherwise or that part is locked. With locked parts, near-duplicates may fill a short list.
 
 If fewer than 10 survive, build another batch, up to 5 batches in total, then show what there is.
 
@@ -74,7 +74,7 @@ Hard rules cover impossible combinations, soft rules untypical ones. Starting se
 | Slavic | th -> t, ph -> f, w -> v | ae -> a |
 | Norse | zh -> s, at most 3 consonants in a row | sh -> sk |
 | Anglo-Saxon | zh -> s, at most 4 consonants in a row | v -> f |
-| Latin | sh and zh -> s, w -> v | k -> c |
+| Latin | sh and zh -> s, a final z -> s, w -> v | k -> c |
 | Greek | sh and zh -> s, v and w -> b, j -> i | A final consonant other than n, r, s or x gets -os |
 | Japanese | Break up consonant clusters with a vowel, l -> r, ph -> f, final consonant only n | v -> b |
 | Arabic | ph -> f, p -> b, no cluster at the start | e -> i, o -> u |
@@ -94,6 +94,8 @@ Hard rules cover impossible combinations, soft rules untypical ones. Starting se
 | 67-100, close to real | Hard and soft | 3 | 25 |
 
 A name still breaking a hard rule at the edit limit is dropped, except in the strange range. All these limits are first guesses to tune by ear.
+
+A single group has its own drift rule at every realism: a name only has to sound more like its group than like any other (drift up to 50), and drift counts a quarter as much in the ranking. All its parts belong to the group already, and a limit of 20 would reject half or more of the real names.
 
 These chances run in a straight line between the two ends:
 
@@ -147,13 +149,13 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 
 | Group | Clan | Place | Masculine | Feminine |
 | --- | --- | --- | --- | --- |
-| Slavic | -ski, -enko, -ov, -vich, -chuk | -grad, -pol, -ovo, -itsa, -gora | -mir, -slav, -dan, -bor, -rad | -mila, -ana, -ina, -ena, -ka |
-| Norse | -son, -sen, -ing, -ung, -gard | -heim, -vik, -dal, -fjord, -borg | -ulf, -ar, -mund, -grim, -bjorn | -dis, -hild, -run, -frid, -ny |
-| Anglo-Saxon | -ing, -ling, -ingas, -kin, -wara | -ham, -ton, -burg, -ford, -wick | -wulf, -ric, -red, -wine, -bald | -gifu, -burg, -thryth, -flaed, -wen |
-| Latin | -ius, -anus, -inus, -illus, Gens | -um, -ia, -ium, Castra, Portus | -us, -ius, -o, -ax, -or | -a, -ia, -illa, -ina, -ula |
-| Greek | -ides, -ades, -idai, -adai, -eios | -polis, -os, -eia, -ia, -ene | -os, -es, -on, -as, -eus | -e, -is, -eia, -ia, -ippe |
-| Japanese | -moto, -mura, -saki, -shita, -naka | -yama, -kawa, -shima, -hama, -saka | -ro, -ta, -ki, -to, -suke | -ko, -mi, -ka, -na, -ne |
-| Arabic | al-, Bani, Abu, Ibn, -awi | Dar, Wadi, Bir, Jebel, -iya | -im, -ir, -id, -ud, -an | -a, -iya, -ima, -ina, -ada |
+| Slavic | -ski, -enko, -ov, -vich, -chuk, -ev, -in, -uk, -ak, -kin | -grad, -pol, -ovo, -itsa, -gora, -ino, -evo, -insk, -brod, -nik | -mir, -slav, -dan, -bor, -rad | -mila, -ana, -ina, -ena, -ka |
+| Norse | -son, -sen, -ing, -ung, -gard, -dottir, -berg, -lund, -strom, -kvist | -heim, -vik, -dal, -fjord, -borg, -nes, -stad, -by, -holm, -ey | -ulf, -ar, -mund, -grim, -bjorn | -dis, -hild, -run, -frid, -ny |
+| Anglo-Saxon | -ing, -ling, -ingas, -kin, -wara, -sunu, -mann, -cynn, -folc, -theod | -ham, -ton, -burg, -ford, -wick, -ley, -worth, -stead, -bury, -mere | -wulf, -ric, -red, -wine, -bald | -gifu, -burg, -thryth, -flaed, -wen |
+| Latin | -ius, -anus, -inus, -illus, Gens, -eius, -idius, -ienus, -onius, -ilius | -um, -ia, -ium, Castra, Portus, -etum, -entia, -ona, Aquae, Forum | -us, -ius, -o, -ax, -or | -a, -ia, -illa, -ina, -ula |
+| Greek | -ides, -ades, -idai, -adai, -eios, -iades, -ondas, -akes, -ikos, -aios | -polis, -os, -eia, -ia, -ene, -ion, -assos, -inthos, -ai, -issa | -os, -es, -on, -as, -eus | -e, -is, -eia, -ia, -ippe |
+| Japanese | -moto, -mura, -saki, -shita, -naka, -da, -gawa, -hara, -guchi, -zawa | -yama, -kawa, -shima, -hama, -saka, -oka, -ura, -zaki, -tani, -hashi | -ro, -ta, -ki, -to, -suke | -ko, -mi, -ka, -na, -ne |
+| Arabic | al-, Bani, Abu, Ibn, -awi, -ani, -imi, -iri, -ari, -aidi | Dar, Wadi, Bir, Jebel, -iya, -ah, -ain, -at, Ras, Qasr | -im, -ir, -id, -ud, -an | -a, -iya, -ima, -ina, -ada |
 
 Repair treats a prefix with a space or hyphen as a separate word.
 

@@ -31,6 +31,12 @@ export const GENERATE_CONFIG = {
   sameEndingShare: 0.3,
   /** Same for the last two letters, so "nus", "dus" and "lus" don't fill a Latin list. */
   sameLettersShare: 0.5,
+  /** Same for the first two letters, not counting a prefix. */
+  sameStartShare: 0.2,
+  /** Largest share of a list with any prefix, such as "Dar " or "Castra ". */
+  prefixShare: 0.3,
+  /** Same, for one and the same prefix. Separate words stand out more than endings. */
+  samePrefixShare: 0.1,
 } as const;
 
 /** What the realism setting changes. Chances run in a straight line from 0 to 100. */
@@ -50,6 +56,12 @@ export const REALISM_CONFIG = {
     { upTo: 66, softRules: false, maxEdits: 2, maxDrift: 20, familiarity: 5, keepBroken: false },
     { upTo: 100, softRules: true, maxEdits: 3, maxDrift: 25, familiarity: 20, keepBroken: false },
   ],
+  /**
+   * With one group every part is its own already, and many real names sound a bit like
+   * another group. So a name only has to sound more like its group than like any other, and
+   * its drift counts less in the ranking. The strict limits left the same few names.
+   */
+  singleGroup: { maxDrift: 50, driftWeight: 0.25 },
 } as const;
 
 /** How often each transformation is used, compared with the others. */

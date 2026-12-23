@@ -1,4 +1,4 @@
-import { perGroup, driftBetween, generateNames, realismLevel, type Mix, type Settings } from "@namegen/core";
+import { perGroup, driftBetween, generateNames, GROUP_IDS, realismLevel, type Mix, type Settings } from "@namegen/core";
 import { describe, expect, it } from "vitest";
 import { dataset } from "./index";
 
@@ -69,6 +69,39 @@ describe("generated names", () => {
       expect(names).toHaveLength(10);
       expect(names.filter(({ text }) => text.endsWith("us")).length).toBeLessThanOrEqual(5);
     }
+  });
+
+  it.each<[string, Partial<Mix>]>([
+    ["Greek, Latin and Arabic", { greek: 0.33, latin: 0.34, arabic: 0.33 }],
+    ["Latin", { latin: 1 }],
+    ["Arabic", { arabic: 1 }],
+  ])("have at most 3 prefixes in 10, all different, for %s", (_, shares) => {
+    for (const type of ["clan", "place"] as const) {
+      for (const realism of [10, 50, 90]) {
+        for (let seed = 1; seed <= 6; seed++) {
+          const names = generateNames(dataset, { ...base, mix: perGroup(shares), type, realism, seed });
+          const prefixes = names.flatMap(({ text }) => /^.*[ -]/.exec(text) ?? []);
+          expect(names).toHaveLength(10);
+          expect(prefixes.length).toBeLessThanOrEqual(3);
+          expect(new Set(prefixes).size).toBe(prefixes.length);
+        }
+      }
+    }
+  });
+
+  it.each(GROUP_IDS)("rarely repeat between lists for %s alone", (id) => {
+    const mix = perGroup({ [id]: 1 });
+    const texts: string[] = [];
+    for (let seed = 1; seed <= 25; seed++) {
+      const list = generateNames(dataset, { ...base, mix, seed }).map(({ text }) => text);
+      const starts = list.map((text) => text.slice(0, 2));
+      expect(list).toHaveLength(10);
+      for (const start of starts) {
+        expect(starts.filter((other) => other === start).length).toBeLessThanOrEqual(2);
+      }
+      texts.push(...list);
+    }
+    expect(new Set(texts).size / texts.length).toBeGreaterThan(0.85);
   });
 
   it("changes clearly between low and high realism", () => {
