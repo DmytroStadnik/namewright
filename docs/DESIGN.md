@@ -51,10 +51,11 @@ Measures the mix a name actually has.
 
    `p(t|g) = (count(t,g) + a) / (N(g) + a * V)`
 
-3. Turn these into shares: `share(g|t) = p(t|g)^k / sum over groups of p(t|g)^k`.
-4. Average the shares over the name's triples. The result is its measured mix.
+3. Let neighbours help: `e(t|g)` is the sum of `log p(u|g) * 0.25^d` over all triples `u` in the name, where `d` is the distance from `t`. An unclear `iva` leans Slavic when `nov` follows. Stronger settings push blended names towards one group.
+4. Turn these into shares: `share(g|t) = exp(k * e(t|g)) / sum over groups of exp(k * e(t|g))`.
+5. Average the shares over the name's triples. The result is its measured mix.
 
-`k` sharpens the shares. Calibrate it on real names so that a typical name scores at least 80% for its own group. Without this, 100% on a slider can't be reached. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
+`k` sharpens the shares; calibration gave 0.75. Calibrate it on real names so that a typical name scores at least 80% for its own group. Without this, 100% on a slider can't be reached. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
 
 `drift` is the largest gap between any group's measured and chosen share, in points.
 

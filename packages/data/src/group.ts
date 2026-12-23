@@ -1,4 +1,4 @@
-import { createRng, DATA_CONFIG, type GroupId, type Position } from "@namegen/core";
+import { createRng, DATA_CONFIG, lettersInTriples, type GroupId, type Position, type Rng } from "@namegen/core";
 import type { Kind, NameList } from "./sources";
 import { splitName } from "./split";
 
@@ -15,19 +15,30 @@ export type GroupData = {
   triples: Record<string, number>;
 };
 
+export type BuildOptions = {
+  minCount: number;
+  /** Gives given names, surnames and places the same total weight. */
+  balanceKinds: boolean;
+};
+
 const POSITIONS: Position[] = ["start", "mid", "end"];
 
 const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
+  const order = [...items];
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  return order;
+}
 
 /** Splits names into those used for the data and those kept for testing the scorer. */
 export function holdBack(names: NameList): { used: NameList; heldBack: string[] } {
   const rng = createRng(DATA_CONFIG.holdoutSeed);
   // Sorted first, so the result doesn't depend on the order of the source files.
-  const order = [...names.keys()].sort(byText);
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [order[i], order[j]] = [order[j]!, order[i]!];
-  }
+  const order = shuffle([...names.keys()].sort(byText), rng);
   const heldBack = order.slice(0, Math.round(order.length * DATA_CONFIG.holdoutShare)).sort(byText);
   const skip = new Set(heldBack);
   return { used: new Map([...names].filter(([name]) => !skip.has(name))), heldBack };
@@ -53,15 +64,10 @@ function positionsOf(index: number, count: number): Position[] {
   return [index === 0 ? "start" : index === count - 1 ? "end" : "mid"];
 }
 
-export function lettersInTriples(name: string): string[] {
-  const text = `^${name}$`;
-  return Array.from({ length: text.length - 2 }, (_, i) => text.slice(i, i + 3));
-}
-
 export function buildGroup(
   id: GroupId,
   names: NameList,
-  options: { minCount: number; balanceKinds: boolean },
+  options: BuildOptions,
 ): GroupData {
   const weights = nameWeights(names, options.balanceKinds);
   const seen = new Map<string, Record<Position, { count: number; weight: number }>>();

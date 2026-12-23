@@ -27,7 +27,7 @@ Spec: Generation pipeline, Controls.
 Done when: tests cover repeatable seeds, part counts, locked parts and the a-z rule.
 Show me: 20 names each for 100% Slavic, 100% Japanese and 60/40.
 
-## [ ] 3. Scoring
+## [x] 3. Scoring
 
 Spec: Scoring.
 
