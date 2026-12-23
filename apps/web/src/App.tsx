@@ -8,7 +8,7 @@ import {
   type Settings,
 } from "@namegen/core";
 import { dataset } from "@namegen/data";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { LENGTHS, loadControls, NAME_TYPES, saveControls, SOUNDS, type Controls } from "./controls";
 import { loadFavorites, saveFavorites, type Favorite } from "./favorites";
 import { moveSlider, toMix } from "./sliders";
@@ -149,7 +149,7 @@ export function App() {
   const [result, setResult] = useState(() => generate(controls, []));
   const [favorites, setFavorites] = useState(() => loadFavorites(store));
   const [message, setMessage] = useState("");
-  const namesRef = useRef<HTMLElement>(null);
+  const [view, setView] = useState<"names" | "favorites">("names");
 
   useEffect(() => {
     if (!message) return;
@@ -163,16 +163,6 @@ export function App() {
     saveControls(store, next);
     // A shorter name has no room for the last locks.
     setLocked(locked.filter((lock) => lock.index < GENERATE_CONFIG.partCount[next.length]));
-  }
-
-  function showNewNames() {
-    setResult(generate(controls, locked));
-    // On a phone the list starts below the controls, out of sight.
-    const section = namesRef.current;
-    if (section && section.getBoundingClientRect().top > window.innerHeight / 2) {
-      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      section.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
-    }
   }
 
   function toggleLock(part: LockedPart) {
@@ -208,16 +198,20 @@ export function App() {
   const { percents, type, length, sound, realism } = controls;
   return (
     <main>
-      <h1>Fantasy name generator</h1>
+      <header>
+        <h1>Fantasy name generator</h1>
+        <a href="/about.html">About and credits</a>
+      </header>
 
       <form
         className="controls"
         onSubmit={(event) => {
           event.preventDefault();
-          showNewNames();
+          setResult(generate(controls, locked));
+          setView("names");
         }}
       >
-        <fieldset>
+        <fieldset className="mix">
           <legend>Mix</legend>
           {available.map((id) => (
             <Slider
@@ -244,73 +238,86 @@ export function App() {
           text={realismLabel(realism)}
           onChange={(value) => change({ realism: value })}
         />
-        <div className="generate">
-          <button type="submit" className="primary">
-            Generate names
-          </button>
-        </div>
+        <button type="submit" className="primary">
+          Generate names
+        </button>
       </form>
 
-      <section aria-labelledby="names" ref={namesRef}>
-        <h2 id="names">Names</h2>
-        <div className="locks">
-          {locked.length === 0 ? (
-            <p>Tap part of a name to keep it in the next list.</p>
-          ) : (
-            <>
-              <span>Keeping</span>
-              {locked.map((lock) => (
-                <button
-                  key={lock.index}
-                  type="button"
-                  className="chip"
-                  aria-label={`Unlock ${lock.text.trim()}`}
-                  onClick={() => toggleLock(lock)}
-                >
-                  {lock.text} <span aria-hidden="true">×</span>
-                </button>
-              ))}
-            </>
-          )}
+      <section className="panel">
+        <div className="tabs">
+          <button type="button" aria-pressed={view === "names"} onClick={() => setView("names")}>
+            Names
+          </button>
+          <button
+            type="button"
+            aria-pressed={view === "favorites"}
+            onClick={() => setView("favorites")}
+          >
+            Favorites{favorites.length > 0 && ` (${favorites.length})`}
+          </button>
         </div>
-        {result.names.length === 0 ? (
-          <p className="empty">
-            No names fit these settings. Unlock a part, or move the mix closer to it.
-          </p>
-        ) : (
-          <ul>
-            {result.names.map((name) => (
-              <NameRow
-                key={name.text}
-                name={name}
-                locked={locked}
-                starred={favorites.some((item) => item.text === name.text)}
-                onLock={toggleLock}
-                onCopy={() => copy(name.text, `Copied ${name.text}`)}
-                onStar={() => toggleFavorite(name.text)}
-              />
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section aria-labelledby="favorites">
-        <header>
-          <h2 id="favorites">Favorites</h2>
-          {favorites.length > 0 && (
-            <button
-              type="button"
-              className="quiet"
-              onClick={() => copy(favorites.map((f) => f.text).join("\n"), "Copied all favorites")}
-            >
-              Copy all
-            </button>
-          )}
-        </header>
-        {favorites.length === 0 ? (
-          <p className="empty">Star a name to save it in this browser.</p>
+        {view === "names" ? (
+          <>
+            <div className="bar">
+              {locked.length === 0 ? (
+                <span>Tap part of a name to keep it in the next list.</span>
+              ) : (
+                <>
+                  <span>Keeping</span>
+                  {locked.map((lock) => (
+                    <button
+                      key={lock.index}
+                      type="button"
+                      className="chip"
+                      aria-label={`Unlock ${lock.text.trim()}`}
+                      onClick={() => toggleLock(lock)}
+                    >
+                      {lock.text} <span aria-hidden="true">×</span>
+                    </button>
+                  ))}
+                </>
+              )}
+            </div>
+            {result.names.length === 0 ? (
+              <p className="empty">
+                No names fit these settings. Unlock a part, or move the mix closer to it.
+              </p>
+            ) : (
+              <ul>
+                {result.names.map((name) => (
+                  <NameRow
+                    key={name.text}
+                    name={name}
+                    locked={locked}
+                    starred={favorites.some((item) => item.text === name.text)}
+                    onLock={toggleLock}
+                    onCopy={() => copy(name.text, `Copied ${name.text}`)}
+                    onStar={() => toggleFavorite(name.text)}
+                  />
+                ))}
+              </ul>
+            )}
+          </>
         ) : (
           <>
+            <div className="bar">
+              {favorites.length === 0 ? (
+                <span>Star a name to save it in this browser.</span>
+              ) : (
+                <>
+                  <span>Clearing browser data deletes these.</span>
+                  <button
+                    type="button"
+                    className="quiet"
+                    onClick={() =>
+                      copy(favorites.map((f) => f.text).join("\n"), "Copied all favorites")
+                    }
+                  >
+                    Copy all
+                  </button>
+                </>
+              )}
+            </div>
             <ul>
               {favorites.map(({ id, text }) => (
                 <li key={id} className="row">
@@ -334,7 +341,6 @@ export function App() {
                 </li>
               ))}
             </ul>
-            <p className="empty">Clearing your browser data deletes these. Copy them to keep them.</p>
           </>
         )}
       </section>

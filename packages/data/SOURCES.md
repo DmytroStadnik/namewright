@@ -39,6 +39,6 @@ Do not use `philipperemy/name-dataset`: its data comes from a Facebook leak.
 
 ## Obligations if the site is public
 
-- Credit EDRDG (JMnedict) and Wiktionary on an About page, with links to their licenses.
+- Credit EDRDG (JMnedict) and Wiktionary on an About page, with links to their licenses. This is `apps/web/about.html`; update it when a source changes.
 - Data derived from JMnedict must stay under CC BY-SA 4.0. This covers `generated/japanese.json` and `generated/holdout/japanese.json`, which are kept as their own files.
 - The same goes for data derived from Wiktionary: `raw/wiktionary-norse.csv`, `generated/norse.json` and `generated/holdout/norse.json`.

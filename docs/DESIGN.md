@@ -24,6 +24,8 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends four lang
 
 Names change only when the user presses the button, which also picks a new seed. The first list is made on opening the page. Locks can come from different names, one per position. The page shows no measurements such as mix or drift.
 
+The content fits in 800 x 600 pixels without scrolling. Names and favorites share one panel, and only a long list of favorites scrolls inside it. Phones get one column and may scroll a little.
+
 A three-part name can't show a 10% share. Groups below about 20% appear in some names and not in others.
 
 ## Generation pipeline
@@ -142,6 +144,10 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 | Arabic | al-, Bani, Abu, Ibn, -awi | Dar, Wadi, Bir, Jebel, -iya | -im, -ir, -id, -ud, -an | -a, -iya, -ima, -ina, -ada |
 
 Repair treats a prefix with a space or hyphen as a separate word.
+
+## Credits
+
+A separate page, `apps/web/about.html`, credits the name sources and links to their licenses. JMnedict and Wiktionary require it. The main screen links to it.
 
 ## Favorites
 
