@@ -87,12 +87,14 @@ A name still breaking a hard rule at the edit limit is dropped, except in the st
 Names come from real lists. Only affixes and repair rules are written by hand.
 
 1. Collect at least 500 names per group.
-2. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound.
-3. Convert spelling with the table below.
+2. Convert spelling with the table below.
+3. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound. Always compare all four lists in `raw/`, even when building only some groups, so that Arabic names in the Bosnian data don't count as Slavic. Comparing after conversion catches spelling variants.
 4. Cut names at syllable boundaries into parts of 2-4 letters.
 5. Count parts per group and position. Drop parts seen fewer than 3 times, or 2 when a group has under 1,000 names.
 6. Divide by the group's total, so a longer list doesn't dominate.
 7. Count letter triples per group, then write JSON.
+
+JMnedict is far larger than the other lists and includes foreign names. Skip its entries written only in katakana, which are mostly foreign. If a remaining JMnedict name matches another group's list, drop it from the Japanese side only, so JMnedict never removes a name from another group.
 
 ### Spelling conversion
 
@@ -103,6 +105,7 @@ Apply the country row first, then the general row. The `country` column is in th
 | PL | sz -> sh, cz -> ch, rz and z with dot -> zh, ch -> kh, w -> v, l with stroke -> l, j -> y, c before a vowel other than i -> ts |
 | CZ, SK | ch -> kh, j -> y, r with caron -> r, c -> ts |
 | HR, BA, SI, RS, ME, MK | j -> y, c -> ts, d with stroke -> dzh |
+| BY | j -> y, ch -> kh |
 | Japanese | Drop macrons (o with macron -> o) |
 | Norse | thorn -> th, eth -> d, ae ligature -> ae, o with stroke -> o; drop the Old Norse case ending -r after a consonant (Einarr -> Einar) |
 | General | s with caron -> sh, c with caron or acute -> ch, z with caron -> zh, then remove remaining accents, apostrophes and hyphens |

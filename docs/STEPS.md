@@ -8,6 +8,7 @@ Spec: Data.
 
 - Write `packages/data/src/build.ts`, run by a new root script `pnpm data:build`.
 - Read `raw/slavic.csv` and `raw/japanese.csv`. If `raw/JMnedict.xml` or `raw/JMnedict.xml.gz` exists, add its given names, surnames and place names. Stream it, because it is large.
+- Also read `raw/arabic.csv` and `raw/norse.csv`, but only to find shared names.
 - Implement the spelling conversion with a test for every row of its table.
 - Hold back 20% of the names for step 3, chosen with a fixed seed. Never use them for parts or triples.
 - Write one JSON file per group to `generated/`, and merge them into a `Dataset` in `src/index.ts`.
