@@ -47,7 +47,7 @@ Spec: Repair, Realism, Generation pipeline.
 Done when: `kastmori` with Japanese strongest and at least 2 edits allowed becomes `kasutomori`; no name goes over its edit or drift limit; and a 60/40 mix returns 10 names for at least 95 of 100 seeds.
 Show me: 20 names at realism 10, 50 and 90 for 60/40, with their numbers.
 
-## [ ] 5. Interface
+## [x] 5. Interface
 
 Spec: Controls, Favorites.
 

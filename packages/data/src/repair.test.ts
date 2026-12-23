@@ -8,7 +8,7 @@ const repair = (name: string, options: Partial<RepairOptions> = {}) =>
 
 describe("repairName", () => {
   it("fixes the example of the spec in two edits", () => {
-    expect(repair("kastmori", { maxEdits: 2 })).toEqual({ text: "kasutomori", edits: 2, broken: false });
+    expect(repair("kastmori", { maxEdits: 2 })).toMatchObject({ text: "kasutomori", edits: 2, broken: false });
   });
 
   it("stops at the edit limit and reports what is left", () => {
@@ -44,6 +44,15 @@ describe("generateNames", () => {
     expect(generateNames(dataset, base)).toEqual(generateNames(dataset, base));
   });
 
+  it("reports which letters belong to which part", () => {
+    for (const realism of [10, 50, 90]) {
+      for (const name of generateNames(dataset, { ...base, realism, mix: { ...base.mix, slavic: 0, japanese: 1 } })) {
+        expect(name.segments.map((s) => s.text).join("")).toBe(name.text);
+        expect(name.segments.map((s) => s.part)).toEqual(name.parts.map((_, i) => i));
+      }
+    }
+  });
+
   it("uses each ending at most 3 times in 10", () => {
     for (let seed = 1; seed <= 20; seed++) {
       const counts = new Map<string, number>();
@@ -52,6 +61,13 @@ describe("generateNames", () => {
       }
       expect(Math.max(...counts.values())).toBeLessThanOrEqual(3);
     }
+  });
+
+  it("fills the list when only one part is free", () => {
+    const locked = [{ index: 0, text: "ma" }, { index: 2, text: "na" }];
+    const names = generateNames(dataset, { ...base, realism: 50, mix: { ...base.mix, slavic: 0.6, japanese: 0.4 }, locked });
+    expect(names).toHaveLength(10);
+    expect(new Set(names.map((name) => name.text)).size).toBe(10);
   });
 
   it("doesn't limit a locked ending", () => {

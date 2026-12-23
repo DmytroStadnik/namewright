@@ -72,7 +72,16 @@ export type Candidate = {
   parts: string[];
 };
 
+/** Letters of a finished name that came from the same part. */
+export type Segment = {
+  text: string;
+  /** Index in `parts`. */
+  part: number;
+};
+
 export type GeneratedName = Candidate & {
+  /** The text cut up by part. Joining the segments gives the text back. */
+  segments: Segment[];
   measuredMix: Mix;
   /** Largest gap between a measured and a chosen share, in points (0..100). */
   drift: number;

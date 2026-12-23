@@ -13,6 +13,8 @@ export type RepairOptions = {
 export type Repaired = {
   text: string;
   edits: number;
+  /** For each letter of the text, the mark of its part. */
+  owners: number[];
   /** Still breaks a hard rule, for example because the edits ran out. */
   broken: boolean;
 };
@@ -85,5 +87,5 @@ export function repairName(name: string, group: Group, options: RepairOptions): 
       edits++;
     }
   }
-  return { text, edits, broken: breaksRules(text, group) };
+  return { text, edits, owners, broken: breaksRules(text, group) };
 }

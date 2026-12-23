@@ -4,7 +4,7 @@ import { realismLevel } from "./realism";
 import { repairName } from "./repair";
 import { createRng } from "./rng";
 import { createScorer, driftBetween, strongestGroup, type Scorer } from "./score";
-import { GROUP_IDS, type Dataset, type GeneratedName, type Mix, type Settings } from "./types";
+import { GROUP_IDS, type Dataset, type GeneratedName, type Mix, type Segment, type Settings } from "./types";
 
 type Ranked = GeneratedName & { rank: number };
 
@@ -16,6 +16,16 @@ export function isNearDuplicate(a: string, b: string): boolean {
   while (start < short.length && short[start] === long[start]) start++;
   const skip = long.length === short.length ? 1 : 0;
   return short.slice(start + skip) === long.slice(start + 1);
+}
+
+function toSegments(prefix: string, body: string, owners: number[]): Segment[] {
+  const segments: Segment[] = prefix ? [{ text: prefix, part: 0 }] : [];
+  Array.from(body).forEach((letter, i) => {
+    const last = segments.at(-1);
+    if (i > 0 && last?.part === owners[i]) last!.text += letter;
+    else segments.push({ text: letter, part: owners[i]! });
+  });
+  return segments;
 }
 
 /** Builds, repairs and scores one name. Returns undefined if it isn't good enough. */
@@ -34,26 +44,34 @@ function tryName(
     GROUP_IDS.map((id) => [id, settings.mix[id] > 0 ? measured[id] : 0]),
   ) as Mix;
   const group = dataset.groups[strongestGroup(chosen)];
-  const { text, edits, broken } = group
+  const repaired = group
     ? repairName(body, group, {
         softRules: level.softRules,
         maxEdits: level.maxEdits,
         owners,
         locked: new Set(settings.locked.map((lock) => lock.index)),
       })
-    : { text: body, edits: 0, broken: false };
+    : { text: body, edits: 0, owners, broken: false };
+  const { edits, broken } = repaired;
   if (broken && !level.keepBroken) return undefined;
 
-  const full = prefix + capitalize(text);
+  const finished = capitalize(repaired.text);
+  const full = prefix + finished;
   const measuredMix = scorer.measure(full);
   const drift = driftBetween(measuredMix, settings.mix);
   if (drift > level.maxDrift) return undefined;
   const rank = drift - level.familiarity * scorer.familiarity(full, settings.mix);
-  return { text: full, parts, measuredMix, drift, edits, rank };
+  const segments = toSegments(prefix, finished, repaired.owners);
+  return { text: full, parts, segments, measuredMix, drift, edits, rank };
 }
 
 /** Takes the best names that differ enough, with at most `sameEnding` per last part. */
-function pickBest(pool: Ranked[], count: number, sameEnding: number): Ranked[] {
+function pickBest(
+  pool: Ranked[],
+  count: number,
+  sameEnding: number,
+  isDuplicate = isNearDuplicate,
+): Ranked[] {
   const best: Ranked[] = [];
   const endings = new Map<string, number>();
   for (const name of pool) {
@@ -62,7 +80,7 @@ function pickBest(pool: Ranked[], count: number, sameEnding: number): Ranked[] {
     const used = endings.get(ending) ?? 0;
     if (used >= sameEnding) continue;
     const text = name.text.toLowerCase();
-    if (best.some((other) => isNearDuplicate(other.text.toLowerCase(), text))) continue;
+    if (best.some((other) => isDuplicate(other.text.toLowerCase(), text))) continue;
     best.push(name);
     endings.set(ending, used + 1);
   }
@@ -93,5 +111,9 @@ export function generateNames(dataset: Dataset, settings: Settings): GeneratedNa
   }
   // Repeated endings are better than a short list.
   if (best.length < count) best = pickBest(pool, count, count);
+  // With locked parts, similar names are often all there is.
+  if (best.length < count && locked.length > 0) {
+    best = pickBest(pool, count, count, (a, b) => a === b);
+  }
   return best.map(({ rank: _, ...name }) => name);
 }
