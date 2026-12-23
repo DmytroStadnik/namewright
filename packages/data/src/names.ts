@@ -1,7 +1,8 @@
 import { parseArgs } from "node:util";
 import {
-  buildCandidates,
+  generateNames,
   GROUP_IDS,
+  type GroupId,
   type Length,
   type LockedPart,
   type Mix,
@@ -14,10 +15,11 @@ const HELP = `pnpm names --slavic 60 --japanese 40 [options]
   --type     character, clan, place, word (default character)
   --length   short, medium, long (default medium)
   --sound    masculine, neutral, feminine (default neutral)
+  --realism  0-100 (default 50)
   --lock     index:part, such as 0:mir; can be repeated
   --count    default 20
   --seed     default 1
-  --parts    show the parts of each name`;
+  --plain    print only the names`;
 
 function fail(message: string): never {
   console.error(`${message}\n\n${HELP}`);
@@ -50,7 +52,8 @@ function readOptions() {
         lock: { type: "string", multiple: true, default: [] },
         count: { type: "string", default: "20" },
         seed: { type: "string", default: "1" },
-        parts: { type: "boolean", default: false },
+        realism: { type: "string", default: "50" },
+        plain: { type: "boolean", default: false },
         help: { type: "boolean", default: false },
       },
     }).values;
@@ -78,17 +81,26 @@ const locked: LockedPart[] = options.lock.map((lock) => {
   return { index: Number(index), text: text! };
 });
 
-const names = buildCandidates(dataset, {
+const realism = toNumber("realism", options.realism);
+if (realism > 100) fail("--realism must be 100 or less");
+
+const names = generateNames(dataset, {
   mix: Object.fromEntries(GROUP_IDS.map((id) => [id, percent[id] / 100])) as Mix,
   type: oneOf<NameType>("type", options.type, ["character", "clan", "place", "word"]),
   length: oneOf<Length>("length", options.length, ["short", "medium", "long"]),
   sound: oneOf<Sound>("sound", options.sound, ["masculine", "neutral", "feminine"]),
-  realism: 50,
+  realism,
   locked,
   seed: toNumber("seed", options.seed),
   count: toNumber("count", options.count),
 });
 
-for (const { text, parts } of names) {
-  console.log(options.parts ? `${text.padEnd(18)} ${parts.join(" + ")}` : text);
+const groups = (Object.keys(dataset.groups) as GroupId[]).filter((id) => dataset.groups[id]);
+if (!options.plain) {
+  console.log(`${"name".padEnd(18)} ${groups.map((id) => id.padStart(8)).join(" ")}  drift  edits  parts`);
+}
+for (const { text, parts, measuredMix, drift, edits } of names) {
+  const shares = groups.map((id) => `${Math.round(measuredMix[id] * 100)}%`.padStart(8)).join(" ");
+  const numbers = `${drift.toFixed(0).padStart(5)}  ${String(edits).padStart(5)}`;
+  console.log(options.plain ? text : `${text.padEnd(18)} ${shares}  ${numbers}  ${parts.join(" + ")}`);
 }

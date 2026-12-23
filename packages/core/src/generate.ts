@@ -1,5 +1,7 @@
 import { GENERATE_CONFIG } from "./config";
-import { createRng, pickWeighted, type Rng } from "./rng";
+import { affixChance, transformChance } from "./realism";
+import { pickWeighted, type Rng } from "./rng";
+import { transformPart } from "./transform";
 import {
   GROUP_IDS,
   type Affix,
@@ -11,6 +13,15 @@ import {
   type Settings,
 } from "./types";
 
+/** A joined name that still knows where its letters came from, for repair. */
+export type BuiltName = Candidate & {
+  prefix: string;
+  /** Everything after the prefix, in lowercase. */
+  body: string;
+  /** For each letter of the body, the index of its part. */
+  owners: number[];
+};
+
 type Slot = { text: string; role: "prefix" | "part" | "ending" };
 
 const VOWEL = /[aeiou]/;
@@ -20,21 +31,26 @@ function mixWeight(weights: Record<GroupId, number>, mix: Mix): number {
   return GROUP_IDS.reduce((sum, id) => sum + mix[id] * weights[id], 0);
 }
 
-function capitalize(text: string): string {
+export function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-function joinTwo(before: string, slot: Slot): string {
-  let left = before;
-  if (slot.role === "ending" && left.length > 1 && VOWEL.test(slot.text.charAt(0)) && VOWEL.test(left.slice(-1))) {
-    left = left.slice(0, -1);
-  }
-  return left.slice(-1) === slot.text.charAt(0) ? left + slot.text.slice(1) : left + slot.text;
-}
-
-/** Joins everything after the prefix, in lowercase. */
-function joinBody(slots: Slot[]): string {
-  return slots.filter((slot) => slot.role !== "prefix").reduce((text, slot) => joinTwo(text, slot), "");
+/** Joins everything after the prefix. A letter shared at a seam belongs to the earlier part. */
+function joinBody(slots: (Slot | undefined)[]): { body: string; owners: number[] } {
+  let body = "";
+  let owners: number[] = [];
+  slots.forEach((slot, index) => {
+    if (!slot || slot.role === "prefix") return;
+    const { text, role } = slot;
+    if (role === "ending" && body.length > 1 && VOWEL.test(text.charAt(0)) && VOWEL.test(body.slice(-1))) {
+      body = body.slice(0, -1);
+      owners = owners.slice(0, -1);
+    }
+    const added = body.slice(-1) === text.charAt(0) ? text.slice(1) : text;
+    body += added;
+    owners = [...owners, ...Array.from(added, () => index)];
+  });
+  return { body, owners };
 }
 
 function affixesFor(dataset: Dataset, { type, sound }: Settings): Affix[] {
@@ -43,11 +59,6 @@ function affixesFor(dataset: Dataset, { type, sound }: Settings): Affix[] {
       affix.types.includes(type) &&
       (type !== "character" || sound === "neutral" || !affix.sound || affix.sound === sound),
   );
-}
-
-function affixChance({ type, sound }: Settings): number {
-  if (type === "character" && sound === "neutral") return GENERATE_CONFIG.neutralAffixChance;
-  return GENERATE_CONFIG.affixChance[type];
 }
 
 /** Puts the locked parts back, then adds an ending or prefix if one is due and its slot is free. */
@@ -80,12 +91,11 @@ function fixedSlots(dataset: Dataset, settings: Settings, rng: Rng): (Slot | und
 function fits(slots: (Slot | undefined)[], index: number): boolean {
   const text = slots[index]!.text;
   if (slots[index - 1]?.text === text || slots[index + 1]?.text === text) return false;
-  const known = slots.slice(0, index + 2).filter((slot) => slot !== undefined);
-  return !VOWEL_RUN.test(joinBody(known));
+  return !VOWEL_RUN.test(joinBody(slots.slice(0, index + 2)).body);
 }
 
-/** Builds one name from weighted parts. Repair and scoring come later. */
-export function buildCandidate(dataset: Dataset, settings: Settings, rng: Rng): Candidate {
+/** Builds one name from weighted parts, some of them transformed. Repair and scoring come later. */
+export function buildCandidate(dataset: Dataset, settings: Settings, rng: Rng): BuiltName {
   const slots = fixedSlots(dataset, settings, rng);
   const first = slots[0]?.role === "prefix" ? 1 : 0;
   for (let i = first; i < slots.length; i++) {
@@ -98,23 +108,13 @@ export function buildCandidate(dataset: Dataset, settings: Settings, rng: Rng): 
         rng,
       );
       if (!part) throw new Error("No name parts for this mix");
-      slots[i] = { text: part.text, role: "part" };
+      const changed = rng() < transformChance(settings);
+      slots[i] = { text: changed ? transformPart(part.text, rng) : part.text, role: "part" };
       if (fits(slots, i)) break;
     }
   }
   const all = slots as Slot[];
   const prefix = all[0]!.role === "prefix" ? all[0]!.text : "";
-  return { text: prefix + capitalize(joinBody(all)), parts: all.map((slot) => slot.text) };
-}
-
-/** Builds up to `settings.count` different names. The same settings and seed give the same names. */
-export function buildCandidates(dataset: Dataset, settings: Settings): Candidate[] {
-  const rng = createRng(settings.seed);
-  const found = new Map<string, Candidate>();
-  const maxTries = settings.count * GENERATE_CONFIG.uniqueTries;
-  for (let tries = 0; tries < maxTries && found.size < settings.count; tries++) {
-    const candidate = buildCandidate(dataset, settings, rng);
-    if (!found.has(candidate.text)) found.set(candidate.text, candidate);
-  }
-  return [...found.values()];
+  const { body, owners } = joinBody(all);
+  return { text: prefix + capitalize(body), parts: all.map((slot) => slot.text), prefix, body, owners };
 }

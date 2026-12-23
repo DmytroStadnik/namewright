@@ -37,7 +37,7 @@ Spec: Scoring.
 Done when: at least 85% of held-back names in each group score highest for their own group, and the average own-group share is at least 80%.
 Show me: both numbers per group and the 10 worst misses. Don't change the held-back set to reach the target.
 
-## [ ] 4. Repair and ranking
+## [x] 4. Repair and ranking
 
 Spec: Repair, Realism, Generation pipeline.
 

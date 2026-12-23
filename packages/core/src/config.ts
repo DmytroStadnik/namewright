@@ -23,13 +23,33 @@ export const GENERATE_CONFIG = {
   joinTries: 5,
   /** Vowels in a row that count as a bad join. */
   maxVowelRun: 2,
-  /** Chance that a name gets an ending or prefix. */
-  affixChance: { character: 0.85, clan: 0.85, place: 0.85, word: 0 },
-  /** Replaces the character chance when the sound is neutral. */
-  neutralAffixChance: 0.25,
-  /** Tries per requested name before giving up on finding a new one. */
-  uniqueTries: 20,
+  batchSize: 60,
+  maxBatches: 5,
+  /** Largest share of a list that may end in the same part. */
+  sameEndingShare: 0.3,
 } as const;
+
+/** What the realism setting changes. Chances run in a straight line from 0 to 100. */
+export const REALISM_CONFIG = {
+  /** Chance that a part gets transformed. */
+  transformChance: { at0: 0.5, at100: 0 },
+  /** Chance that a name gets an ending or prefix. */
+  affixChance: { at0: 0.3, at100: 0.95 },
+  /** Multiplies the ending chance of characters with a neutral sound. */
+  neutralAffixFactor: 0.3,
+  /**
+   * `familiarity` is how many points of drift a name may have extra when its letters are
+   * ten times as common. Below 0, unusual names are preferred.
+   */
+  levels: [
+    { upTo: 33, softRules: false, maxEdits: 1, maxDrift: 30, familiarity: -15, keepBroken: true },
+    { upTo: 66, softRules: false, maxEdits: 2, maxDrift: 20, familiarity: 5, keepBroken: false },
+    { upTo: 100, softRules: true, maxEdits: 3, maxDrift: 25, familiarity: 20, keepBroken: false },
+  ],
+} as const;
+
+/** How often each transformation is used, compared with the others. */
+export const TRANSFORM_WEIGHTS = { vowel: 40, consonant: 35, reverse: 25 } as const;
 
 export const SCORE_CONFIG = {
   /** Added to every triple count, so unseen triples aren't impossible. */
@@ -38,6 +58,8 @@ export const SCORE_CONFIG = {
   neighbour: 0.25,
   /** Sharpens the shares. Chosen with `pnpm calibrate`. */
   sharpness: 0.75,
+  /** Frequency given to a triple no chosen group has, when measuring familiarity. */
+  unseenFrequency: 1e-6,
 } as const;
 
 /** Used by `pnpm calibrate` in packages/data. */

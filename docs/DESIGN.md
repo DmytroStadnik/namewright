@@ -18,7 +18,7 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends four lang
 | Name type | Character, clan, place, word | Chooses the endings and prefixes, which are sometimes left out; word uses none |
 | Length | Short, medium, long | 2, 3 or 4 parts, counting the ending or prefix |
 | Sound | Masculine, neutral, feminine | Favors matching endings; characters only |
-| Realism | 0-100 | Sets how strict repair and ranking are |
+| Realism | 0-100 | Sets how often parts are transformed and endings used, and how strict repair and ranking are |
 | Lock | Tap a part of a name | Keeps that part and rerolls the others |
 | Favorite | Star on a name | Saves it in this browser |
 
@@ -26,17 +26,19 @@ A three-part name can't show a 10% share. Groups below about 20% appear in some 
 
 ## Generation pipeline
 
-1. Build 60 candidates: pick weighted parts, join them, add an ending or prefix.
-2. Score the mix of each and find its strongest group.
+1. Build 60 candidates: pick weighted parts, transform some of them, join them, add an ending or prefix.
+2. Score the mix of each and find its strongest group among the chosen ones.
 3. Repair with that group's rules, within the edit limit.
 4. Score again and drop names that drifted too far.
-5. Remove near-duplicates (edit distance 1), rank by drift and show the best 10.
+5. Rank by drift and familiarity (see Realism), remove near-duplicates (edit distance 1) and show the best 10. At most 3 of 10 may end in the same part, unless the list can't be filled otherwise or that part is locked.
 
 If fewer than 10 survive, build another batch, up to 5 batches in total, then show what there is.
 
 **Picking.** `weight(part) = sum over groups of mix[group] * part.weights[position][group]`. Weights are kept per position, because typical endings such as "na" rarely open a name.
 
-**Endings and prefixes.** Clans, places, and masculine or feminine characters get one 85% of the time. Neutral characters get one 25% of the time, from either set. It counts as a part.
+**Endings and prefixes.** The chance depends on realism; words never get one. Neutral characters get one 30% as often as others, from either set. It counts as a part.
+
+**Transformations.** A picked part can be changed: another vowel (40%), a related consonant such as k/g or r/l (35%), or its letters reversed (25%). Pairs such as `ch` stay together, and a new vowel never doubles the one beside it. Endings, prefixes and locked parts are never transformed. A locked part keeps the form shown.
 
 **Joining.** Merge a doubled letter at a seam. An ending that starts with a vowel replaces the vowel before it (ko + enko -> kenko). Avoid three vowels in a row and the same part twice in a row by picking again, up to 5 tries, then keep the last one.
 
@@ -84,6 +86,15 @@ Hard rules cover impossible combinations, soft rules untypical ones. Starting se
 | 67-100, close to real | Hard and soft | 3 | 25 |
 
 A name still breaking a hard rule at the edit limit is dropped, except in the strange range. All these limits are first guesses to tune by ear.
+
+These chances run in a straight line between the two ends:
+
+| Realism | Part transformed | Ending or prefix |
+| --- | --- | --- |
+| 0 | 50% | 30% |
+| 100 | 0% | 95% |
+
+**Ranking.** Drift alone barely tells the ranges apart, so ranking also uses familiarity: the average base-10 logarithm of how common a name's triples are in the chosen mix. A name ranks by `drift - weight * familiarity`, lowest first. The weight is -15 in the strange range, which favors unusual names, then 5 and 20.
 
 ## Data
 

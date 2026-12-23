@@ -67,3 +67,10 @@ it("finds the strongest group and the drift", () => {
   expect(strongestGroup(measured)).toBe("japanese");
   expect(driftBetween(measured, { ...none, slavic: 0.6, japanese: 0.4 })).toBeCloseTo(15);
 });
+
+it("rates names made of common triples as more familiar", () => {
+  const mix = { ...none, slavic: 1 };
+  expect(scorer.familiarity("bogdan", mix)).toBeGreaterThan(scorer.familiarity("bogxan", mix));
+  // Triples of a group that isn't chosen don't count.
+  expect(scorer.familiarity("takeshi", mix)).toBeCloseTo(-6);
+});

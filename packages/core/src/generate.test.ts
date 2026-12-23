@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildCandidates } from "./generate";
+import { buildCandidate, type BuiltName } from "./generate";
+import { createRng } from "./rng";
 import type { Affix, Dataset, GroupId, Part, Position, Settings } from "./types";
 
 const none = { slavic: 0, norse: 0, japanese: 0, arabic: 0 };
@@ -34,29 +35,33 @@ const base: Settings = {
   type: "character",
   length: "medium",
   sound: "neutral",
-  realism: 50,
+  // No transformations, so parts can be checked against the data.
+  realism: 100,
   locked: [],
   seed: 1,
   count: 50,
 };
 
-const build = (changes: Partial<Settings> = {}, data = dataset) =>
-  buildCandidates(data, { ...base, ...changes });
+/** Builds up to `count` different names. */
+function build(changes: Partial<Settings> = {}, data = dataset): BuiltName[] {
+  const settings = { ...base, ...changes };
+  const rng = createRng(settings.seed);
+  const found = new Map<string, BuiltName>();
+  for (let tries = 0; tries < settings.count * 20 && found.size < settings.count; tries++) {
+    const name = buildCandidate(data, settings, rng);
+    if (!found.has(name.text)) found.set(name.text, name);
+  }
+  return [...found.values()];
+}
 
 /** Three parts that always join in the same way. */
 const fixed = (texts: string[], changes: Partial<Settings> = {}) =>
   build({ locked: texts.map((text, index) => ({ index, text })), count: 1, ...changes })[0]!.text;
 
-describe("buildCandidates", () => {
+describe("buildCandidate", () => {
   it("repeats the same names for the same seed", () => {
     expect(build()).toEqual(build());
     expect(build({ seed: 2 })).not.toEqual(build());
-  });
-
-  it("returns different names", () => {
-    const names = build().map((c) => c.text);
-    expect(names).toHaveLength(50);
-    expect(new Set(names).size).toBe(50);
   });
 
   it.each([["short", 2], ["medium", 3], ["long", 4]] as const)("%s has %i parts", (length, n) => {
@@ -94,7 +99,7 @@ describe("endings and prefixes", () => {
     build({ mix: { ...none, slavic: 1 }, count: 60, ...changes }).map((c) => c.parts.at(-1)!);
 
   it("match the sound, and are sometimes left out", () => {
-    const masculine = endingsOf({ sound: "masculine" });
+    const masculine = endingsOf({ sound: "masculine", realism: 50 });
     expect(masculine).toContain("slav");
     expect(masculine).not.toContain("mila");
     expect(masculine.some((e) => e !== "slav")).toBe(true);
@@ -156,4 +161,31 @@ describe("locked parts", () => {
   it("are ignored past the end of the name", () => {
     expect(build({ length: "short", locked: [{ index: 3, text: "zor" }], count: 5 })).toHaveLength(5);
   });
+});
+
+describe("realism", () => {
+  it("transforms parts more often when it is low, but never locked ones or endings", () => {
+    const known = new Set([...dataset.parts, ...dataset.affixes].map((p) => p.text));
+    const changed = (realism: number) =>
+      build({ realism, type: "clan", locked: [{ index: 0, text: "zor" }], count: 100 }).flatMap(
+        (c) => c.parts.filter((p) => !known.has(p)),
+      ).length;
+    expect(changed(100)).toBe(0);
+    expect(changed(50)).toBeGreaterThan(0);
+    expect(changed(0)).toBeGreaterThan(changed(50));
+    expect(build({ realism: 0, locked: [{ index: 0, text: "zor" }] }).every((c) => c.parts[0] === "zor")).toBe(true);
+  });
+
+  it("uses endings more often when it is high", () => {
+    const endings = (realism: number) =>
+      build({ realism, sound: "masculine", mix: { ...none, slavic: 1 }, count: 60 }).filter(
+        (c) => c.parts[2] === "slav",
+      ).length;
+    expect(endings(90)).toBeGreaterThan(endings(10));
+  });
+});
+
+it("remembers which part each letter came from", () => {
+  const [name] = build({ locked: ["mir", "ra", "to"].map((text, index) => ({ index, text })), count: 1 });
+  expect(name).toMatchObject({ body: "mirato", owners: [0, 0, 0, 1, 2, 2] });
 });

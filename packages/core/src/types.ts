@@ -68,7 +68,7 @@ export type Settings = {
 /** A name as built from parts, before scoring and repair. */
 export type Candidate = {
   text: string;
-  /** Original parts, before joining and repair. */
+  /** Parts before joining and repair. A transformed part is listed in its new form. */
   parts: string[];
 };
 

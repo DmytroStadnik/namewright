@@ -6,6 +6,11 @@ export type ScoreSettings = { smoothing: number; neighbour: number; sharpness: n
 export type Scorer = {
   /** The mix a name actually has. Groups without data get 0. */
   measure: (name: string) => Mix;
+  /**
+   * How common the name's triples are in the chosen mix: the average base-10 logarithm of
+   * their frequency. Closer to 0 is more familiar.
+   */
+  familiarity: (name: string, chosen: Mix) => number;
 };
 
 const emptyMix = (): Mix => ({ slavic: 0, norse: 0, japanese: 0, arabic: 0 });
@@ -35,8 +40,13 @@ export function createScorer(
   const vocabulary = new Set(ids.flatMap((id) => Object.keys(groups[id]!.triples))).size;
   const models = ids.map((id) => {
     const counts = new Map(Object.entries(groups[id]!.triples));
-    const total = [...counts.values()].reduce((sum, n) => sum + n, 0) + smoothing * vocabulary;
-    return { id, logP: (t: string) => Math.log(((counts.get(t) ?? 0) + smoothing) / total) };
+    const seen = [...counts.values()].reduce((sum, n) => sum + n, 0);
+    const total = seen + smoothing * vocabulary;
+    return {
+      id,
+      logP: (t: string) => Math.log(((counts.get(t) ?? 0) + smoothing) / total),
+      frequency: (t: string) => (counts.get(t) ?? 0) / seen,
+    };
   });
 
   return {
@@ -55,6 +65,15 @@ export function createScorer(
         });
       });
       return mix;
+    },
+    familiarity(name, chosen) {
+      const triples = lettersInTriples(name);
+      const logs = triples.map((t) =>
+        Math.log10(
+          models.reduce<number>((sum, m) => sum + chosen[m.id] * m.frequency(t), SCORE_CONFIG.unseenFrequency),
+        ),
+      );
+      return logs.reduce((sum, n) => sum + n, 0) / Math.max(1, logs.length);
     },
   };
 }

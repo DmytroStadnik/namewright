@@ -2,4 +2,8 @@ export * from "./types";
 export * from "./rng";
 export * from "./config";
 export * from "./generate";
+export * from "./rank";
+export * from "./realism";
+export * from "./repair";
 export * from "./score";
+export * from "./transform";

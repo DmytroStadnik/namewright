@@ -9,6 +9,7 @@ it("averages the results and lists the worst names first", () => {
   const mixes: Record<string, number> = { a: 0.9, b: 0.3, c: 0.6 };
   const scorer = {
     measure: (name: string) => ({ slavic: mixes[name]!, japanese: 1 - mixes[name]!, norse: 0, arabic: 0 }),
+    familiarity: () => 0,
   };
   const result = evaluate(scorer, "slavic", ["a", "b", "c"]);
   expect(result.correct).toBeCloseTo(2 / 3);
