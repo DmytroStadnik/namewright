@@ -11,12 +11,12 @@ export type Position = "start" | "mid" | "end";
 
 export type Part = {
   text: string;
-  positions: Position[];
-  /** Relative frequency inside each group's own data. */
-  weights: Record<GroupId, number>;
+  /** How often each group uses the part in that position. Each group adds up to 1 per position. */
+  weights: Record<Position, Record<GroupId, number>>;
 };
 
 export type Affix = {
+  /** Prefixes include their capital and separator: "Dar ", "al-". */
   text: string;
   slot: "prefix" | "ending";
   types: NameType[];
@@ -47,7 +47,10 @@ export type Dataset = {
   groups: Partial<Record<GroupId, Group>>;
 };
 
-/** A locked part keeps its original text and slot when the rest is rerolled. */
+/**
+ * A locked part keeps its original text and slot when the rest is rerolled.
+ * An ending or prefix counts as a part.
+ */
 export type LockedPart = { index: number; text: string };
 
 export type Settings = {
@@ -62,10 +65,14 @@ export type Settings = {
   count: number;
 };
 
-export type GeneratedName = {
+/** A name as built from parts, before scoring and repair. */
+export type Candidate = {
   text: string;
   /** Original parts, before joining and repair. */
   parts: string[];
+};
+
+export type GeneratedName = Candidate & {
   measuredMix: Mix;
   /** Largest gap between a measured and a chosen share, in points (0..100). */
   drift: number;

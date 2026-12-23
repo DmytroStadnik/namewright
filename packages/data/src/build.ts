@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { createRng, DATA_CONFIG, GROUP_IDS, type GroupId } from "@namegen/core";
+import { createRng, DATA_CONFIG, GROUP_IDS, type GroupId, type Position } from "@namegen/core";
 import { convertName } from "./convert";
 import { buildGroup, holdBack } from "./group";
 import { findJmnedict, readJmnedict } from "./jmnedict";
@@ -55,7 +55,7 @@ for (const id of BUILT) {
 
   const kinds = new Map<string, number>();
   for (const set of names.values()) for (const k of set) kinds.set(k, (kinds.get(k) ?? 0) + 1);
-  const at = (p: string) => data.parts.filter((x) => (x.positions as string[]).includes(p)).length;
+  const at = (p: Position) => data.parts.filter((x) => p in x.weights).length;
   const rng = createRng(1);
   const pool = [...used.keys()].sort();
   const samples = Array.from({ length: 20 }, () => pool.splice(Math.floor(rng() * pool.length), 1)[0]!);

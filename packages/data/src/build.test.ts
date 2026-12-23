@@ -26,10 +26,13 @@ describe("generated data", () => {
 
   it("has at least 100 parts per group, all of 2-4 letters", () => {
     for (const id of ["slavic", "japanese"] as const) {
-      const parts = dataset.parts.filter((part) => part.weights[id] > 0);
+      const uses = ["start", "mid", "end"] as const;
+      const parts = dataset.parts.filter((part) => uses.some((use) => part.weights[use][id] > 0));
       expect(parts.length).toBeGreaterThanOrEqual(100);
       expect(parts.every((part) => /^[a-z]{2,4}$/.test(part.text))).toBe(true);
-      expect(parts.reduce((sum, part) => sum + part.weights[id], 0)).toBeCloseTo(1, 3);
+      for (const use of uses) {
+        expect(parts.reduce((sum, part) => sum + part.weights[use][id], 0)).toBeCloseTo(1, 3);
+      }
     }
   });
 
@@ -61,7 +64,7 @@ describe("buildGroup", () => {
       ["kota", "kori", "miko"].map((n) => [n, new Set<Kind>(["given"])]),
     );
     const { parts, triples } = buildGroup("japanese", names, options);
-    expect(parts).toEqual([{ text: "ko", positions: ["start"], weight: 1 }]);
+    expect(parts).toEqual([{ text: "ko", weights: { start: 1 } }]);
     expect(triples["^ko"]).toBe(2);
   });
 
@@ -78,9 +81,10 @@ describe("buildGroup", () => {
 
 it("mergeGroups joins a part that two groups share", () => {
   const { parts } = mergeGroups([
-    { id: "slavic", parts: [{ text: "ko", positions: ["end"], weight: 0.5 }], triples: {} },
-    { id: "japanese", parts: [{ text: "ko", positions: ["start"], weight: 0.2 }], triples: {} },
+    { id: "slavic", parts: [{ text: "ko", weights: { end: 0.5 } }], triples: {} },
+    { id: "japanese", parts: [{ text: "ko", weights: { start: 0.2 } }], triples: {} },
   ]);
   expect(parts).toHaveLength(1);
-  expect(parts[0]!.weights).toMatchObject({ slavic: 0.5, japanese: 0.2 });
+  expect(parts[0]!.weights.end).toMatchObject({ slavic: 0.5, japanese: 0 });
+  expect(parts[0]!.weights.start).toMatchObject({ slavic: 0, japanese: 0.2 });
 });

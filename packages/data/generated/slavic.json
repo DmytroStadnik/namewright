@@ -3,870 +3,751 @@
  "parts": [
   {
    "text": "ko",
-   "positions": [
-    "start",
-    "mid",
-    "end"
-   ],
-   "weight": 0.0640835
+   "weights": {
+    "start": 0.0627451,
+    "mid": 0.0941176,
+    "end": 0.0504587
+   }
   },
   {
    "text": "vich",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.0506706
+   "weights": {
+    "end": 0.155963
+   }
   },
   {
    "text": "na",
-   "positions": [
-    "start",
-    "end"
-   ],
-   "weight": 0.0417288
+   "weights": {
+    "start": 0.00784314,
+    "end": 0.114679
+   }
   },
   {
    "text": "ski",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.0402385
+   "weights": {
+    "end": 0.123853
+   }
   },
   {
    "text": "va",
-   "positions": [
-    "start",
-    "mid",
-    "end"
-   ],
-   "weight": 0.0357675
+   "weights": {
+    "start": 0.0117647,
+    "mid": 0.0470588,
+    "end": 0.059633
+   }
   },
   {
    "text": "ya",
-   "positions": [
-    "start",
-    "mid",
-    "end"
-   ],
-   "weight": 0.0312966
+   "weights": {
+    "start": 0.0196078,
+    "mid": 0.0176471,
+    "end": 0.059633
+   }
   },
   {
    "text": "da",
-   "positions": [
-    "start",
-    "mid",
-    "end"
-   ],
-   "weight": 0.0253353
+   "weights": {
+    "start": 0.0431373,
+    "mid": 0.0235294,
+    "end": 0.00917431
+   }
   },
   {
    "text": "mi",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0223547
+   "weights": {
+    "start": 0.0392157,
+    "mid": 0.0294118
+   }
   },
   {
    "text": "ma",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.0208644
+   "weights": {
+    "start": 0.054902
+   }
   },
   {
    "text": "ra",
-   "positions": [
-    "start",
-    "mid",
-    "end"
-   ],
-   "weight": 0.0208644
+   "weights": {
+    "start": 0.0156863,
+    "mid": 0.0176471,
+    "end": 0.0321101
+   }
   },
   {
    "text": "la",
-   "positions": [
-    "start",
-    "end"
-   ],
-   "weight": 0.0193741
+   "weights": {
+    "start": 0.0156863,
+    "end": 0.0366972
+   }
   },
   {
    "text": "ni",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0178838
-  },
-  {
-   "text": "ro",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.0163934
-  },
-  {
-   "text": "ka",
-   "positions": [
-    "start",
-    "end"
-   ],
-   "weight": 0.0149031
+   "weights": {
+    "start": 0.0235294,
+    "mid": 0.0294118
+   }
   },
   {
    "text": "li",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.0149031
+   "weights": {
+    "mid": 0.0588235
+   }
   },
   {
    "text": "lo",
-   "positions": [
-    "start",
-    "mid",
-    "end"
-   ],
-   "weight": 0.0149031
+   "weights": {
+    "start": 0.00784314,
+    "mid": 0.0352941,
+    "end": 0.00917431
+   }
+  },
+  {
+   "text": "ro",
+   "weights": {
+    "mid": 0.0588235
+   }
+  },
+  {
+   "text": "ka",
+   "weights": {
+    "start": 0.0235294,
+    "end": 0.0137615
+   }
   },
   {
    "text": "no",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0134128
+   "weights": {
+    "start": 0.0196078,
+    "mid": 0.0235294
+   }
   },
   {
    "text": "pe",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.0134128
+   "weights": {
+    "start": 0.0352941
+   }
   },
   {
    "text": "ri",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0134128
+   "weights": {
+    "start": 0.0117647,
+    "mid": 0.0352941
+   }
   },
   {
    "text": "to",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0134128
+   "weights": {
+    "start": 0.0117647,
+    "mid": 0.0352941
+   }
   },
   {
    "text": "bo",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0119225
-  },
-  {
-   "text": "do",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.0119225
+   "weights": {
+    "start": 0.0156863,
+    "mid": 0.0235294
+   }
   },
   {
    "text": "nov",
-   "positions": [
-    "mid",
-    "end"
-   ],
-   "weight": 0.0119225
+   "weights": {
+    "mid": 0.0235294,
+    "end": 0.0183486
+   }
   },
   {
    "text": "po",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0119225
+   "weights": {
+    "start": 0.0235294,
+    "mid": 0.0117647
+   }
   },
   {
    "text": "ta",
-   "positions": [
-    "start",
-    "mid",
-    "end"
-   ],
-   "weight": 0.0119225
+   "weights": {
+    "start": 0.00784314,
+    "mid": 0.0176471,
+    "end": 0.0137615
+   }
   },
   {
    "text": "an",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.0104322
+   "weights": {
+    "start": 0.027451
+   }
+  },
+  {
+   "text": "do",
+   "weights": {
+    "mid": 0.0411765
+   }
   },
   {
    "text": "kov",
-   "positions": [
-    "mid",
-    "end"
-   ],
-   "weight": 0.0104322
+   "weights": {
+    "mid": 0.0117647,
+    "end": 0.0229358
+   }
   },
   {
    "text": "le",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0104322
+   "weights": {
+    "start": 0.0117647,
+    "mid": 0.0235294
+   }
   },
   {
    "text": "lu",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.0104322
-  },
-  {
-   "text": "mar",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00894188
+   "weights": {
+    "start": 0.0196078,
+    "mid": 0.0117647
+   }
   },
   {
    "text": "mo",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.00894188
+   "weights": {
+    "start": 0.00784314,
+    "mid": 0.0235294
+   }
   },
   {
    "text": "sa",
-   "positions": [
-    "start",
-    "end"
-   ],
-   "weight": 0.00894188
+   "weights": {
+    "start": 0.0156863,
+    "end": 0.00917431
+   }
   },
   {
    "text": "che",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00745156
+   "weights": {
+    "mid": 0.0294118
+   }
   },
   {
-   "text": "de",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00745156
+   "text": "mar",
+   "weights": {
+    "start": 0.0196078
+   }
   },
   {
    "text": "rich",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00745156
-  },
-  {
-   "text": "si",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00745156
-  },
-  {
-   "text": "vi",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.00745156
-  },
-  {
-   "text": "yu",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00745156
-  },
-  {
-   "text": "alek",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "ba",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "dra",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "ev",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "fi",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "ge",
-   "positions": [
-    "start",
-    "mid"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "go",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "kich",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "ny",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "san",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00596125
-  },
-  {
-   "text": "se",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00596125
+   "weights": {
+    "end": 0.0229358
+   }
   },
   {
    "text": "teo",
-   "positions": [
-    "start",
-    "end"
-   ],
-   "weight": 0.00596125
+   "weights": {
+    "start": 0.0117647,
+    "end": 0.00917431
+   }
   },
   {
-   "text": "vik",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00596125
+   "text": "vi",
+   "weights": {
+    "start": 0.0117647,
+    "mid": 0.0117647
+   }
   },
   {
-   "text": "za",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00596125
+   "text": "yu",
+   "weights": {
+    "start": 0.0196078
+   }
+  },
+  {
+   "text": "alek",
+   "weights": {
+    "start": 0.0156863
+   }
+  },
+  {
+   "text": "ba",
+   "weights": {
+    "start": 0.0156863
+   }
+  },
+  {
+   "text": "de",
+   "weights": {
+    "start": 0.0156863
+   }
+  },
+  {
+   "text": "fi",
+   "weights": {
+    "start": 0.00784314,
+    "mid": 0.0117647
+   }
+  },
+  {
+   "text": "ge",
+   "weights": {
+    "start": 0.00784314,
+    "mid": 0.0117647
+   }
+  },
+  {
+   "text": "go",
+   "weights": {
+    "start": 0.0156863
+   }
+  },
+  {
+   "text": "kich",
+   "weights": {
+    "end": 0.0183486
+   }
+  },
+  {
+   "text": "san",
+   "weights": {
+    "mid": 0.0235294
+   }
+  },
+  {
+   "text": "si",
+   "weights": {
+    "mid": 0.0235294
+   }
   },
   {
    "text": "bi",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "start": 0.0117647
+   }
   },
   {
    "text": "chen",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "mid": 0.0176471
+   }
   },
   {
    "text": "dov",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "end": 0.0137615
+   }
   },
   {
-   "text": "du",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "ga",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "ha",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "ho",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "text": "dra",
+   "weights": {
+    "end": 0.0137615
+   }
   },
   {
    "text": "il",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "end": 0.0137615
+   }
   },
   {
    "text": "iva",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "start": 0.0117647
+   }
   },
   {
    "text": "ku",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "start": 0.0117647
+   }
   },
   {
    "text": "lie",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "end": 0.0137615
+   }
   },
   {
    "text": "lov",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "end": 0.0137615
+   }
   },
   {
-   "text": "lya",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00447094
+   "text": "ny",
+   "weights": {
+    "end": 0.0137615
+   }
   },
   {
-   "text": "me",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00447094
+   "text": "se",
+   "weights": {
+    "mid": 0.0176471
+   }
   },
   {
    "text": "so",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "start": 0.0117647
+   }
   },
   {
    "text": "su",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "te",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "val",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "var",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "start": 0.0117647
+   }
   },
   {
    "text": "ve",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "start": 0.0117647
+   }
+  },
+  {
+   "text": "vik",
+   "weights": {
+    "start": 0.0117647
+   }
   },
   {
    "text": "voy",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "ye",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "yo",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "start": 0.0117647
+   }
   },
   {
    "text": "zhe",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00447094
-  },
-  {
-   "text": "zlov",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "mid": 0.0176471
+   }
   },
   {
    "text": "zu",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00447094
+   "weights": {
+    "start": 0.0117647
+   }
   },
   {
    "text": "ale",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "ali",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "ana",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "ar",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "bog",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "bon",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "cher",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "chuk",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "chyk",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "dar",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
+  },
+  {
+   "text": "du",
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "dzhu",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "el",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
+  },
+  {
+   "text": "ev",
+   "weights": {
+    "mid": 0.0117647
+   }
   },
   {
    "text": "fran",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
+  },
+  {
+   "text": "ga",
+   "weights": {
+    "end": 0.00917431
+   }
+  },
+  {
+   "text": "ha",
+   "weights": {
+    "mid": 0.0117647
+   }
   },
   {
    "text": "hi",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "mid": 0.0117647
+   }
+  },
+  {
+   "text": "ho",
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "hri",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "ili",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "khaz",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "mid": 0.0117647
+   }
   },
   {
    "text": "lan",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "lar",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "lia",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "lich",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
+  },
+  {
+   "text": "lya",
+   "weights": {
+    "mid": 0.0117647
+   }
+  },
+  {
+   "text": "me",
+   "weights": {
+    "mid": 0.0117647
+   }
   },
   {
    "text": "mla",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "ne",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "nik",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "olek",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "or",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "mid": 0.0117647
+   }
   },
   {
    "text": "pa",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "pro",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "ran",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "shev",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "slav",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "sne",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "svo",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "tar",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
+  },
+  {
+   "text": "te",
+   "weights": {
+    "mid": 0.0117647
+   }
   },
   {
    "text": "tich",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
   },
   {
    "text": "tra",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "tro",
-   "positions": [
-    "mid"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "mid": 0.0117647
+   }
+  },
+  {
+   "text": "val",
+   "weights": {
+    "mid": 0.0117647
+   }
+  },
+  {
+   "text": "var",
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "vo",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "vu",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   },
   {
    "text": "yan",
-   "positions": [
-    "end"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "end": 0.00917431
+   }
+  },
+  {
+   "text": "ye",
+   "weights": {
+    "start": 0.00784314
+   }
+  },
+  {
+   "text": "yo",
+   "weights": {
+    "start": 0.00784314
+   }
+  },
+  {
+   "text": "za",
+   "weights": {
+    "mid": 0.0117647
+   }
+  },
+  {
+   "text": "zlov",
+   "weights": {
+    "mid": 0.0117647
+   }
   },
   {
    "text": "zo",
-   "positions": [
-    "start"
-   ],
-   "weight": 0.00298063
+   "weights": {
+    "start": 0.00784314
+   }
   }
  ],
  "triples": {

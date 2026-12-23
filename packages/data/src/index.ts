@@ -5,6 +5,8 @@ import { affixes } from "./affixes";
 import type { GroupData } from "./group";
 import { groupRules } from "./rules";
 
+const noWeights = () => ({ slavic: 0, norse: 0, japanese: 0, arabic: 0 });
+
 /** Combines the group files: a part that several groups have becomes one part. */
 export function mergeGroups(all: GroupData[]): Dataset {
   const parts = new Map<string, Part>();
@@ -13,14 +15,14 @@ export function mergeGroups(all: GroupData[]): Dataset {
     const rules = groupRules[id];
     if (!rules) throw new Error(`No repair rules for ${id}`);
     groups[id] = { id, triples, ...rules };
-    for (const { text, positions, weight } of groupParts) {
+    for (const { text, weights } of groupParts) {
       const part = parts.get(text) ?? {
         text,
-        positions: [],
-        weights: { slavic: 0, norse: 0, japanese: 0, arabic: 0 },
+        weights: { start: noWeights(), mid: noWeights(), end: noWeights() },
       };
-      part.positions = [...new Set([...part.positions, ...positions])];
-      part.weights[id] = weight;
+      part.weights.start[id] = weights.start ?? 0;
+      part.weights.mid[id] = weights.mid ?? 0;
+      part.weights.end[id] = weights.end ?? 0;
       parts.set(text, part);
     }
   }

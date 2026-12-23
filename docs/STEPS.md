@@ -17,7 +17,7 @@ Spec: Data.
 Done when: rebuilding gives identical files, and each group has at least 100 parts. If a group falls short, tell me before lowering the threshold.
 Show me: names and parts per group, the 40 most common parts for each, and 20 example splits.
 
-## [ ] 2. Picking and joining
+## [x] 2. Picking and joining
 
 Spec: Generation pipeline, Controls.
 

@@ -15,7 +15,7 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends four lang
 | Control | Options | Effect |
 | --- | --- | --- |
 | Group mix | Linked sliders, always 100% in total | Sets how likely each part is to be picked |
-| Name type | Character, clan, place, word | Chooses the endings and prefixes; word uses none |
+| Name type | Character, clan, place, word | Chooses the endings and prefixes, which are sometimes left out; word uses none |
 | Length | Short, medium, long | 2, 3 or 4 parts, counting the ending or prefix |
 | Sound | Masculine, neutral, feminine | Favors matching endings; characters only |
 | Realism | 0-100 | Sets how strict repair and ranking are |
@@ -34,11 +34,13 @@ A three-part name can't show a 10% share. Groups below about 20% appear in some 
 
 If fewer than 10 survive, build another batch, up to 5 batches in total, then show what there is.
 
-**Picking.** `weight(part) = sum over groups of mix[group] * part.weights[group]`. Use only parts allowed in that position.
+**Picking.** `weight(part) = sum over groups of mix[group] * part.weights[position][group]`. Weights are kept per position, because typical endings such as "na" rarely open a name.
 
-**Joining.** Merge a doubled letter at a seam. Avoid three vowels in a row by picking again, up to 5 tries.
+**Endings and prefixes.** Clans, places, and masculine or feminine characters get one 85% of the time. Neutral characters get one 25% of the time, from either set. It counts as a part.
 
-**Locked parts.** Each result keeps its original parts beside the repaired text. A locked part goes back in as its original text at the same index, then the whole name is repaired again. Repair may still change letters in it, but prefers edits elsewhere.
+**Joining.** Merge a doubled letter at a seam. An ending that starts with a vowel replaces the vowel before it (ko + enko -> kenko). Avoid three vowels in a row and the same part twice in a row by picking again, up to 5 tries, then keep the last one.
+
+**Locked parts.** Locks beyond the chosen length are ignored. Each result keeps its original parts beside the repaired text. A locked part goes back in as its original text at the same index, then the whole name is repaired again. Repair may still change letters in it, but prefers edits elsewhere.
 
 ## Scoring
 
@@ -91,7 +93,7 @@ Names come from real lists. Only affixes and repair rules are written by hand.
 3. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound. Always compare all four lists in `raw/`, even when building only some groups, so that Arabic names in the Bosnian data don't count as Slavic. Comparing after conversion catches spelling variants.
 4. Cut names at syllable boundaries into parts of 2-4 letters.
 5. Count parts per group and position. Drop parts seen fewer than 3 times, or 2 when a group has under 1,000 names.
-6. Divide by the group's total, so a longer list doesn't dominate.
+6. Divide by the group's total for that position, so a longer list doesn't dominate.
 7. Count letter triples per group, then write JSON.
 
 JMnedict is far larger than the other lists and includes foreign names. Skip entries with two or more katakana in a row, which are mostly foreign, entries of several words, and names over 10 letters. Given names, surnames and places get equal total weight, so the many places don't dominate. If a remaining JMnedict name matches another group's list, drop it from the Japanese side only, so JMnedict never removes a name from another group.
@@ -117,10 +119,12 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 
 | Group | Clan | Place | Masculine | Feminine |
 | --- | --- | --- | --- | --- |
-| Slavic | -ski, -enko | -grad, -pol | -mir, -slav | -mila, -ana |
+| Slavic | -ski, -enko, -ov, -vich, -chuk | -grad, -pol, -ovo, -itsa, -gora | -mir, -slav, -dan, -bor, -rad | -mila, -ana, -ina, -ena, -ka |
 | Norse / Germanic | -son, -sen | -heim, -vik | -ulf, -ar | -dis, -hild |
-| Japanese | -moto, -mura | -yama, -kawa | -ro, -ta | -ko, -mi |
+| Japanese | -moto, -mura, -saki, -shita, -naka | -yama, -kawa, -shima, -hama, -saka | -ro, -ta, -ki, -to, -suke | -ko, -mi, -ka, -na, -ne |
 | Arabic | al-, Bani | Dar, Wadi | -im, -ir | -a, -iya |
+
+Norse and Arabic get their longer lists in step 6.
 
 Repair treats a prefix with a space or hyphen as a separate word.
 

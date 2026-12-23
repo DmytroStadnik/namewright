@@ -2,7 +2,11 @@ import { createRng, DATA_CONFIG, type GroupId, type Position } from "@namegen/co
 import type { Kind, NameList } from "./sources";
 import { splitName } from "./split";
 
-export type GroupPart = { text: string; positions: Position[]; weight: number };
+export type GroupPart = {
+  text: string;
+  /** Share of the position's total. Positions where the part is too rare are left out. */
+  weights: Partial<Record<Position, number>>;
+};
 
 /** Contents of one file in ../generated. */
 export type GroupData = {
@@ -60,7 +64,7 @@ export function buildGroup(
   options: { minCount: number; balanceKinds: boolean },
 ): GroupData {
   const weights = nameWeights(names, options.balanceKinds);
-  const seen = new Map<string, { counts: Record<Position, number>; weight: number }>();
+  const seen = new Map<string, Record<Position, { count: number; weight: number }>>();
   const triples = new Map<string, number>();
 
   for (const name of [...names.keys()].sort(byText)) {
@@ -71,27 +75,42 @@ export function buildGroup(
     const parts = splitName(name, id);
     parts.forEach((text, i) => {
       if (text.length < DATA_CONFIG.minPartLength || text.length > DATA_CONFIG.maxPartLength) return;
-      const entry = seen.get(text) ?? { counts: { start: 0, mid: 0, end: 0 }, weight: 0 };
-      for (const position of positionsOf(i, parts.length)) entry.counts[position]++;
-      entry.weight += weight;
+      const entry = seen.get(text) ?? {
+        start: { count: 0, weight: 0 },
+        mid: { count: 0, weight: 0 },
+        end: { count: 0, weight: 0 },
+      };
+      for (const position of positionsOf(i, parts.length)) {
+        entry[position].count++;
+        entry[position].weight += weight;
+      }
       seen.set(text, entry);
     });
   }
 
+  const totals = { start: 0, mid: 0, end: 0 };
   const kept = [...seen]
-    .map(([text, { counts, weight }]) => ({
+    .map(([text, uses]) => ({
       text,
-      positions: POSITIONS.filter((position) => counts[position] >= options.minCount),
-      weight,
+      uses: POSITIONS.filter((position) => uses[position].count >= options.minCount).map(
+        (position) => ({ position, weight: uses[position].weight }),
+      ),
     }))
-    .filter((part) => part.positions.length > 0);
-  const total = kept.reduce((sum, part) => sum + part.weight, 0);
+    .filter((part) => part.uses.length > 0);
+  for (const { uses } of kept) for (const use of uses) totals[use.position] += use.weight;
+  const sum = (part: (typeof kept)[number]) => part.uses.reduce((n, use) => n + use.weight, 0);
 
   return {
     id,
+    // Most common first.
     parts: kept
-      .map((part) => ({ ...part, weight: Number((part.weight / total).toPrecision(6)) }))
-      .sort((a, b) => b.weight - a.weight || byText(a.text, b.text)),
+      .sort((a, b) => sum(b) - sum(a) || byText(a.text, b.text))
+      .map(({ text, uses }) => ({
+        text,
+        weights: Object.fromEntries(
+          uses.map((use) => [use.position, Number((use.weight / totals[use.position]).toPrecision(6))]),
+        ),
+      })),
     triples: Object.fromEntries(
       [...triples].sort(([a], [b]) => byText(a, b)).map(([t, n]) => [t, Number(n.toFixed(3))]),
     ),

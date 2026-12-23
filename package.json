@@ -8,6 +8,7 @@
     "dev": "pnpm --filter @namegen/web dev",
     "build": "pnpm --filter @namegen/web build",
     "test": "vitest run",
+    "names": "tsx packages/data/src/names.ts",
     "data:build": "tsx packages/data/src/build.ts",
     "typecheck": "pnpm -r typecheck",
     "check": "pnpm typecheck && pnpm test && pnpm build"
