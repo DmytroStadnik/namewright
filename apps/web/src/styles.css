@@ -1,15 +1,31 @@
+/* Retro desktop windows: dark outlines, square corners and hard shadows. */
 :root {
   color-scheme: light dark;
-  --page: light-dark(#f3f5f1, #151a18);
-  --panel: light-dark(#ffffff, #1e2522);
-  --ink: light-dark(#1c2622, #e6ece8);
-  --muted: light-dark(#56635d, #9daba4);
-  --line: light-dark(#d5dcd7, #35403b);
-  --accent: light-dark(#1d6650, #7fd0b3);
-  --on-accent: light-dark(#ffffff, #10231c);
-  --kept: light-dark(#d3ebe1, #27493d);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font: 0.875rem/1.35 system-ui, sans-serif;
+  --page: light-dark(#f2e3d2, #1c1210);
+  --panel: light-dark(#fff8f0, #2c1e1a);
+  --ink: light-dark(#2a1a17, #f7e8da);
+  --muted: light-dark(#6b5048, #cdb3a4);
+  --line: light-dark(#2a1a17, #e6cdbb);
+  --faint: light-dark(#c9ab97, #6d5146);
+  --shadow: light-dark(#2a1a17, #7d4437);
+  --peach: light-dark(#ffcba0, #4d3026);
+  --accent: light-dark(#a83524, #f29c8b);
+  /* These two and their text stay the same in both themes. */
+  --coral: #ec806e;
+  --on-coral: #2a1a17;
+  --brick: #b93f2e;
+  --on-brick: #ffffff;
+  --display: "Courier New", Courier, monospace;
+  --border: 2px solid var(--line);
+  font: 0.875rem/1.35 ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 * {
@@ -25,23 +41,23 @@ body {
   color: var(--ink);
 }
 
-/* Everything fits in 800 x 600. Only a long list of favorites scrolls, inside its panel. */
+/* Everything fits in 800 x 600. Only a long list of favorites scrolls, inside its window. */
 main {
   width: 100%;
   max-width: 800px;
   height: min(600px, 100dvh);
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0.75rem 1.25rem 1.25rem 1rem;
   display: grid;
-  grid-template: auto minmax(0, 1fr) / 16rem minmax(0, 1fr);
-  gap: 0.75rem 2rem;
+  grid-template: auto minmax(0, 1fr) / 18rem minmax(0, 1fr);
+  gap: 0.6rem 1.25rem;
 }
 
 h1,
 h2 {
   margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
+  font-family: var(--display);
+  font-weight: 700;
 }
 
 h1 {
@@ -59,9 +75,13 @@ a {
 header {
   grid-column: 1 / -1;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+
+header h1 {
+  margin-right: auto;
 }
 
 button,
@@ -81,6 +101,32 @@ button {
   outline-offset: 2px;
 }
 
+.window {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: var(--border);
+  background: var(--panel);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.title {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border-bottom: var(--border);
+  background: var(--coral);
+  color: var(--on-coral);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.controls .title {
+  background: var(--brick);
+  color: var(--on-brick);
+}
+
 fieldset {
   min-width: 0;
   margin: 0;
@@ -89,18 +135,21 @@ fieldset {
 }
 
 legend {
-  padding: 0 0 0.2rem;
+  padding: 0 0 0.15rem;
   color: var(--muted);
 }
 
-.controls {
-  display: grid;
-  gap: 0.7rem;
-  align-content: start;
+.fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem 0.85rem;
 }
 
-/* The slider labels already say what this is. */
-.mix legend {
+/* The slider labels and theme names already say what these are. */
+.mix legend,
+header legend {
   position: absolute;
   clip-path: inset(50%);
 }
@@ -116,11 +165,47 @@ legend {
 }
 
 .slider input {
+  --track: linear-gradient(to right, var(--coral) var(--value), var(--page) var(--value));
   grid-column: 1 / -1;
   width: 100%;
   height: 1.5rem;
   margin: 0;
-  accent-color: var(--accent);
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Browsers drop a whole rule they only half understand, so each gets its own. */
+.slider input::-webkit-slider-runnable-track {
+  height: 0.7rem;
+  border: var(--border);
+  background: var(--track);
+}
+
+.slider input::-moz-range-track {
+  box-sizing: border-box;
+  height: 0.7rem;
+  border: var(--border);
+  background: var(--track);
+}
+
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.85rem;
+  height: 1.3rem;
+  margin-top: calc(-0.3rem - 2px);
+  border: var(--border);
+  border-radius: 0;
+  background: var(--panel);
+}
+
+.slider input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 0.85rem;
+  height: 1.3rem;
+  border: var(--border);
+  border-radius: 0;
+  background: var(--panel);
 }
 
 .group {
@@ -141,28 +226,26 @@ legend {
   border: 0;
   background: none;
   color: var(--muted);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
 }
 
 .remove:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .add {
   width: 100%;
   min-height: 2rem;
   padding: 0 0.4rem;
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
+  border: var(--border);
+  border-radius: 0;
   background: var(--panel);
 }
 
 .options {
   display: flex;
-  border: 1px solid var(--line);
-  border-radius: 0.4rem;
+  border: var(--border);
   background: var(--panel);
-  overflow: hidden;
 }
 
 .options label {
@@ -171,7 +254,7 @@ legend {
 }
 
 .options label + label {
-  border-left: 1px solid var(--line);
+  border-left: var(--border);
 }
 
 .options input {
@@ -185,61 +268,78 @@ legend {
 .options span {
   display: grid;
   place-items: center;
-  min-height: 2rem;
+  min-height: 1.75rem;
   padding: 0 0.25rem;
   font-size: 0.8125rem;
   text-transform: capitalize;
 }
 
+header .options span {
+  min-height: 1.5rem;
+  padding: 0 0.5rem;
+}
+
+.options label:hover span {
+  background: var(--peach);
+}
+
 .options input:checked + span {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--coral);
+  color: var(--on-coral);
+  font-weight: 700;
 }
 
 .options input:focus-visible + span {
-  outline: 2px solid var(--ink);
+  outline: 2px solid currentColor;
   outline-offset: -4px;
-  border-radius: 0.4rem;
 }
 
 fieldset:disabled {
   opacity: 0.45;
 }
 
+fieldset:disabled * {
+  cursor: default;
+}
+
 .primary {
-  min-height: 2.5rem;
-  border: 0;
-  border-radius: 0.4rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
+  min-height: 2.4rem;
+  margin: auto 3px 0 0;
+  border: var(--border);
+  background: var(--brick);
+  color: var(--on-brick);
+  box-shadow: 3px 3px 0 var(--shadow);
+  font-weight: 700;
 }
 
-.panel {
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
+/* Pressed into its own shadow. */
+.primary:active {
+  translate: 3px 3px;
+  box-shadow: none;
 }
 
+/* Folder tabs: the open one runs into the window below it. */
 .tabs {
+  flex: none;
   display: flex;
-  gap: 1.25rem;
-  border-bottom: 1px solid var(--line);
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem 0;
+  border-bottom: var(--border);
+  background: var(--peach);
 }
 
 .tabs button {
-  min-height: 2rem;
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--muted);
+  min-height: 1.75rem;
+  margin-bottom: -2px;
+  padding: 0 0.75rem;
+  border: var(--border);
+  background: var(--page);
 }
 
 .tabs button[aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--ink);
-  font-weight: 600;
+  border-bottom-color: var(--panel);
+  background: var(--panel);
+  font-weight: 700;
 }
 
 .bar {
@@ -248,8 +348,10 @@ fieldset:disabled {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.4rem;
+  min-height: 2.2rem;
+  padding: 0 0.75rem;
   color: var(--muted);
+  font-size: 0.8125rem;
 }
 
 .bar .quiet {
@@ -257,19 +359,20 @@ fieldset:disabled {
 }
 
 .chip {
-  min-height: 1.75rem;
-  padding: 0 0.6rem;
-  border: 0;
-  border-radius: 0.4rem;
-  background: var(--kept);
-  color: var(--ink);
+  min-height: 1.6rem;
+  padding: 0 0.5rem;
+  border: var(--border);
+  background: var(--coral);
+  color: var(--on-coral);
+  font-weight: 700;
 }
 
 ul {
   min-height: 0;
   margin: 0;
-  padding: 0;
+  padding: 0 0.35rem 0 0.75rem;
   overflow-y: auto;
+  scrollbar-color: var(--coral) transparent;
   list-style: none;
 }
 
@@ -280,7 +383,7 @@ ul {
 }
 
 .row + .row {
-  border-top: 1px solid var(--line);
+  border-top: 1px dashed var(--faint);
 }
 
 .name {
@@ -288,8 +391,9 @@ ul {
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
-  font-family: var(--serif);
-  font-size: 1.2rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -297,9 +401,8 @@ ul {
   min-height: 2.5rem;
   padding: 0;
   border: 0;
-  border-radius: 0.25rem;
   /* A short line under each part shows where one ends and the next begins. */
-  background: linear-gradient(var(--line), var(--line)) center bottom 0.35rem / calc(100% - 4px) 2px
+  background: linear-gradient(var(--faint), var(--faint)) center bottom 0.35rem / calc(100% - 4px) 2px
     no-repeat;
   white-space: pre;
 }
@@ -311,8 +414,9 @@ ul {
 }
 
 .part[aria-pressed="true"] {
-  background-color: var(--kept);
-  background-image: linear-gradient(var(--accent), var(--accent));
+  background-color: var(--coral);
+  background-image: linear-gradient(var(--on-coral), var(--on-coral));
+  color: var(--on-coral);
 }
 
 .quiet,
@@ -326,7 +430,7 @@ ul {
 
 .quiet:hover,
 .star:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .star {
@@ -339,20 +443,22 @@ ul {
 }
 
 .empty {
-  margin: 0.5rem 0;
+  margin: 0.5rem 0.75rem;
   color: var(--muted);
 }
 
+/* On the side of the names, so it doesn't cover the button. */
 .message {
   position: fixed;
-  left: 50%;
-  bottom: 1rem;
-  translate: -50% 0;
+  right: max(2rem, 50vw - 400px + 2rem);
+  bottom: 2rem;
+  max-width: calc(100vw - 4rem);
   margin: 0;
   padding: 0.5rem 0.9rem;
-  border-radius: 0.4rem;
-  background: var(--ink);
-  color: var(--page);
+  border: var(--border);
+  background: var(--peach);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .message:empty {
@@ -367,12 +473,20 @@ main.text {
   height: auto;
 }
 
-.text h2 {
+.text .content {
+  padding: 0.5rem 1rem 1rem;
+}
+
+.text .content h2 {
   margin-top: 1rem;
 }
 
 .text p {
   margin: 0.35rem 0;
+}
+
+.text > p {
+  margin: 0 0 0.6rem;
 }
 
 /* Phones: one column, with the sliders in pairs to save height. */
@@ -383,17 +497,19 @@ main.text {
 
   main {
     height: auto;
-    padding: 0.75rem;
+    padding: 0.75rem 1rem 1rem 0.75rem;
     grid-template: none / minmax(0, 1fr);
+    gap: 0.75rem;
   }
 
   .mix {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.25rem 1.25rem;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.8125rem;
   }
 
-  .controls {
+  .fields {
     gap: 0.5rem;
   }
 
@@ -405,6 +521,10 @@ main.text {
 
   .options span {
     min-height: 2.25rem;
+  }
+
+  header .options span {
+    min-height: 2rem;
   }
 
   .row,

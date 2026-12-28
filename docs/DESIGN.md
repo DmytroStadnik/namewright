@@ -21,12 +21,15 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends up to fou
 | Realism | 0-100 | Sets how often parts are transformed and endings used, and how strict repair and ranking are |
 | Lock | Tap a part of a name | Keeps that part and rerolls the others |
 | Favorite | Star on a name | Saves it in this browser |
+| Theme | Auto, light, dark | Changes the colors at once; auto follows the system. The credits page uses the same choice |
 
 Names change only when the user presses the button, which also picks a new seed. The first list is made on opening the page. Locks can come from different names, one per position. The page shows no measurements such as mix or drift.
 
 The content fits in 800 x 600 pixels without scrolling. Names and favorites share one panel, and only a long list of favorites scrolls inside it. Phones get one column and may scroll a little.
 
 A three-part name can't show a 10% share. Groups below about 20% appear in some names and not in others. This is also why a mix has at most four groups.
+
+**Look.** Retro desktop windows: dark 2px outlines, square corners, hard offset shadows, colored title bars and folder tabs, in cream, peach, coral and brick red. Everything is drawn in CSS with fonts the system already has. Text on coral is dark, because white on it is hard to read.
 
 ## Generation pipeline
 
@@ -169,7 +172,7 @@ Local storage, one key, with a version number:
 
 `{ version: 1, items: [{ id, text, settings, createdAt }] }`
 
-The controls are saved under a second key, `{ version: 1, settings }`, without the locks and the seed.
+The controls are saved under a second key, `{ version: 1, settings }`, without the locks and the seed. The theme has a third key, `{ version: 1, theme }`. `public/theme.js` reads it before the page is drawn, so the wrong theme never flashes.
 
 Wrap every read and write in try/catch. Broken data must never crash the page. Include a copy-all button, because clearing browser data deletes favorites.
 

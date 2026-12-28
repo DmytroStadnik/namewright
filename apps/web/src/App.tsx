@@ -8,11 +8,12 @@ import {
   type Settings,
 } from "@namegen/core";
 import { dataset } from "@namegen/data";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import { LENGTHS, loadControls, MAX_GROUPS, NAME_TYPES, saveControls, SOUNDS, type Controls } from "./controls";
 import { loadFavorites, saveFavorites, type Favorite } from "./favorites";
 import { addGroup, moveSlider, toMix, toPercents } from "./sliders";
 import { browserStore } from "./storage";
+import { loadTheme, saveTheme, THEMES } from "./theme";
 
 const COUNT = 10;
 const LABELS: Record<GroupId, string> = {
@@ -94,6 +95,7 @@ function Slider(props: {
         min={0}
         max={100}
         value={value}
+        style={{ "--value": `${value}%` } as CSSProperties}
         aria-valuetext={text}
         onChange={(event) => onChange(event.target.valueAsNumber)}
       />
@@ -153,6 +155,12 @@ export function App() {
   const [favorites, setFavorites] = useState(() => loadFavorites(store));
   const [message, setMessage] = useState("");
   const [view, setView] = useState<"names" | "favorites">("names");
+  const [theme, setTheme] = useState(() => loadTheme(store));
+
+  useLayoutEffect(() => {
+    if (theme === "auto") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     if (!message) return;
@@ -204,85 +212,98 @@ export function App() {
       <header>
         <h1>Fantasy name generator</h1>
         <a href="/about.html">About and credits</a>
+        <Choice
+          label="Theme"
+          options={THEMES}
+          value={theme}
+          onChange={(next) => {
+            setTheme(next);
+            saveTheme(store, next);
+          }}
+        />
       </header>
 
       <form
-        className="controls"
+        className="window controls"
         onSubmit={(event) => {
           event.preventDefault();
           setResult(generate(controls, locked));
           setView("names");
         }}
       >
-        <fieldset className="mix">
-          <legend>Mix</legend>
-          {groups.map((id) => (
-            <div key={id} className="group">
-              <Slider
-                label={LABELS[id]}
-                value={percents[id]}
-                text={`${percents[id]}%`}
-                onChange={(value) => change({ percents: moveSlider(percents, groups, id, value) })}
-              />
-              {groups.length > 1 && (
-                <button
-                  type="button"
-                  className="remove"
-                  aria-label={`Remove ${LABELS[id]}`}
-                  onClick={() => {
-                    const rest = groups.filter((group) => group !== id);
-                    change({ groups: rest, percents: toPercents(percents, rest) });
-                  }}
-                >
-                  ×
-                </button>
-              )}
-            </div>
-          ))}
-          {groups.length < MAX_GROUPS && (
-            <select
-              className="add"
-              aria-label="Add a group"
-              value=""
-              onChange={(event) => {
-                const id = event.target.value as GroupId;
-                change({ groups: [...groups, id], percents: addGroup(percents, groups, id) });
-              }}
-            >
-              <option value="" disabled>
-                Add a group
-              </option>
-              {available
-                .filter((id) => !groups.includes(id))
-                .map((id) => (
-                  <option key={id} value={id}>
-                    {LABELS[id]}
-                  </option>
-                ))}
-            </select>
-          )}
-        </fieldset>
-        <Choice label="Type" options={NAME_TYPES} value={type} onChange={(v) => change({ type: v })} />
-        <Choice label="Length" options={LENGTHS} value={length} onChange={(v) => change({ length: v })} />
-        <Choice
-          label="Sound"
-          options={SOUNDS}
-          value={sound}
-          onChange={(v) => change({ sound: v })}
-          disabled={type !== "character"}
-        />
-        <Slider
-          label="Realism"
-          value={realism}
-          text={realismLabel(realism)}
-          onChange={(value) => change({ realism: value })}
-        />
-        <button type="submit" className="primary">
-          Generate names
-        </button>
+        <h2 className="title">Settings</h2>
+        <div className="fields">
+          <fieldset className="mix">
+            <legend>Mix</legend>
+            {groups.map((id) => (
+              <div key={id} className="group">
+                <Slider
+                  label={LABELS[id]}
+                  value={percents[id]}
+                  text={`${percents[id]}%`}
+                  onChange={(value) => change({ percents: moveSlider(percents, groups, id, value) })}
+                />
+                {groups.length > 1 && (
+                  <button
+                    type="button"
+                    className="remove"
+                    aria-label={`Remove ${LABELS[id]}`}
+                    onClick={() => {
+                      const rest = groups.filter((group) => group !== id);
+                      change({ groups: rest, percents: toPercents(percents, rest) });
+                    }}
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            ))}
+            {groups.length < MAX_GROUPS && (
+              <select
+                className="add"
+                aria-label="Add a group"
+                value=""
+                onChange={(event) => {
+                  const id = event.target.value as GroupId;
+                  change({ groups: [...groups, id], percents: addGroup(percents, groups, id) });
+                }}
+              >
+                <option value="" disabled>
+                  Add a group
+                </option>
+                {available
+                  .filter((id) => !groups.includes(id))
+                  .map((id) => (
+                    <option key={id} value={id}>
+                      {LABELS[id]}
+                    </option>
+                  ))}
+              </select>
+            )}
+          </fieldset>
+          <Choice label="Type" options={NAME_TYPES} value={type} onChange={(v) => change({ type: v })} />
+          <Choice label="Length" options={LENGTHS} value={length} onChange={(v) => change({ length: v })} />
+          <Choice
+            label="Sound"
+            options={SOUNDS}
+            value={sound}
+            onChange={(v) => change({ sound: v })}
+            disabled={type !== "character"}
+          />
+          <Slider
+            label="Realism"
+            value={realism}
+            text={realismLabel(realism)}
+            onChange={(value) => change({ realism: value })}
+          />
+          <button type="submit" className="primary">
+            Generate names
+          </button>
+        </div>
       </form>
 
-      <section className="panel">
+      <section className="window">
+        <h2 className="title">Name list</h2>
         <div className="tabs">
           <button type="button" aria-pressed={view === "names"} onClick={() => setView("names")}>
             Names
