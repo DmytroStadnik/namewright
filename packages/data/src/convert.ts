@@ -44,6 +44,26 @@ const general = table({ š: "sh", č: "ch", ć: "ch", ž: "zh" });
 const oldEnglish = table({ þ: "th", ð: "th", ƿ: "w", æ: "ae", œ: "oe" });
 const latin = table({ æ: "ae", œ: "oe", j: "i" });
 
+const finnish = table({ å: "o" });
+const spanish = table({ ñ: "ny" });
+// Many Basque names are written the Spanish way: "Echeverria", "Torrontegui".
+const basque = table({
+  ch: "tx", ç: "z", v: "b", que: "ke", qui: "ki", gue: "ge", gui: "gi", ce: "ze", ci: "zi", c: "k", ñ: "n",
+});
+const turkish = table({ ş: "sh", ç: "ch", c: "j", ı: "i" });
+/** The line below s can be a separate sign. */
+const yoruba = table({ ṣ: "sh", "s\u0329": "sh" });
+
+/** A softened consonant is written with an h in Irish and Scottish Gaelic. */
+const gaelic = table({ bh: "v", mh: "v", fh: "", dh: "d", gh: "g", sh: "h", ph: "f" });
+const CELTIC: Record<string, Replacer> = {
+  GA: gaelic,
+  GD: gaelic,
+  BR: table({ "c'h": "ch", "c’h": "ch", "cʼh": "ch" }),
+  // The Welsh w is a vowel unless another vowel is beside it.
+  CY: (name) => name.replace(/(?<![aeiouyâêîôûŵŷ])w(?![aeiouyâêîôûŵŷ])/g, "u"),
+};
+
 const letters = (from: string, to: string) =>
   new Map([...from].map((letter, i) => [letter, to.split(" ")[i]!]));
 
@@ -81,6 +101,12 @@ export function convertName(name: string, group: GroupId, country: string): stri
     if (country === "IS") text = text.replace(/([^aeiouyáéíóúýö])ur$/, "$1");
   }
   if (group === "anglosaxon") text = country === "GOT" ? gothic(text) : oldEnglish(text);
+  if (group === "celtic") text = (CELTIC[country]?.(text) ?? text).replace(/^mc/, "mac");
+  if (group === "finnish") text = finnish(text);
+  if (group === "spanish") text = spanish(text);
+  if (group === "basque") text = basque(text.replace(/[íéáóú]/g, (v) => v.normalize("NFD").charAt(0)));
+  if (group === "turkish") text = turkish(text);
+  if (group === "yoruba") text = yoruba(text);
   if (group === "latin") text = latin(text);
   if (group === "greek") text = greek(text);
   if (group === "arabic") text = arabic(text.replace(ARTICLE, ""));

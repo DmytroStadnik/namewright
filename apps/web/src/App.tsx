@@ -24,6 +24,13 @@ const LABELS: Record<GroupId, string> = {
   greek: "Greek",
   japanese: "Japanese",
   arabic: "Arabic",
+  celtic: "Celtic",
+  finnish: "Finnish",
+  spanish: "Spanish",
+  basque: "Basque",
+  turkish: "Turkish",
+  luganda: "Luganda",
+  yoruba: "Yoruba",
 };
 
 const store = browserStore();

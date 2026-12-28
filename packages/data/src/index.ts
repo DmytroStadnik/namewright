@@ -1,6 +1,13 @@
 import { perGroup, type Dataset, type Group, type GroupId, type Part } from "@namegen/core";
 import anglosaxon from "../generated/anglosaxon.json";
 import arabic from "../generated/arabic.json";
+import celtic from "../generated/celtic.json";
+import finnish from "../generated/finnish.json";
+import spanish from "../generated/spanish.json";
+import basque from "../generated/basque.json";
+import turkish from "../generated/turkish.json";
+import luganda from "../generated/luganda.json";
+import yoruba from "../generated/yoruba.json";
 import greek from "../generated/greek.json";
 import japanese from "../generated/japanese.json";
 import latin from "../generated/latin.json";
@@ -38,4 +45,11 @@ export const dataset: Dataset = mergeGroups([
   greek,
   arabic,
   japanese,
+  celtic,
+  finnish,
+  spanish,
+  basque,
+  turkish,
+  luganda,
+  yoruba,
 ] as GroupData[]);

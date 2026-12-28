@@ -69,6 +69,96 @@ export const groupRules: Record<GroupId, GroupRules> = {
     maxCluster: 3,
     allowedFinals: "any",
   },
+  celtic: {
+    rules: [
+      { pattern: "[sz]h", fix: "s", severity: "hard" },
+      { pattern: "ph", fix: "f", severity: "hard" },
+      { pattern: "z", fix: "s", severity: "soft" },
+      { pattern: "k(?!h)", fix: "c", severity: "soft" },
+    ],
+    maxCluster: 4,
+    allowedFinals: "any",
+  },
+  finnish: {
+    rules: [
+      { pattern: "[sz]h", fix: "s", severity: "hard" },
+      { pattern: "w", fix: "v", severity: "hard" },
+      { pattern: "(ts|th|ph|[cdgk]h|[bcdfghjkmpqvxz])$", fix: "$1i", severity: "hard" },
+      { pattern: "b", fix: "p", severity: "soft" },
+      { pattern: "g(?!h)", fix: "k", severity: "soft" },
+      { pattern: "f", fix: "v", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: ["n", "s", "t", "r", "l"],
+  },
+  spanish: {
+    rules: [
+      { pattern: "sh", fix: "ch", severity: "hard" },
+      { pattern: "[tz]h", fix: "t", severity: "hard" },
+      { pattern: "ph", fix: "f", severity: "hard" },
+      { pattern: "w", fix: "v", severity: "hard" },
+      // "Stefan" -> "Estefan".
+      { pattern: "^s(?=[bcdfgklmnpqtv])(?!ch)", fix: "es", severity: "hard" },
+      { pattern: "k(?=[ei])", fix: "qu", severity: "soft" },
+      { pattern: "k(?!h)", fix: "c", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: "any",
+  },
+  basque: {
+    rules: [
+      { pattern: "ph", fix: "f", severity: "hard" },
+      { pattern: "th", fix: "t", severity: "hard" },
+      { pattern: "[sz]h", fix: "x", severity: "hard" },
+      { pattern: "ch", fix: "tx", severity: "hard" },
+      { pattern: "[vw]", fix: "b", severity: "hard" },
+      { pattern: "c", fix: "k", severity: "soft" },
+      // No Basque word opens with a single r.
+      { pattern: "^r", fix: "err", severity: "soft" },
+    ],
+    maxCluster: 4,
+    allowedFinals: "any",
+  },
+  turkish: {
+    rules: [
+      { pattern: "th", fix: "t", severity: "hard" },
+      { pattern: "ph", fix: "f", severity: "hard" },
+      { pattern: "zh", fix: "j", severity: "hard" },
+      { pattern: "w", fix: "v", severity: "hard" },
+      { pattern: `^${ARABIC_CONSONANT}(?=${CONSONANT})`, fix: "$1i", severity: "hard" },
+      { pattern: "b$", fix: "p", severity: "soft" },
+      { pattern: "d$", fix: "t", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: "any",
+  },
+  luganda: {
+    rules: [
+      { pattern: "[sz]h", fix: "s", severity: "hard" },
+      { pattern: "th", fix: "t", severity: "hard" },
+      { pattern: "ph", fix: "f", severity: "hard" },
+      { pattern: "y$", fix: "i", severity: "hard" },
+      // Only double consonants, m, n and glides may stand before or after another consonant.
+      { pattern: "(ch|[kg]h|c(?!h)|[kg](?!h)|[bdfhjlpqrstvxz])(?=[bcdfghjklmnpqrstvxz])(?!\\1)", fix: "$1u", severity: "hard" },
+      { pattern: `(${CONSONANT})$`, fix: "$1a", severity: "hard" },
+    ],
+    maxCluster: 3,
+    allowedFinals: [],
+  },
+  yoruba: {
+    rules: [
+      { pattern: "ch|zh", fix: "sh", severity: "hard" },
+      { pattern: "th", fix: "t", severity: "hard" },
+      { pattern: "ph", fix: "f", severity: "hard" },
+      { pattern: "y$", fix: "i", severity: "hard" },
+      { pattern: "(sh|kh|gh|s(?!h)|k(?!h)|g(?![bh])|[bcdfhjlpqrtvxz])(?=[bcdfghjklmnpqrstvwxyz])(?!\\1)", fix: "$1i", severity: "hard" },
+      { pattern: "([bcdfghjklmpqrstvwxz])$", fix: "$1i", severity: "hard" },
+      { pattern: "v", fix: "f", severity: "soft" },
+      { pattern: "z", fix: "s", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: ["n"],
+  },
   japanese: {
     rules: [
       { pattern: "l", fix: "r", severity: "hard" },

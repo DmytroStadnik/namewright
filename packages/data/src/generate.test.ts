@@ -46,6 +46,18 @@ describe("generated names", () => {
     ["Greek", { greek: 1 }],
     ["Latin and Anglo-Saxon", { latin: 0.6, anglosaxon: 0.4 }],
     ["Greek and Japanese", { greek: 0.6, japanese: 0.4 }],
+    ["Celtic", { celtic: 1 }],
+    ["Finnish", { finnish: 1 }],
+    ["Spanish", { spanish: 1 }],
+    ["Basque", { basque: 1 }],
+    ["Turkish", { turkish: 1 }],
+    ["Luganda", { luganda: 1 }],
+    ["Yoruba", { yoruba: 1 }],
+    ["Celtic and Finnish", { celtic: 0.6, finnish: 0.4 }],
+    ["Spanish and Latin", { spanish: 0.6, latin: 0.4 }],
+    ["Luganda and Slavic", { luganda: 0.6, slavic: 0.4 }],
+    ["Yoruba and Norse", { yoruba: 0.6, norse: 0.4 }],
+    ["Turkish, Basque, Luganda and Celtic", { turkish: 0.25, basque: 0.25, luganda: 0.25, celtic: 0.25 }],
     ["an even four-way mix", { slavic: 0.25, norse: 0.25, japanese: 0.25, arabic: 0.25 }],
   ])("fill the list for %s", (_, shares) => {
     const mix = perGroup(shares);

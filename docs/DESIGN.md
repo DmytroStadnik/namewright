@@ -1,10 +1,10 @@
 # Design
 
-A browser tool that builds fantasy names from 2-4 letter parts, blends up to four of seven language groups in the proportions the user sets, and repairs combinations that don't fit.
+A browser tool that builds fantasy names from 2-4 letter parts, blends up to four of fourteen language groups in the proportions the user sets, and repairs combinations that don't fit.
 
 ## Scope
 
-- Groups: Slavic (Polish, Czech, Slovak and Ukrainian), Norse (`norse`), Anglo-Saxon with Old High German, Old Saxon and Gothic (`anglosaxon`), Latin, Ancient Greek (`greek`), Arabic, Japanese
+- Groups: Slavic (Polish, Czech, Slovak and Ukrainian), Norse (`norse`), Anglo-Saxon with Old High German, Old Saxon and Gothic (`anglosaxon`), Celtic (Welsh, Irish, Breton and Scottish Gaelic), Finnish, Latin, Ancient Greek (`greek`), Spanish, Basque, Turkish, Arabic, Luganda, Yoruba, Japanese
 - Name types: character, clan, place, word
 - Mix: every name blends the chosen groups; the percentages don't split the list
 - Output: Latin letters only, no accents or apostrophes, first letter capitalized
@@ -64,7 +64,7 @@ Measures the mix a name actually has.
 4. Compare only the groups in the chosen mix. A single group is compared with each other group in turn, and the result with its closest rival counts, so adding groups doesn't lower the scores. Turn the sums into shares: `share(g|t) = exp(k * e(t|g)) / sum over groups of exp(k * e(t|g))`.
 5. Average the shares over the name's triples. The result is its measured mix.
 
-`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 80% for its own group. Without this, 100% on a slider can't be reached. The targets hold for each pair of groups: 85% of held-back names score highest for their own group, with an average own share of 80%. Among all seven groups at once, 70% must score highest. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
+`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 72% for its own group. Without this, 100% on a slider can't be reached. The targets hold for each pair of groups: 85% of held-back names score highest for their own group, with an average own share of 72%. Among all fourteen groups at once, 55% must score highest. With seven groups these were 80% and 70%; close pairs such as Latin and Spanish can't reach that. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
 
 `drift` is the largest gap between any group's measured and chosen share, in points.
 
@@ -81,9 +81,17 @@ Hard rules cover impossible combinations, soft rules untypical ones. Starting se
 | Greek | sh and zh -> s, v and w -> b, j -> i | A final consonant other than n, r, s or x gets -os |
 | Japanese | Break up consonant clusters with a vowel, l -> r, ph -> f, final consonant only n | v -> b |
 | Arabic | ph -> f, p -> b, no cluster at the start | e -> i, o -> u |
+| Celtic | sh and zh -> s, ph -> f, at most 4 consonants in a row | z -> s, k -> c |
+| Finnish | sh and zh -> s, w -> v, a final consonant other than n, s, t, r or l gets -i | b -> p, g -> k, f -> v |
+| Spanish | sh -> ch, th and zh -> t, ph -> f, w -> v, s and a consonant at the start get e- | k -> c, or qu before e and i |
+| Basque | ph -> f, th -> t, sh and zh -> x, ch -> tx, v and w -> b | c -> k, r at the start -> err |
+| Turkish | th -> t, ph -> f, zh -> j, w -> v, no cluster at the start | A final b -> p, a final d -> t |
+| Luganda | sh and zh -> s, th -> t, ph -> f, break up clusters with u, a final consonant gets -a | |
+| Yoruba | ch and zh -> sh, th -> t, ph -> f, break up clusters with i, a final consonant other than n gets -i | v -> f, z -> s |
 
 - `sh`, `ch`, `zh`, `kh`, `th`, `ph`, `gh` and `dh` count as one consonant. A `j` after a consonant, as in `bjorn`, doesn't count.
-- Arabic opens a cluster at the start with `i`: `mbarek` -> `mibarek`.
+- Arabic and Turkish open a cluster at the start with `i`: `mbarek` -> `mibarek`.
+- Luganda allows double consonants, m or n before a consonant, and w or y after one. Yoruba allows `gb`, and m or n before a consonant.
 - Japanese allows `n` before a consonant, doubled consonants, `ts`, and a consonant before `y` plus a vowel. Insert `o` after `t` or `d`, otherwise `u`.
 - One rule applied at one place is one edit.
 - Example: `kastmori` with Japanese strongest -> `kasutomori` (2 edits).
@@ -113,7 +121,7 @@ These chances run in a straight line between the two ends:
 
 Names come from real lists. Only affixes and repair rules are written by hand.
 
-1. Collect at least 500 names per group. `pnpm data:fetch` downloads the larger lists into `raw/`. Use at most 3,000 surnames from them per group, split evenly between its countries.
+1. Collect at least 500 names per group. Yoruba has 481, the most its sources give. `pnpm data:fetch` downloads the larger lists into `raw/`. Use at most 3,000 surnames from them per group, split evenly between its countries.
 2. Convert spelling with the table below.
 3. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound. Always compare all the lists in `raw/`, even when building only some groups, so that a borrowed name never counts for the group that borrowed it. Comparing after conversion catches spelling variants.
 4. Cut names at syllable boundaries into parts of 2-4 letters.
@@ -122,6 +130,8 @@ Names come from real lists. Only affixes and repair rules are written by hand.
 7. Count letter triples per group, then write JSON.
 
 The Slavic group must not sound Russian. It has no Russian, Belarusian or South Slavic names. Surnames from Ukrainian lists that end in -ов, -ев, -єв or -ін, or their feminine forms, are left out as Russian; native ones end in -ів or -ин. Czech and Slovak surnames in -ov, -ova or -ová are left out too, because they read as Russian once the accent is gone.
+
+Spanish surnames of Basque origin leave the Spanish list: those that match a Basque name once spelled the Basque way, and those with typical Basque word parts such as "iturr" or "mendi".
 
 JMnedict is far larger than the other lists and includes foreign names. Skip entries with two or more katakana in a row, which are mostly foreign, entries of several words, and names over 10 letters. Given names, surnames and places get equal total weight, so the many places don't dominate. If a remaining JMnedict name matches another group's list, drop it from the Japanese side only, so JMnedict never removes a name from another group.
 
@@ -144,6 +154,14 @@ Apply the country row first, then the general row. The `country` column is in th
 | Gothic | Gothic letters -> Latin ones, ei -> i, gg -> ng |
 | Latin | ae ligature -> ae, j -> i |
 | Greek | Greek letters -> Latin ones: eta -> e, theta -> th, xi -> x, phi -> ph, chi -> ch, psi -> ps, omega -> o. Upsilon -> y, or u after a vowel. Gamma before another g, k, x or ch -> n. Rough breathing -> h |
+| Irish, Scottish Gaelic | bh and mh -> v, dh -> d, gh -> g, sh -> h, ph -> f, fh dropped |
+| Welsh | w without a vowel beside it -> u |
+| Celtic | Mc at the start -> mac, Breton c'h -> ch |
+| Finnish | Accents removed, a with ring -> o |
+| Spanish | n with tilde -> ny |
+| Basque | Spanish spelling -> Basque: ch -> tx, v -> b, qu -> k, gu before e or i -> g, c -> k, or z before e and i, c with cedilla -> z |
+| Turkish | s with cedilla -> sh, c with cedilla -> ch, c -> j, dotless i -> i |
+| Yoruba | s with a dot or line below -> sh, tone marks and other dots removed |
 | General | s with caron -> sh, c with caron or acute -> ch, z with caron -> zh, then remove remaining accents, apostrophes and hyphens |
 
 Accented letters such as c with caron must not be hit by the plain `c` rule.
@@ -159,6 +177,13 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 | Greek | -ides, -ades, -idai, -adai, -eios, -iades, -ondas, -akes, -ikos, -aios | -polis, -os, -eia, -ia, -ene, -ion, -assos, -inthos, -ai, -issa | -os, -es, -on, -as, -eus | -e, -is, -eia, -ia, -ippe |
 | Japanese | -moto, -mura, -saki, -shita, -naka, -da, -gawa, -hara, -guchi, -zawa | -yama, -kawa, -shima, -hama, -saka, -oka, -ura, -zaki, -tani, -hashi | -ro, -ta, -ki, -to, -suke | -ko, -mi, -ka, -na, -ne |
 | Arabic | al-, Bani, Abu, Ibn, -awi, -ani, -imi, -iri, -ari, -aidi | Dar, Wadi, Bir, Jebel, -iya, -ah, -ain, -at, Ras, Qasr | -im, -ir, -id, -ud, -an | -a, -iya, -ima, -ina, -ada |
+| Celtic | Mac, Ap, Ui, Clan, -agan, -igan, -ennan, -ellan, -och, -ach | Caer, Dun, Loch, Glen, Inis, Llan, -more, -wyn, -gorm, -dare | -an, -wyn, -or, -ach, -gal | -wen, -aith, -een, -lys, -na |
+| Finnish | -nen, -inen, -onen, -lainen, -ranta, -virta, -niemi, -koski, -maki, -salo | -la, -lahti, -jarvi, -joki, -saari, -vaara, -kyla, -vesi, -lampi, -linna | -mo, -kka, -po, -ni, -vo | -kki, -na, -ja, -vi, -tta |
+| Spanish | -ez, -oz, -ero, -al, -edo, -ales, -ado, De, -ano, -illo | San, Santa, Villa, Rio, -ada, -illa, -ares, -osa, -ejo, -uela | -o, -ando, -on, -aro, -cio | -a, -ita, -ela, -inda, -encia |
+| Basque | -aga, -eta, -etxea, -iturri, -barren, -garai, -zabal, -goitia, -berri, -ena | -mendi, -ibar, -herri, -ondo, -aran, -alde, -uri, -zelai, -tegi, -oste | -eko, -on, -ar, -ix, -ander | -ne, -txa, -are, -ane, -ixe |
+| Turkish | -oglu, -er, -soy, -turk, -kan, -han, -kaya, -tash, -gil, -ji | -hisar, -kale, -koy, -pinar, -tepe, -su, -shehir, -ova, -bahche, -kent | -han, -jan, -alp, -er, -tekin | -nur, -gul, -ay, -su, -iye |
+| Luganda | -wanga, -kasa, -bula, -nja, -mba, -ggwa, -nyi, -zzi, -ga, -lwa | -pala, -saka, -yana, -tebbe, -kono, -yunga, -ddo, -rere, -gala, -nja | -ssa, -kasa, -ggwa, -ule, -nge | -kato, -boga, -wanga, -yiga, -bbi |
+| Yoruba | -wale, -kunle, -tola, -dele, -bayo, -sanya, -yemi, -jobi, -femi, -bode | Ile, Oke, Odo, -kuta, -badan, -kiti, -shogbo, -mosho, -rin, -jebu | -wale, -tunde, -kunle, -segun, -dele | -ronke, -shade, -bisi, -lola, -funke |
 
 Repair treats a prefix with a space or hyphen as a separate word.
 

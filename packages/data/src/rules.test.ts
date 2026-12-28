@@ -32,6 +32,30 @@ it("Arabic rules replace p and open a cluster at the start", () => {
   for (const name of ["ghazi", "khalid", "yahya", "hamza"]) expect(applyHard(name, "arabic")).toBe(name);
 });
 
+it.each([
+  ["zhivko", "celtic", "sivko"],
+  ["wamek", "finnish", "vameki"],
+  ["stefan", "spanish", "estefan"],
+  ["vachiph", "basque", "batxif"],
+  ["bjorn", "turkish", "bijorn"],
+  ["mirslav", "luganda", "mirusulava"],
+  ["borstka", "yoruba", "borisitika"],
+] as const)("change %s to fit %s", (name, group, expected) => {
+  expect(applyHard(name, group)).toBe(expected);
+});
+
+it.each([
+  ["virtanen", "finnish"],
+  ["sanchez", "spanish"],
+  ["ssekandi", "luganda"],
+  ["nkwanga", "luganda"],
+  ["ogunbiyi", "yoruba"],
+  ["adegboye", "yoruba"],
+  ["olushola", "yoruba"],
+] as const)("leave %s alone in %s", (name, group) => {
+  expect(applyHard(name, group)).toBe(name);
+});
+
 it("Norse rules replace zh", () => {
   expect(applyHard("zhorgrim", "norse")).toBe("sorgrim");
 });

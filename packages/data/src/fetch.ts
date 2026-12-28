@@ -36,6 +36,18 @@ const WIKIDATA: Record<string, Language[]> = {
   ],
   norse: [{ id: "Q294", country: "IS", labels: ["mul", "is", "en"], types: GIVEN }],
   arabic: [{ id: "Q13955", country: "AR", labels: ["mul", "en"], types: ALL }],
+  finnish: [{ id: "Q1412", country: "FI", labels: ["mul", "fi"], types: ALL }],
+  celtic: [
+    { id: "Q9309", country: "CY", labels: ["mul", "cy"], types: ALL },
+    { id: "Q9142", country: "GA", labels: ["mul", "ga"], types: ALL },
+    { id: "Q12107", country: "BR", labels: ["mul", "br"], types: ALL },
+    { id: "Q9314", country: "GD", labels: ["mul", "gd"], types: ALL },
+  ],
+  spanish: [{ id: "Q1321", country: "ES", labels: ["mul", "es"], types: ALL }],
+  basque: [{ id: "Q8752", country: "EU", labels: ["mul", "eu"], types: ALL }],
+  turkish: [{ id: "Q256", country: "TR", labels: ["mul", "tr"], types: ALL }],
+  luganda: [{ id: "Q33368", country: "UG", labels: ["mul", "en", "lg"], types: ALL }],
+  yoruba: [{ id: "Q34311", country: "YO", labels: ["mul", "yo", "en"], types: ALL }],
 };
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -57,18 +69,20 @@ function save(file: string, rows: Iterable<string>): void {
   console.log(`${file}: ${sorted.length} rows`);
 }
 
-async function fetchWikidata({ id, country, labels, types, word = LATIN_WORD }: Language): Promise<string[]> {
-  const query = `SELECT DISTINCT ?type ?label WHERE {
-    ?name wdt:P407 wd:${id}. ?name wdt:P31 ?type.
-    FILTER(?type IN (${types.map((t) => `wd:${t}`).join(", ")}))
+async function fetchWikidata(
+  { id, country, labels, word = LATIN_WORD }: Language,
+  type: string,
+): Promise<string[]> {
+  const { kind, gender } = KINDS[type]!;
+  const query = `SELECT DISTINCT ?label WHERE {
+    ?name wdt:P407 wd:${id}. ?name wdt:P31 wd:${type}.
     ?name rdfs:label ?label. FILTER(LANG(?label) IN (${labels.map((l) => `"${l}"`).join(", ")}))
   }`;
   const url = `https://query.wikidata.org/sparql?query=${encodeURIComponent(query)}`;
   const answer = JSON.parse(await get(url, "application/sparql-results+json")) as {
-    results: { bindings: { type: { value: string }; label: { value: string } }[] };
+    results: { bindings: { label: { value: string } }[] };
   };
-  return answer.results.bindings.flatMap(({ type, label }) => {
-    const { kind, gender } = KINDS[type.value.split("/").at(-1)!]!;
+  return answer.results.bindings.flatMap(({ label }) => {
     const name = label.value.normalize("NFC").trim();
     return word.test(name) ? [`${name},${kind},${gender},${country}`] : [];
   });
@@ -80,6 +94,8 @@ const GIVEN_NAMES: Category[] = [
   { name: "male given names", kind: "given", gender: "M" },
   { name: "female given names", kind: "given", gender: "F" },
 ];
+
+const ALL_NAMES: Category[] = [...GIVEN_NAMES, { name: "surnames", kind: "surname", gender: "" }];
 
 /** Family names and bynames are saved as surnames. */
 const ROMAN_NAMES: Category[] = ["nomina gentilia", "praenomina", "cognomina"].map((name) => ({
@@ -98,6 +114,15 @@ const WIKTIONARY: Record<string, { language: string; country: string; categories
     { language: "Old Saxon", country: "OSX", categories: GIVEN_NAMES },
     { language: "Gothic", country: "GOT", categories: GIVEN_NAMES.slice(0, 1) },
   ],
+  celtic: [
+    { language: "Welsh", country: "CY", categories: ALL_NAMES },
+    { language: "Irish", country: "GA", categories: ALL_NAMES },
+    { language: "Old Irish", country: "GA", categories: GIVEN_NAMES },
+    { language: "Breton", country: "BR", categories: GIVEN_NAMES },
+    { language: "Scottish Gaelic", country: "GD", categories: ALL_NAMES },
+  ],
+  basque: [{ language: "Basque", country: "EU", categories: ALL_NAMES }],
+  yoruba: [{ language: "Yoruba", country: "YO", categories: ALL_NAMES }],
 };
 
 /** One word in the script of its language. */
@@ -148,8 +173,11 @@ for (const group of asked.length > 0 ? asked : known) {
   if (WIKIDATA[group]) {
     const rows: string[] = [];
     for (const language of WIKIDATA[group]) {
-      rows.push(...(await fetchWikidata(language)));
-      await wait(2000);
+      // One type at a time, because the service gives up on large answers.
+      for (const type of language.types) {
+        rows.push(...(await fetchWikidata(language, type)));
+        await wait(2000);
+      }
     }
     save(`wikidata-${group}.csv`, rows);
   }

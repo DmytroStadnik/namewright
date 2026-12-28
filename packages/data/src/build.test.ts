@@ -2,6 +2,13 @@ import { GROUP_IDS } from "@namegen/core";
 import { describe, expect, it } from "vitest";
 import anglosaxon from "../generated/anglosaxon.json";
 import arabic from "../generated/arabic.json";
+import celtic from "../generated/celtic.json";
+import finnish from "../generated/finnish.json";
+import spanish from "../generated/spanish.json";
+import basque from "../generated/basque.json";
+import turkish from "../generated/turkish.json";
+import luganda from "../generated/luganda.json";
+import yoruba from "../generated/yoruba.json";
 import greek from "../generated/greek.json";
 import latin from "../generated/latin.json";
 import norse from "../generated/norse.json";
@@ -17,7 +24,10 @@ const loaded = (await loadNames({ jmnedict: false })).filter(({ id }) => id !== 
 
 describe("generated data", () => {
   it.each(loaded)("matches a fresh build of $id", ({ id, names, options }) => {
-    const files = { slavic, norse, anglosaxon, latin, greek, arabic, japanese: undefined };
+    const files = {
+      slavic, norse, anglosaxon, latin, greek, arabic, japanese: undefined,
+      celtic, finnish, spanish, basque, turkish, luganda, yoruba,
+    };
     const fresh = holdBack(names);
     expect(buildGroup(id, fresh.used, options)).toEqual(files[id]);
     expect(fresh.heldBack).toEqual(heldBack[id]);

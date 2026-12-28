@@ -13,7 +13,7 @@ Checked on 23 December 2026, and the Slavic lists on 28 December 2026.
 | arabic.csv | 165, first names only |
 | norse.csv | 131, modern Nordic |
 
-These were downloaded with `pnpm data:fetch` on 23 December 2026, and the Ukrainian names on 28 December 2026:
+These were downloaded with `pnpm data:fetch` on 23 December 2026, and the Ukrainian names and the lists from Finnish down on 28 December 2026:
 
 | File | Source | License | Rows |
 | --- | --- | --- | --- |
@@ -24,6 +24,16 @@ These were downloaded with `pnpm data:fetch` on 23 December 2026, and the Ukrain
 | wiktionary-latin.csv | Wiktionary: Latin given names, praenomina, nomina gentilia and cognomina | CC BY-SA 4.0 | 1,821 |
 | wiktionary-greek.csv | Wiktionary: Ancient Greek given names | CC BY-SA 4.0 | 1,074 |
 | wiktionary-anglosaxon.csv | Wiktionary: Old English, Old High German, Old Saxon and Gothic given names | CC BY-SA 4.0 | 1,645 |
+| wikidata-finnish.csv | Wikidata: Finnish names | CC0 | 1,836 |
+| wikidata-celtic.csv | Wikidata: Welsh, Irish, Breton and Scottish Gaelic names | CC0 | 631 |
+| wiktionary-celtic.csv | Wiktionary: Welsh, Irish, Old Irish, Breton and Scottish Gaelic names | CC BY-SA 4.0 | 921 |
+| wikidata-spanish.csv | Wikidata: Spanish names | CC0 | 6,961 |
+| wikidata-basque.csv | Wikidata: Basque names | CC0 | 1,084 |
+| wiktionary-basque.csv | Wiktionary: Basque names | CC BY-SA 4.0 | 336 |
+| wikidata-turkish.csv | Wikidata: Turkish names | CC0 | 6,185 |
+| wikidata-luganda.csv | Wikidata: Luganda surnames | CC0 | 1,056 |
+| wikidata-yoruba.csv | Wikidata: Yoruba names | CC0 | 362 |
+| wiktionary-yoruba.csv | Wiktionary: Yoruba names | CC BY-SA 4.0 | 402 |
 
 ## Not in the repository
 
@@ -44,4 +54,4 @@ Do not use `philipperemy/name-dataset`: its data comes from a Facebook leak.
 
 - Credit EDRDG (JMnedict) and Wiktionary on an About page, with links to their licenses. This is `apps/web/about.html`; update it when a source changes.
 - Data derived from JMnedict must stay under CC BY-SA 4.0. This covers `generated/japanese.json` and `generated/holdout/japanese.json`, which are kept as their own files.
-- The same goes for data derived from Wiktionary: every `raw/wiktionary-*.csv` file, and `norse.json`, `anglosaxon.json`, `latin.json` and `greek.json` in `generated/` and `generated/holdout/`.
+- The same goes for data derived from Wiktionary: every `raw/wiktionary-*.csv` file, and `norse.json`, `anglosaxon.json`, `latin.json`, `greek.json`, `celtic.json`, `basque.json` and `yoruba.json` in `generated/` and `generated/holdout/`.

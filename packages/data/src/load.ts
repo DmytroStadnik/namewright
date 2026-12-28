@@ -79,6 +79,19 @@ function separateClassical(latin: NameList, greek: NameList): void {
   }
 }
 
+/** Letters and word parts that mark a Basque or foreign name in the Spanish list. */
+const NOT_SPANISH =
+  /[kw]|t[xzs]|eche|echa|iturr|mendi|zabal|goi[tc]|goye|egui|uru|ibar|elorr|[aiu]rr[ei]|b[ae]rri|(eta|aga|zu|zarra)$/;
+
+/** Basque surnames are common in Spain, often in Spanish spelling: "Echeverria". */
+function removeBasque(spanish: NameList, basque: NameList): void {
+  for (const name of spanish.keys()) {
+    const inBasque = convertName(name, "basque", "EU");
+    // Spelled the same in both, it carries no regional sound and leaves both lists later.
+    if (NOT_SPANISH.test(name) || (inBasque !== name && basque.has(inBasque))) spanish.delete(name);
+  }
+}
+
 /**
  * Reads the CSV files of one group: the starter list and the larger downloaded ones. Each
  * country gets an equal share of the surnames, so the many Polish ones don't drown the rest.
@@ -118,6 +131,7 @@ function readLists(id: GroupId): NameList {
 export async function loadNames({ jmnedict = true } = {}): Promise<LoadedGroup[]> {
   const lists = new Map(GROUP_IDS.map((id) => [id, readLists(id)]));
   separateClassical(lists.get("latin")!, lists.get("greek")!);
+  removeBasque(lists.get("spanish")!, lists.get("basque")!);
   const loaded: LoadedGroup[] = [];
   for (const id of GROUP_IDS) {
     const all = lists.get(id)!;

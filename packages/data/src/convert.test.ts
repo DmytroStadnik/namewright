@@ -112,6 +112,65 @@ describe("convertName", () => {
       ["Λουκᾶς", "loukas"],
     ]);
   });
+  describe("Irish", () => {
+    check("celtic", ["GA"], [
+      ["Niamh", "niav"],
+      ["Siobhán", "siovan"],
+      ["Fionnghuala", "fionnguala"],
+      ["McAllister", "macallister"],
+    ]);
+  });
+  describe("Welsh", () => {
+    check("celtic", ["CY"], [
+      ["Gwladys", "guladys"],
+      ["Gwyn", "gwyn"],
+      ["Alawn", "alawn"],
+    ]);
+  });
+  describe("Breton", () => {
+    check("celtic", ["BR"], [
+      ["Yec'hed", "yeched"],
+      ["Koulmez", "koulmez"],
+    ]);
+  });
+  describe("Finnish", () => {
+    check("finnish", ["FI"], [
+      ["Näätänen", "naatanen"],
+      ["Väinö", "vaino"],
+    ]);
+  });
+  describe("Spanish", () => {
+    check("spanish", ["ES"], [
+      ["Muñoz", "munyoz"],
+      ["Crispín", "crispin"],
+    ]);
+  });
+  describe("Basque", () => {
+    check("basque", ["EU"], [
+      ["Etxenike", "etxenike"],
+      ["Urquiaga", "urkiaga"],
+      ["Torrontegui", "torrontegi"],
+      ["Echeverría", "etxeberria"],
+      ["Usanariça", "usanariza"],
+    ]);
+  });
+  describe("Turkish", () => {
+    check("turkish", ["TR"], [
+      ["Erdoğan", "erdogan"],
+      ["Şüküfe", "shukufe"],
+      ["Kırımlı", "kirimli"],
+      ["Cevahir", "jevahir"],
+      ["Çelik", "chelik"],
+      ["İsmet", "ismet"],
+    ]);
+  });
+  describe("Yoruba", () => {
+    check("yoruba", ["YO"], [
+      ["Ọṣuntokun", "oshuntokun"],
+      ["Adéjọkẹ́", "adejoke"],
+      ["Os\u0329un", "oshun"],
+    ]);
+  });
   describe("General", () => {
     check("slavic", ["UA"], [
       ["Šima", "shima"],

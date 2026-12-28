@@ -2,7 +2,7 @@
 
 Builds fantasy names from short parts. Each name blends up to four language groups in the proportions you set, and combinations that don't fit are repaired.
 
-Groups: Slavic, Norse, Anglo-Saxon, Latin, Greek, Arabic and Japanese.
+Groups: Slavic, Norse, Anglo-Saxon, Celtic, Finnish, Latin, Greek, Spanish, Basque, Turkish, Arabic, Luganda, Yoruba and Japanese.
 
 It runs entirely in the browser, with no server or accounts.
 

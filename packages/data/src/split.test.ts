@@ -55,6 +55,15 @@ it.each([
   ["aurelia", "latin", "au-re-lia"],
   ["agathokles", "greek", "aga-tho-kles"],
   ["eurydike", "greek", "eu-ry-di-ke"],
+  ["gwenllian", "celtic", "gwen-llian"],
+  ["virtanen", "finnish", "vir-ta-nen"],
+  ["laaksonen", "finnish", "laak-so-nen"],
+  ["rodrigo", "spanish", "ro-dri-go"],
+  ["etxeberria", "basque", "etxe-be-rria"],
+  ["yildirim", "turkish", "yil-di-rim"],
+  ["ssekandi", "luganda", "sse-ka-ndi"],
+  ["namboga", "luganda", "na-mbo-ga"],
+  ["adegboye", "yoruba", "ade-gbo-ye"],
 ] as const)("splits %s (%s) into %s", (name, group, expected) => {
   expect(splitName(name, group).join("-")).toBe(expected);
 });

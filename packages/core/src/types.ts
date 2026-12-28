@@ -2,9 +2,16 @@ export const GROUP_IDS = [
   "slavic",
   "norse",
   "anglosaxon",
+  "celtic",
+  "finnish",
   "latin",
   "greek",
+  "spanish",
+  "basque",
+  "turkish",
   "arabic",
+  "luganda",
+  "yoruba",
   "japanese",
 ] as const;
 export type GroupId = (typeof GROUP_IDS)[number];

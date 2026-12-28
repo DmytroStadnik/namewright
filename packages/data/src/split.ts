@@ -9,6 +9,13 @@ const UNITS: Record<GroupId, RegExp> = {
   anglosaxon: /th|./g,
   latin: /qu|ch|ph|th|rh|./g,
   greek: /ch|ph|th|rh|./g,
+  celtic: /ch|th|dd|ll|rh|ff|./g,
+  finnish: /./g,
+  spanish: /ch|ll|rr|qu|ny|./g,
+  basque: /tx|tz|ts|rr|./g,
+  turkish: /sh|ch|./g,
+  luganda: /./g,
+  yoruba: /gb|sh|./g,
 };
 
 /** Consonant groups that may open a syllable. A single consonant always may. */
@@ -40,13 +47,30 @@ const ONSETS: Record<GroupId, ReadonlySet<string>> = {
       "phl phr phth chl chr chth thl thn thr"
     ).split(" "),
   ),
+  celtic: new Set(
+    "bl br cl cn cr dr fl fr gl gn gr gw kl kn kr pl pr sc sg sl sm sn sp st str tr chr gwl gwr thr".split(" "),
+  ),
+  finnish: new Set("kr pr tr".split(" ")),
+  spanish: new Set("bl br cl cr dr fl fr gl gr pl pr tr".split(" ")),
+  basque: new Set("bl br dr fl fr gl gr kl kr pl pr tr".split(" ")),
+  turkish: new Set(),
+  // Every syllable ends in a vowel, so all consonants between two vowels open the next one.
+  luganda: new Set(
+    (
+      "bb dd ff gg jj kk ll mm nn pp ss tt vv zz mb mp mf mv nd ng nj nk ns nt nz nc bw dw gw jw kw lw mw " +
+      "nw pw sw tw zw rw ggw kkw ssw ddw ttw zzw mbw mpw ndw ngw nkw nsw ntw njw nzw"
+    ).split(" "),
+  ),
+  yoruba: new Set(),
 };
 
 /** Groups where y before a vowel belongs to the consonant in front of it, as in "nya". */
-const GLIDES: readonly GroupId[] = ["slavic", "japanese"];
+const GLIDES: readonly GroupId[] = ["slavic", "japanese", "luganda"];
 
 /** In the other groups y is always a vowel. */
-const Y_AS_CONSONANT: readonly GroupId[] = ["slavic", "japanese", "arabic"];
+const Y_AS_CONSONANT: readonly GroupId[] = [
+  "slavic", "japanese", "arabic", "spanish", "basque", "turkish", "luganda", "yoruba",
+];
 
 /** Vowel pairs that form one syllable. */
 const DIPHTHONGS: Partial<Record<GroupId, readonly string[]>> = {
@@ -55,6 +79,13 @@ const DIPHTHONGS: Partial<Record<GroupId, readonly string[]>> = {
   anglosaxon: ["ae", "ea", "eo", "ie", "oe", "ei", "ai", "au", "iu", "uo"],
   latin: ["ae", "au", "oe", "eu"],
   greek: ["ai", "au", "ei", "eu", "oi", "ou", "yi"],
+  celtic: ["ae", "ai", "ao", "au", "ea", "ei", "eo", "eu", "ia", "io", "iu", "oe", "oi", "ou", "ua", "ue", "ui"],
+  finnish: [
+    "aa", "ee", "ii", "oo", "uu", "yy", "ai", "ei", "oi", "ui", "yi", "au", "ou", "eu", "iu", "ay", "oy", "ie", "uo", "yo",
+  ],
+  spanish: ["ia", "ie", "io", "iu", "ua", "ue", "uo", "ui", "ai", "ei", "oi", "au", "eu"],
+  basque: ["ai", "ei", "oi", "au", "eu"],
+  luganda: ["aa", "ee", "ii", "oo", "uu", "ai"],
 };
 
 function mayOpenSyllable(units: string[], group: GroupId): boolean {

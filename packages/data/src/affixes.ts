@@ -62,6 +62,48 @@ const TABLES: Record<GroupId, AffixTable> = {
     masculine: ["im", "ir", "id", "ud", "an"],
     feminine: ["a", "iya", "ima", "ina", "ada"],
   },
+  celtic: {
+    clan: ["Mac ", "Ap ", "Ui ", "Clan ", "agan", "igan", "ennan", "ellan", "och", "ach"],
+    place: ["Caer ", "Dun ", "Loch ", "Glen ", "Inis ", "Llan ", "more", "wyn", "gorm", "dare"],
+    masculine: ["an", "wyn", "or", "ach", "gal"],
+    feminine: ["wen", "aith", "een", "lys", "na"],
+  },
+  finnish: {
+    clan: ["nen", "inen", "onen", "lainen", "ranta", "virta", "niemi", "koski", "maki", "salo"],
+    place: ["la", "lahti", "jarvi", "joki", "saari", "vaara", "kyla", "vesi", "lampi", "linna"],
+    masculine: ["mo", "kka", "po", "ni", "vo"],
+    feminine: ["kki", "na", "ja", "vi", "tta"],
+  },
+  spanish: {
+    clan: ["ez", "oz", "ero", "al", "edo", "ales", "ado", "De ", "ano", "illo"],
+    place: ["San ", "Santa ", "Villa ", "Rio ", "ada", "illa", "ares", "osa", "ejo", "uela"],
+    masculine: ["o", "ando", "on", "aro", "cio"],
+    feminine: ["a", "ita", "ela", "inda", "encia"],
+  },
+  basque: {
+    clan: ["aga", "eta", "etxea", "iturri", "barren", "garai", "zabal", "goitia", "berri", "ena"],
+    place: ["mendi", "ibar", "herri", "ondo", "aran", "alde", "uri", "zelai", "tegi", "oste"],
+    masculine: ["eko", "on", "ar", "ix", "ander"],
+    feminine: ["ne", "txa", "are", "ane", "ixe"],
+  },
+  turkish: {
+    clan: ["oglu", "er", "soy", "turk", "kan", "han", "kaya", "tash", "gil", "ji"],
+    place: ["hisar", "kale", "koy", "pinar", "tepe", "su", "shehir", "ova", "bahche", "kent"],
+    masculine: ["han", "jan", "alp", "er", "tekin"],
+    feminine: ["nur", "gul", "ay", "su", "iye"],
+  },
+  luganda: {
+    clan: ["wanga", "kasa", "bula", "nja", "mba", "ggwa", "nyi", "zzi", "ga", "lwa"],
+    place: ["pala", "saka", "yana", "tebbe", "kono", "yunga", "ddo", "rere", "gala", "nja"],
+    masculine: ["ssa", "kasa", "ggwa", "ule", "nge"],
+    feminine: ["kato", "boga", "wanga", "yiga", "bbi"],
+  },
+  yoruba: {
+    clan: ["wale", "kunle", "tola", "dele", "bayo", "sanya", "yemi", "jobi", "femi", "bode"],
+    place: ["Ile ", "Oke ", "Odo ", "kuta", "badan", "kiti", "shogbo", "mosho", "rin", "jebu"],
+    masculine: ["wale", "tunde", "kunle", "segun", "dele"],
+    feminine: ["ronke", "shade", "bisi", "lola", "funke"],
+  },
 };
 
 export const affixes: Affix[] = (Object.entries(TABLES) as [GroupId, AffixTable][]).flatMap(

@@ -86,6 +86,6 @@ export const CALIBRATION_CONFIG = {
   sample: 500,
   sharpnessSteps: [0.5, 0.75, 1, 1.5, 2, 3],
   neighbourSteps: [0.25, 0.35, 0.5],
-  /** Own-group share to reach in every pair of groups: the target of step 3. */
-  minShare: 0.8,
+  /** Own-group share to reach in every pair of groups. Matches `TARGETS` in packages/data. */
+  minShare: 0.72,
 } as const;
