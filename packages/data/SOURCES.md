@@ -1,6 +1,6 @@
 # Name sources
 
-Checked on 23 December 2026.
+Checked on 23 December 2026, and the Slavic lists on 28 December 2026.
 
 ## Included in `raw/`
 
@@ -8,16 +8,16 @@ Checked on 23 December 2026.
 
 | File | Unique names |
 | --- | --- |
-| slavic.csv | 484 |
+| slavic.csv | 149, Polish, Czech, Slovak and Ukrainian only |
 | japanese.csv | 146 |
 | arabic.csv | 165, first names only |
 | norse.csv | 131, modern Nordic |
 
-These were downloaded with `pnpm data:fetch` on 23 December 2026:
+These were downloaded with `pnpm data:fetch` on 23 December 2026, and the Ukrainian names on 28 December 2026:
 
 | File | Source | License | Rows |
 | --- | --- | --- | --- |
-| wikidata-slavic.csv | [Wikidata](https://query.wikidata.org): Polish, Czech, Slovak, Croatian and Slovene names | CC0 | 20,728 |
+| wikidata-slavic.csv | [Wikidata](https://query.wikidata.org): Polish, Czech, Slovak and Ukrainian names | CC0 | 17,664 |
 | wikidata-norse.csv | Wikidata: Icelandic given names | CC0 | 3,012 |
 | wikidata-arabic.csv | Wikidata: Arabic names | CC0 | 2,381 |
 | wiktionary-norse.csv | [Wiktionary, Old Norse given names](https://en.wiktionary.org/wiki/Category:Old_Norse_given_names) | CC BY-SA 4.0 | 155 |

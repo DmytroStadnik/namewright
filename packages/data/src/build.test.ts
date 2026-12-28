@@ -10,7 +10,7 @@ import { buildGroup, holdBack } from "./group";
 import { heldBack } from "./heldBack";
 import { dataset, mergeGroups } from "./index";
 import { loadNames } from "./load";
-import type { Kind, NameList } from "./sources";
+import { soundsRussian, type Kind, type NameList } from "./sources";
 
 // Only the Japanese data needs JMnedict, which isn't in the repository.
 const loaded = (await loadNames({ jmnedict: false })).filter(({ id }) => id !== "japanese");
@@ -47,6 +47,18 @@ describe("generated data", () => {
     expect(namesOf("latin").has("claudius")).toBe(true);
     expect(namesOf("greek").has("klaudios")).toBe(false);
   });
+});
+
+it.each([
+  ["Кузнєцов", "surname", "UA", true],
+  ["Воронін", "surname", "UA", true],
+  ["Marešová", "surname", "CZ", true],
+  ["Іваньків", "surname", "UA", false],
+  ["Волошин", "surname", "UA", false],
+  ["Антін", "given", "UA", false],
+  ["Kowalski", "surname", "PL", false],
+] as const)("spots Russian-sounding surnames: %s", (name, kind, country, expected) => {
+  expect(soundsRussian({ name, kind, country })).toBe(expected);
 });
 
 describe("holdBack", () => {

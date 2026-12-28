@@ -4,7 +4,7 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends up to fou
 
 ## Scope
 
-- Groups: Slavic, Norse (`norse`), Anglo-Saxon with Old High German, Old Saxon and Gothic (`anglosaxon`), Latin, Ancient Greek (`greek`), Arabic, Japanese
+- Groups: Slavic (Polish, Czech, Slovak and Ukrainian), Norse (`norse`), Anglo-Saxon with Old High German, Old Saxon and Gothic (`anglosaxon`), Latin, Ancient Greek (`greek`), Arabic, Japanese
 - Name types: character, clan, place, word
 - Mix: every name blends the chosen groups; the percentages don't split the list
 - Output: Latin letters only, no accents or apostrophes, first letter capitalized
@@ -113,13 +113,15 @@ These chances run in a straight line between the two ends:
 
 Names come from real lists. Only affixes and repair rules are written by hand.
 
-1. Collect at least 500 names per group. `pnpm data:fetch` downloads the larger lists into `raw/`. Use at most 3,000 surnames from them per group.
+1. Collect at least 500 names per group. `pnpm data:fetch` downloads the larger lists into `raw/`. Use at most 3,000 surnames from them per group, split evenly between its countries.
 2. Convert spelling with the table below.
-3. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound. Always compare all the lists in `raw/`, even when building only some groups, so that Arabic names in the Bosnian data don't count as Slavic. Comparing after conversion catches spelling variants.
+3. Drop names found in more than one group's list, such as Sara or Adam. They carry no regional sound. Always compare all the lists in `raw/`, even when building only some groups, so that a borrowed name never counts for the group that borrowed it. Comparing after conversion catches spelling variants.
 4. Cut names at syllable boundaries into parts of 2-4 letters.
 5. Count parts per group and position. Drop parts seen fewer than 3 times, or 2 when a group has under 1,000 names.
 6. Divide by the group's total for that position, so a longer list doesn't dominate.
 7. Count letter triples per group, then write JSON.
+
+The Slavic group must not sound Russian. It has no Russian, Belarusian or South Slavic names. Surnames from Ukrainian lists that end in -ов, -ев, -єв or -ін, or their feminine forms, are left out as Russian; native ones end in -ів or -ин. Czech and Slovak surnames in -ov, -ova or -ová are left out too, because they read as Russian once the accent is gone.
 
 JMnedict is far larger than the other lists and includes foreign names. Skip entries with two or more katakana in a row, which are mostly foreign, entries of several words, and names over 10 letters. Given names, surnames and places get equal total weight, so the many places don't dominate. If a remaining JMnedict name matches another group's list, drop it from the Japanese side only, so JMnedict never removes a name from another group.
 
@@ -133,9 +135,7 @@ Apply the country row first, then the general row. The `country` column is in th
 | --- | --- |
 | PL | sz -> sh, cz -> ch, rz and z with dot -> zh, ch -> kh, w -> v, l with stroke -> l, j -> y, c before a vowel other than i -> ts |
 | CZ, SK | ch -> kh, j -> y, r with caron -> r, c -> ts |
-| HR, BA, SI, RS, ME | j -> y, c -> ts, d with stroke -> dzh |
-| MK | j -> y, c -> ch, d with stroke -> dzh. The list lost its accents, so its c stands for c with caron |
-| BY | j -> y, ch -> kh, u with breve -> v |
+| UA | Cyrillic -> Latin as Ukrainian sounds: г -> h, ґ -> g, и and й -> y, і -> i, ї -> yi, є -> ye, х -> kh, ц -> ts, щ -> shch. ий -> y (Зеленський -> zelensky), зг -> zg, and the soft sign is dropped |
 | Icelandic | Drop the ending -ur after a consonant (Eymundur -> Eymund) |
 | Arabic | Drop the article (Al-Asir -> Asir), French ou -> u |
 | Japanese | Write long vowels out: o with macron -> ou, u with macron -> uu |
@@ -152,7 +152,7 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 
 | Group | Clan | Place | Masculine | Feminine |
 | --- | --- | --- | --- | --- |
-| Slavic | -ski, -enko, -ov, -vich, -chuk, -ev, -in, -uk, -ak, -kin | -grad, -pol, -ovo, -itsa, -gora, -ino, -evo, -insk, -brod, -nik | -mir, -slav, -dan, -bor, -rad | -mila, -ana, -ina, -ena, -ka |
+| Slavic | -ski, -enko, -chuk, -vich, -ko, -uk, -ak, -ek, -ik, -chak | -hrad, -pil, -iv, -itsa, -itse, -hora, -ava, -ovets, -brod, -nik | -mir, -slav, -dan, -bor, -rad | -mila, -slava, -ana, -yna, -ka |
 | Norse | -son, -sen, -ing, -ung, -gard, -dottir, -berg, -lund, -strom, -kvist | -heim, -vik, -dal, -fjord, -borg, -nes, -stad, -by, -holm, -ey | -ulf, -ar, -mund, -grim, -bjorn | -dis, -hild, -run, -frid, -ny |
 | Anglo-Saxon | -ing, -ling, -ingas, -kin, -wara, -sunu, -mann, -cynn, -folc, -theod | -ham, -ton, -burg, -ford, -wick, -ley, -worth, -stead, -bury, -mere | -wulf, -ric, -red, -wine, -bald | -gifu, -burg, -thryth, -flaed, -wen |
 | Latin | -ius, -anus, -inus, -illus, Gens, -eius, -idius, -ienus, -onius, -ilius | -um, -ia, -ium, Castra, Portus, -etum, -entia, -ona, Aquae, Forum | -us, -ius, -o, -ax, -or | -a, -ia, -illa, -ina, -ula |

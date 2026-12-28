@@ -18,7 +18,10 @@ const KINDS: Record<string, { kind: string; gender: string }> = {
 /** One word in Latin letters. Allows the signs used to write Arabic, as in "Asʻad". */
 const LATIN_WORD = /^\p{Script=Latin}[\p{Script=Latin}\p{M}'’`ʻʼʾʿ-]*$/u;
 
-type Language = { id: string; country: string; labels: string[]; types: string[] };
+/** One word in Cyrillic, as in "Дем'яненко". */
+const CYRILLIC_WORD = /^\p{Script=Cyrillic}[\p{Script=Cyrillic}'’ʼ-]*$/u;
+
+type Language = { id: string; country: string; labels: string[]; types: string[]; word?: RegExp };
 
 const GIVEN = ["Q12308941", "Q11879590"];
 const ALL = [...GIVEN, "Q101352"];
@@ -28,8 +31,8 @@ const WIKIDATA: Record<string, Language[]> = {
     { id: "Q809", country: "PL", labels: ["mul", "pl"], types: ALL },
     { id: "Q9056", country: "CZ", labels: ["mul", "cs"], types: ALL },
     { id: "Q9058", country: "SK", labels: ["mul", "sk"], types: ALL },
-    { id: "Q6654", country: "HR", labels: ["mul", "hr"], types: ALL },
-    { id: "Q9063", country: "SI", labels: ["mul", "sl"], types: ALL },
+    // In Cyrillic, because the Latin labels mix several ways of spelling.
+    { id: "Q8798", country: "UA", labels: ["uk"], types: ALL, word: CYRILLIC_WORD },
   ],
   norse: [{ id: "Q294", country: "IS", labels: ["mul", "is", "en"], types: GIVEN }],
   arabic: [{ id: "Q13955", country: "AR", labels: ["mul", "en"], types: ALL }],
@@ -54,7 +57,7 @@ function save(file: string, rows: Iterable<string>): void {
   console.log(`${file}: ${sorted.length} rows`);
 }
 
-async function fetchWikidata({ id, country, labels, types }: Language): Promise<string[]> {
+async function fetchWikidata({ id, country, labels, types, word = LATIN_WORD }: Language): Promise<string[]> {
   const query = `SELECT DISTINCT ?type ?label WHERE {
     ?name wdt:P407 wd:${id}. ?name wdt:P31 ?type.
     FILTER(?type IN (${types.map((t) => `wd:${t}`).join(", ")}))
@@ -67,7 +70,7 @@ async function fetchWikidata({ id, country, labels, types }: Language): Promise<
   return answer.results.bindings.flatMap(({ type, label }) => {
     const { kind, gender } = KINDS[type.value.split("/").at(-1)!]!;
     const name = label.value.normalize("NFC").trim();
-    return LATIN_WORD.test(name) ? [`${name},${kind},${gender},${country}`] : [];
+    return word.test(name) ? [`${name},${kind},${gender},${country}`] : [];
   });
 }
 

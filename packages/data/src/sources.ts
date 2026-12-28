@@ -18,6 +18,19 @@ export function parseCsv(text: string): RawName[] {
   });
 }
 
+const RUSSIAN_ENDINGS: Record<string, RegExp> = {
+  // Russian surnames in Ukrainian spelling. Native ones end in "ів" and "ин" instead.
+  UA: /([оеє]ва?|[ії]на?)$/,
+  // The feminine form, as in "Marešová". Without its accent it reads as Russian.
+  CZ: /ov[aá]?$/,
+  SK: /ov[aá]?$/,
+};
+
+/** Surnames that would make the Slavic group sound Russian. */
+export function soundsRussian({ name, kind, country }: RawName): boolean {
+  return kind === "surname" && (RUSSIAN_ENDINGS[country]?.test(name.normalize("NFC").toLowerCase()) ?? false);
+}
+
 export function addName(list: NameList, text: string, kind: Kind): void {
   const kinds = list.get(text);
   if (kinds) kinds.add(kind);

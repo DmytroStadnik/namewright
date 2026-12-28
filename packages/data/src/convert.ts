@@ -17,22 +17,20 @@ const polishLetters = table({
   ca: "tsa", ce: "tse", co: "tso", cu: "tsu", cy: "tsy", có: "tsó", cą: "tsą", cę: "tsę",
 });
 const czech = table({ ch: "kh", j: "y", ř: "r", c: "ts" });
-const southSlavic = table({ j: "y", c: "ts", đ: "dzh" });
-// The Macedonian names lost their accents, so a plain c stands for c with caron.
-const macedonian = table({ j: "y", ch: "ch", c: "ch", đ: "dzh" });
-const belarusian = table({ j: "y", ch: "kh", ŭ: "v" });
+// "ий" at the end of a surname is one sound, as in "Zelensky". The soft sign is silent.
+const ukrainian = table({
+  а: "a", б: "b", в: "v", г: "h", ґ: "g", д: "d", е: "e", є: "ye", ж: "zh", з: "z", и: "y", ий: "y",
+  і: "i", ї: "yi", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t",
+  у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ь: "", ю: "yu", я: "ya",
+  // Otherwise "зг" would read as "zh".
+  зг: "zg",
+});
 
 const BY_COUNTRY: Record<string, Replacer> = {
   PL: polishLetters,
   CZ: czech,
   SK: czech,
-  HR: southSlavic,
-  BA: southSlavic,
-  SI: southSlavic,
-  RS: southSlavic,
-  ME: southSlavic,
-  MK: macedonian,
-  BY: belarusian,
+  UA: ukrainian,
 };
 
 const japanese = table({ ō: "ou", ū: "uu" });

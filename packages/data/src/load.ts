@@ -4,7 +4,15 @@ import { createRng, DATA_CONFIG, GROUP_IDS, type GroupId } from "@namegen/core";
 import { convertName } from "./convert";
 import { shuffle, type BuildOptions } from "./group";
 import { findJmnedict, readJmnedict } from "./jmnedict";
-import { addName, parseCsv, toNameList, withoutShared, type NameList } from "./sources";
+import {
+  addName,
+  parseCsv,
+  soundsRussian,
+  toNameList,
+  withoutShared,
+  type NameList,
+  type RawName,
+} from "./sources";
 
 const RAW = fileURLToPath(new URL("../raw", import.meta.url));
 
@@ -71,25 +79,34 @@ function separateClassical(latin: NameList, greek: NameList): void {
   }
 }
 
-/** Reads the CSV files of one group: the starter list and the larger downloaded ones. */
+/**
+ * Reads the CSV files of one group: the starter list and the larger downloaded ones. Each
+ * country gets an equal share of the surnames, so the many Polish ones don't drown the rest.
+ */
 function readLists(id: GroupId): NameList {
   const starter = `${RAW}/${id}.csv`;
   const names = existsSync(starter)
     ? toNameList(parseCsv(readFileSync(starter, "utf8")), id)
     : new Map();
-  const extra: NameList = new Map();
+  const byCountry = new Map<string, RawName[]>();
   for (const file of [`wikidata-${id}.csv`, `wiktionary-${id}.csv`]) {
     if (!existsSync(`${RAW}/${file}`)) continue;
-    const rows = parseCsv(readFileSync(`${RAW}/${file}`, "utf8"));
-    for (const [name, kinds] of toNameList(rows, id, true)) {
-      for (const kind of kinds) addName(extra, name, kind);
+    for (const row of parseCsv(readFileSync(`${RAW}/${file}`, "utf8"))) {
+      if (soundsRussian(row)) continue;
+      const rows = byCountry.get(row.country);
+      if (rows) rows.push(row);
+      else byCountry.set(row.country, [row]);
     }
   }
-  const surnames = [...extra].filter(([, kinds]) => !kinds.has("given")).map(([name]) => name);
-  const order = shuffle(surnames.sort(), createRng(DATA_CONFIG.holdoutSeed));
-  const skip = new Set(order.slice(DATA_CONFIG.maxExtraSurnames));
-  for (const [name, kinds] of extra) {
-    if (!skip.has(name)) for (const kind of kinds) addName(names, name, kind);
+  const share = Math.floor(DATA_CONFIG.maxExtraSurnames / byCountry.size);
+  for (const rows of byCountry.values()) {
+    const extra = toNameList(rows, id, true);
+    const surnames = [...extra].filter(([, kinds]) => !kinds.has("given")).map(([name]) => name);
+    const order = shuffle(surnames.sort(), createRng(DATA_CONFIG.holdoutSeed));
+    const skip = new Set(order.slice(share));
+    for (const [name, kinds] of extra) {
+      if (!skip.has(name)) for (const kind of kinds) addName(names, name, kind);
+    }
   }
   return names;
 }

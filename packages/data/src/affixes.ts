@@ -21,10 +21,10 @@ type AffixTable = Record<"clan" | "place" | "masculine" | "feminine", string[]>;
 
 const TABLES: Record<GroupId, AffixTable> = {
   slavic: {
-    clan: ["ski", "enko", "ov", "vich", "chuk", "ev", "in", "uk", "ak", "kin"],
-    place: ["grad", "pol", "ovo", "itsa", "gora", "ino", "evo", "insk", "brod", "nik"],
+    clan: ["ski", "enko", "chuk", "vich", "ko", "uk", "ak", "ek", "ik", "chak"],
+    place: ["hrad", "pil", "iv", "itsa", "itse", "hora", "ava", "ovets", "brod", "nik"],
     masculine: ["mir", "slav", "dan", "bor", "rad"],
-    feminine: ["mila", "ana", "ina", "ena", "ka"],
+    feminine: ["mila", "slava", "ana", "yna", "ka"],
   },
   norse: {
     clan: ["son", "sen", "ing", "ung", "gard", "dottir", "berg", "lund", "strom", "kvist"],

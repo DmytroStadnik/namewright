@@ -30,26 +30,17 @@ describe("convertName", () => {
       ["Matouš", "matoush"],
     ]);
   });
-  describe("South Slavic", () => {
-    check("slavic", ["HR", "BA", "SI", "RS", "ME"], [
-      ["Marija", "mariya"],
-      ["Danica", "danitsa"],
-      ["Đorđević", "dzhordzhevich"],
-      ["Kovač", "kovach"],
-    ]);
-  });
-  describe("Macedonian", () => {
-    check("slavic", ["MK"], [
-      ["Trajcevski", "traychevski"],
-      ["Đorđi", "dzhordzhi"],
-      ["Snezana", "snezana"],
-    ]);
-  });
-  describe("Belarusian", () => {
-    check("slavic", ["BY"], [
-      ["Maryja", "maryya"],
-      ["Michail", "mikhail"],
-      ["Ivanoŭ", "ivanov"],
+  describe("Ukrainian", () => {
+    check("slavic", ["UA"], [
+      ["Зеленський", "zelensky"],
+      ["Дем'яненко", "demyanenko"],
+      ["Григорій", "hryhoriy"],
+      ["Щербак", "shcherbak"],
+      ["Хильчук", "khylchuk"],
+      ["Їжакевич", "yizhakevych"],
+      ["Мазґа", "mazga"],
+      ["Розгон", "rozgon"],
+      ["Shevchenko", "shevchenko"],
     ]);
   });
   describe("Japanese keeps long vowels", () => {
@@ -122,7 +113,7 @@ describe("convertName", () => {
     ]);
   });
   describe("General", () => {
-    check("slavic", ["RU"], [
+    check("slavic", ["UA"], [
       ["Šima", "shima"],
       ["Čedo", "chedo"],
       ["Ćiro", "chiro"],
@@ -131,6 +122,6 @@ describe("convertName", () => {
     ]);
   });
   it("reads accents written as separate characters", () => {
-    expect(convertName("Kovač".normalize("NFD"), "slavic", "RS")).toBe("kovach");
+    expect(convertName("Kovač".normalize("NFD"), "slavic", "SK")).toBe("kovach");
   });
 });
