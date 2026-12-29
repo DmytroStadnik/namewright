@@ -217,7 +217,7 @@ export function App() {
   return (
     <main>
       <header>
-        <h1>Fantasy name generator</h1>
+        <h1>Namewright</h1>
         <a href="/about.html">About and credits</a>
         <Choice
           label="Theme"
