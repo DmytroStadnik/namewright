@@ -11,10 +11,10 @@ export type Result = { settings: Settings; names: GeneratedName[] };
 
 /** Makes a new list. Every call picks a new seed. */
 export function makeNames(controls: Controls, locked: LockedPart[]): Result {
-  const { percents, groups: _, ...rest } = controls;
+  const { amounts, groups, ...rest } = controls;
   const settings: Settings = {
     ...rest,
-    mix: toMix(percents),
+    mix: toMix(amounts, groups),
     locked,
     seed: randomNumber(),
     count: COUNT,

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FavoriteList } from "./components/FavoriteList";
 import { NameList } from "./components/NameList";
 import { SettingsForm } from "./components/SettingsForm";
-import { ThemeChoice } from "./components/ThemeChoice";
+import { TopBar } from "./components/TopBar";
 import { loadControls, saveControls, type Controls } from "./storage/controls";
 import { AVAILABLE } from "./logic/groups";
 import { fitLocks, toggleLock } from "./logic/locks";
@@ -56,11 +56,7 @@ export function App() {
 
   return (
     <main>
-      <header>
-        <h1>Namewright</h1>
-        <a href="/about.html">About and credits</a>
-        <ThemeChoice store={store} />
-      </header>
+      <TopBar store={store} />
 
       <SettingsForm controls={controls} onChange={change} onGenerate={generate} />
 

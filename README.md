@@ -1,6 +1,6 @@
 # Namewright
 
-Namewright makes up fantasy names by blending the sounds of real languages. Choose up to four, set how much of each you want, and get ten names at a time for characters, clans, places or anything else.
+Namewright makes up fantasy names by blending the sounds of real languages. Choose up to four, set how much of each you want, and get ten names at a time for first names, second names, locations or anything else.
 
 For example, half Luganda and half Slavic can give *Zilikato* or *Luvinka*. Celtic with some Finnish can give *Tormawen* or *Tavirwen*.
 
@@ -8,17 +8,17 @@ It runs entirely in your browser. There are no accounts, and your settings and f
 
 ## Using it
 
-1. **Choose the mix.** Add up to four language groups and move their sliders. They always add up to 100%.
+1. **Choose the mix.** Add up to four language groups and set how strong each one is, from 0 to 1. Only the balance between them matters: sliders at the same height give equal shares. The number above each slider shows its share of the mix.
 2. **Set the options** in the table below.
 3. **Press "Generate names".** Each press gives a new list.
 4. **Keep what you like.** Tap part of a name to keep that part in the next list, copy a name, or star it to save it under Favorites.
 
 | Option | What it does |
 | --- | --- |
-| Type | Character, clan and place names can get a fitting ending or prefix, such as "Glen". A word never gets one |
+| Type | First names, second names and locations can get a fitting ending or prefix, such as "Glen". Generic names never get one |
 | Length | Short, medium or long: two, three or four parts |
-| Sound | Masculine, neutral or feminine endings, for characters only |
-| Realism | From strange to close to real. Lower values change more letters and allow odder combinations |
+| Sound | Masculine, neutral or feminine endings, for first names only |
+| Realism | Three stages: strange, believable or close to real. Lower stages change more letters and allow odder combinations |
 | Theme | Light, dark, or auto to follow your system |
 
 Clearing your browser data deletes your favorites. "Copy all" on the Favorites tab gives you a backup.

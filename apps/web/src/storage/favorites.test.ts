@@ -1,4 +1,4 @@
-import { perGroup, type GroupId } from "@namegen/core";
+import type { GroupId } from "@namegen/core";
 import { describe, expect, it } from "vitest";
 import { loadControls, saveControls } from "./controls";
 import { loadFavorites, saveFavorites, type Favorite } from "./favorites";
@@ -71,13 +71,13 @@ describe("favorites", () => {
 
 describe("controls", () => {
   const defaults = {
-    groups: ["slavic", "japanese"], percents: perGroup({ slavic: 60, japanese: 40 }),
+    groups: ["slavic", "japanese"], amounts: { slavic: 0.6, japanese: 0.4 },
     type: "character", length: "medium", sound: "neutral", realism: 50,
   };
 
   it("come back as they were saved", () => {
     const store = storeWith(null);
-    const controls = { ...loadControls(store, ["slavic", "japanese"]), type: "clan" as const, realism: 80 };
+    const controls = { ...loadControls(store, ["slavic", "japanese"]), type: "clan" as const, realism: 90 };
 
     saveControls(store, controls);
     expect(loadControls(store, ["slavic", "japanese"])).toEqual(controls);
@@ -87,24 +87,41 @@ describe("controls", () => {
   const saved = (settings: object) => loadControls(storeWith(JSON.stringify({ settings })), all);
 
   it("find the groups in settings saved before groups could be removed", () => {
-    const { groups, percents } = saved({
+    const { groups, amounts } = saved({
       percents: { slavic: 0, norse: 70, japanese: 0, arabic: 30 },
     });
 
     expect(groups).toEqual(["norse", "arabic"]);
-    expect(percents).toEqual(perGroup({ norse: 70, arabic: 30 }));
+    expect(amounts).toEqual({ norse: 0.7, arabic: 0.3 });
   });
 
-  it("keep a chosen group at 0% and the order of the groups", () => {
-    const { groups, percents } = saved({ groups: ["latin", "slavic"], percents: { latin: 0, slavic: 100 } });
-
-    expect(groups).toEqual(["latin", "slavic"]);
-    expect(percents).toEqual(perGroup({ slavic: 100 }));
+  it("turn the percents of version 1 into amounts", () => {
+    expect(saved({ groups: ["latin", "slavic"], percents: { latin: 0, slavic: 100 } })).toMatchObject({
+      groups: ["latin", "slavic"],
+      amounts: { latin: 0, slavic: 1 },
+    });
   });
+
+  it("keep every slider where it was, in the same order", () => {
+    const mix = { groups: ["latin", "slavic", "norse"], amounts: { latin: 0, slavic: 1, norse: 1 } };
+
+    expect(saved(mix)).toMatchObject(mix);
+  });
+
+  it("put a slider with a missing or invalid amount in the middle", () => {
+    const { amounts } = saved({ groups: ["latin", "slavic", "norse"], amounts: { latin: 7, slavic: "x" } });
+
+    expect(amounts).toEqual({ latin: 0.5, slavic: 0.5, norse: 0.5 });
+  });
+
+  it.each([[0, 10], [33, 10], [34, 50], [66, 50], [67, 90], [100, 90], [-1, 50], ["high", 50]])(
+    "move a realism of %s to the stop at %s",
+    (realism, expected) => expect(saved({ realism }).realism).toBe(expected),
+  );
 
   it("drop unknown groups and any past the limit", () => {
-    expect(saved({ groups: ["elvish"], percents: {} })).toMatchObject({ groups: ["slavic", "japanese"] });
-    expect(saved({ groups: [...all, "slavic"], percents: {} }).groups).toHaveLength(4);
+    expect(saved({ groups: ["elvish"], amounts: {} })).toMatchObject({ groups: ["slavic", "japanese"] });
+    expect(saved({ groups: [...all, "slavic"], amounts: {} }).groups).toHaveLength(4);
   });
 
   it("fall back to the defaults for missing or invalid values", () => {

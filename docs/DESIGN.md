@@ -5,7 +5,7 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends up to fou
 ## Scope
 
 - Groups: Slavic (Polish, Czech, Slovak and Ukrainian), Norse (`norse`), Anglo-Saxon with Old High German, Old Saxon and Gothic (`anglosaxon`), Celtic (Welsh, Irish, Breton and Scottish Gaelic), Finnish, Latin, Ancient Greek (`greek`), Spanish, Basque, Turkish, Arabic, Luganda, Yoruba, Japanese
-- Name types: character, clan, place, word
+- Name types: first name, second name, location, generic. The code and the `--type` option call them character, clan, place and word, and so does the rest of this document
 - Mix: every name blends the chosen groups; the percentages don't split the list
 - Output: Latin letters only, no accents or apostrophes, first letter capitalized
 - Left out of version 1: accounts, a server, a parts editor, name meanings, other alphabets
@@ -14,18 +14,20 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends up to fou
 
 | Control | Options | Effect |
 | --- | --- | --- |
-| Group mix | 1-4 groups, added from a menu and removed with a button. Linked sliders, always 100% in total | Sets how likely each part is to be picked |
-| Name type | Character, clan, place, word | Chooses the endings and prefixes, which are sometimes left out; word uses none |
+| Group mix | 1-4 groups, added from a menu and removed with a button. Each has its own slider from 0 to 1, and moving one leaves the others alone | Sets how likely each part is to be picked |
+| Name type | First name, second name, location, generic | Chooses the endings and prefixes, which are sometimes left out; generic uses none |
 | Length | Short, medium, long | 2, 3 or 4 parts, counting the ending or prefix |
-| Sound | Masculine, neutral, feminine | Favors matching endings; characters only |
-| Realism | 0-100 | Sets how often parts are transformed and endings used, and how strict repair and ranking are |
+| Sound | Masculine, neutral, feminine | Favors matching endings; first names only |
+| Realism | Strange, believable or close to real: 10, 50 or 90 on the 0-100 scale. A saved value moves to the stop of its range | Sets how often parts are transformed and endings used, and how strict repair and ranking are |
 | Lock | Tap a part of a name | Keeps that part and rerolls the others |
 | Favorite | Star on a name | Saves it in this browser |
-| Theme | Auto, light, dark | Changes the colors at once; auto follows the system. The credits page uses the same choice |
+| Theme | Auto, light, dark, shown as icons with tooltips | Changes the colors at once; auto follows the system. The about and credits pages use the same choice |
 
 Names change only when the user presses the button, which also picks a new seed. The first list is made on opening the page. Locks can come from different names, one per position. The page shows no measurements such as mix or drift.
 
-The content fits in 800 x 600 pixels without scrolling. Names and favorites share one panel, and only a long list of favorites scrolls inside it. Phones get one column and may scroll a little.
+The content fits in 800 x 600 pixels without scrolling. Names and favorites share one panel, and only a long list of favorites scrolls inside it. Up to 600 pixels wide, the page has one column and may scroll, and the links and the theme choice fold into a menu that opens below the title and pushes the page down.
+
+A group's share is its slider divided by the sum of all sliders, worked out when names are generated: four sliders at 1 give 25% each. With all of them at 0, the groups also share equally. The number above each slider is this share, so it changes when another slider moves, but the sliders themselves don't. A new group starts at 0.5.
 
 A three-part name can't show a 10% share. Groups below about 20% appear in some names and not in others. This is also why a mix has at most four groups.
 
@@ -64,7 +66,7 @@ Measures the mix a name actually has.
 4. Compare only the groups in the chosen mix. A single group is compared with each other group in turn, and the result with its closest rival counts, so adding groups doesn't lower the scores. Turn the sums into shares: `share(g|t) = exp(k * e(t|g)) / sum over groups of exp(k * e(t|g))`.
 5. Average the shares over the name's triples. The result is its measured mix.
 
-`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 72% for its own group. Without this, 100% on a slider can't be reached. The targets hold for each pair of groups: 85% of held-back names score highest for their own group, with an average own share of 72%. Among all fourteen groups at once, 55% must score highest. With seven groups these were 80% and 70%; close pairs such as Latin and Spanish can't reach that. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
+`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 72% for its own group. Without this, a name can't reach a 100% share. The targets hold for each pair of groups: 85% of held-back names score highest for their own group, with an average own share of 72%. Among all fourteen groups at once, 55% must score highest. With seven groups these were 80% and 70%; close pairs such as Latin and Spanish can't reach that. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
 
 `drift` is the largest gap between any group's measured and chosen share, in points.
 
@@ -187,9 +189,12 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 
 Repair treats a prefix with a space or hyphen as a separate word.
 
-## Credits
+## About and credits
 
-A separate page, `apps/web/about.html`, credits the name sources and links to their licenses. JMnedict and Wiktionary require it. The main screen links to it.
+Two separate pages, linked from the main screen and from each other:
+
+- `apps/web/about.html` explains the settings, how names are made, how AI was used and where favorites are kept.
+- `apps/web/credits.html` credits the name sources and links to their licenses. JMnedict and Wiktionary require it.
 
 ## Favorites
 
@@ -197,7 +202,7 @@ Local storage, one key, with a version number:
 
 `{ version: 1, items: [{ id, text, settings, createdAt }] }`
 
-The controls are saved under a second key, `{ version: 1, settings }`, without the locks and the seed. The theme has a third key, `{ version: 1, theme }`. `public/theme.js` reads it before the page is drawn, so the wrong theme never flashes.
+The controls are saved under a second key, `{ version: 2, settings }`, without the locks and the seed. Version 1 had percents instead of slider amounts; they are converted on loading. The theme has a third key, `{ version: 1, theme }`. `public/theme.js` reads it before the page is drawn, so the wrong theme never flashes.
 
 Wrap every read and write in try/catch. Broken data must never crash the page. Include a copy-all button, because clearing browser data deletes favorites.
 

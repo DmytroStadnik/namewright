@@ -1,13 +1,15 @@
 import type { CSSProperties } from "react";
 
-/** A slider from 0 to 100. `text` is the value as shown and read aloud. */
+/** A slider from 0 to `max`. `text` is the value as shown and read aloud. */
 export function Slider(props: {
   label: string;
   value: number;
+  max: number;
+  step: number;
   text: string;
   onChange: (value: number) => void;
 }) {
-  const { label, value, text, onChange } = props;
+  const { label, value, max, step, text, onChange } = props;
 
   return (
     <label className="slider">
@@ -16,9 +18,10 @@ export function Slider(props: {
       <input
         type="range"
         min={0}
-        max={100}
+        max={max}
+        step={step}
         value={value}
-        style={{ "--value": `${value}%` } as CSSProperties}
+        style={{ "--value": `${(value / max) * 100}%` } as CSSProperties}
         aria-valuetext={text}
         onChange={(event) => onChange(event.target.valueAsNumber)}
       />

@@ -3,6 +3,6 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
-  // Two pages: the generator and the credits.
-  build: { rollupOptions: { input: ["index.html", "about.html"] } },
+  // Three pages: the generator, about and credits.
+  build: { rollupOptions: { input: ["index.html", "about.html", "credits.html"] } },
 });
