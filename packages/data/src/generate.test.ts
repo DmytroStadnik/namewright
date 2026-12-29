@@ -91,7 +91,8 @@ describe("generated names", () => {
     for (const type of ["clan", "place"] as const) {
       for (const realism of [10, 50, 90]) {
         for (let seed = 1; seed <= 6; seed++) {
-          const names = generateNames(dataset, { ...base, mix: perGroup(shares), type, realism, seed });
+          const mix = perGroup(shares);
+          const names = generateNames(dataset, { ...base, mix, type, realism, seed });
           const prefixes = names.flatMap(({ text }) => /^.*[ -]/.exec(text) ?? []);
           expect(names).toHaveLength(10);
           expect(prefixes.length).toBeLessThanOrEqual(3);
@@ -117,7 +118,8 @@ describe("generated names", () => {
   });
 
   it("changes clearly between low and high realism", () => {
-    const names = (realism: number) => generateNames(dataset, { ...base, realism }).map((n) => n.text);
+    const names = (realism: number) =>
+      generateNames(dataset, { ...base, realism }).map((n) => n.text);
     const strange = new Set(names(10));
     expect(names(90).filter((name) => strange.has(name)).length).toBeLessThanOrEqual(3);
   });

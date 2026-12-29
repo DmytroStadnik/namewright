@@ -248,7 +248,9 @@ export function App() {
                   label={LABELS[id]}
                   value={percents[id]}
                   text={`${percents[id]}%`}
-                  onChange={(value) => change({ percents: moveSlider(percents, groups, id, value) })}
+                  onChange={(value) => {
+                    change({ percents: moveSlider(percents, groups, id, value) });
+                  }}
                 />
                 {groups.length > 1 && (
                   <button
@@ -358,7 +360,7 @@ export function App() {
                     locked={locked}
                     starred={favorites.some((item) => item.text === name.text)}
                     onLock={toggleLock}
-                    onCopy={() => copy(name.text, `Copied ${name.text}`)}
+                    onCopy={() => void copy(name.text, `Copied ${name.text}`)}
                     onStar={() => toggleFavorite(name.text)}
                   />
                 ))}
@@ -376,9 +378,9 @@ export function App() {
                   <button
                     type="button"
                     className="quiet"
-                    onClick={() =>
-                      copy(favorites.map((f) => f.text).join("\n"), "Copied all favorites")
-                    }
+                    onClick={() => {
+                      void copy(favorites.map((f) => f.text).join("\n"), "Copied all favorites");
+                    }}
                   >
                     Copy all
                   </button>
@@ -393,7 +395,7 @@ export function App() {
                     type="button"
                     className="quiet"
                     aria-label={`Copy ${text}`}
-                    onClick={() => copy(text, `Copied ${text}`)}
+                    onClick={() => void copy(text, `Copied ${text}`)}
                   >
                     Copy
                   </button>

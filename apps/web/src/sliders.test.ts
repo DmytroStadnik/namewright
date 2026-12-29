@@ -35,12 +35,15 @@ describe("moveSlider", () => {
 });
 
 it("toPercents repairs weights that don't add up", () => {
-  expect(toPercents({ slavic: 30, norse: 50, japanese: 30 }, two)).toMatchObject({ slavic: 50, norse: 0, japanese: 50 });
-  expect(toPercents({ slavic: Number.NaN, japanese: -5 }, two)).toMatchObject({ slavic: 50, japanese: 50 });
+  expect(toPercents({ slavic: 30, norse: 50, japanese: 30 }, two))
+    .toMatchObject({ slavic: 50, norse: 0, japanese: 50 });
+  expect(toPercents({ slavic: Number.NaN, japanese: -5 }, two))
+    .toMatchObject({ slavic: 50, japanese: 50 });
 });
 
 it("toMix gives shares from 0 to 1", () => {
-  expect(toMix(perGroup({ slavic: 60, norse: 0, japanese: 40, arabic: 0 }))).toEqual(perGroup({ slavic: 0.6, norse: 0, japanese: 0.4, arabic: 0 }));
+  expect(toMix(perGroup({ slavic: 60, norse: 0, japanese: 40, arabic: 0 })))
+    .toEqual(perGroup({ slavic: 0.6, norse: 0, japanese: 0.4, arabic: 0 }));
 });
 
 it("addGroup gives the new group an equal share and keeps the proportions of the others", () => {

@@ -46,7 +46,8 @@ describe("generateNames", () => {
 
   it("reports which letters belong to which part", () => {
     for (const realism of [10, 50, 90]) {
-      for (const name of generateNames(dataset, { ...base, realism, mix: { ...base.mix, slavic: 0, japanese: 1 } })) {
+      const mix = perGroup({ japanese: 1 });
+      for (const name of generateNames(dataset, { ...base, realism, mix })) {
         expect(name.segments.map((s) => s.text).join("")).toBe(name.text);
         expect(name.segments.map((s) => s.part)).toEqual(name.parts.map((_, i) => i));
       }
@@ -65,7 +66,8 @@ describe("generateNames", () => {
 
   it("fills the list when only one part is free", () => {
     const locked = [{ index: 0, text: "ma" }, { index: 2, text: "na" }];
-    const names = generateNames(dataset, { ...base, realism: 50, mix: { ...base.mix, slavic: 0.6, japanese: 0.4 }, locked });
+    const mix = perGroup({ slavic: 0.6, japanese: 0.4 });
+    const names = generateNames(dataset, { ...base, realism: 50, mix, locked });
     expect(names).toHaveLength(10);
     expect(new Set(names.map((name) => name.text)).size).toBe(10);
   });

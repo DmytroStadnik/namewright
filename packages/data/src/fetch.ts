@@ -104,7 +104,9 @@ const ROMAN_NAMES: Category[] = ["nomina gentilia", "praenomina", "cognomina"].m
   gender: "",
 }));
 
-const WIKTIONARY: Record<string, { language: string; country: string; categories: Category[] }[]> = {
+type WiktionaryLanguage = { language: string; country: string; categories: Category[] };
+
+const WIKTIONARY: Record<string, WiktionaryLanguage[]> = {
   norse: [{ language: "Old Norse", country: "NON", categories: GIVEN_NAMES }],
   latin: [{ language: "Latin", country: "LA", categories: [...GIVEN_NAMES, ...ROMAN_NAMES] }],
   greek: [{ language: "Ancient Greek", country: "GRC", categories: GIVEN_NAMES }],
@@ -137,7 +139,7 @@ async function fetchCategory(title: string): Promise<string[]> {
       cmtitle: `Category:${title}`, ...next,
     });
     const answer = JSON.parse(
-      await get(`https://en.wiktionary.org/w/api.php?${query}`, "application/json"),
+      await get(`https://en.wiktionary.org/w/api.php?${query.toString()}`, "application/json"),
     ) as {
       query: { categorymembers: { title: string }[] };
       continue?: { cmcontinue: string };

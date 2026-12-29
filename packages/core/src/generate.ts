@@ -129,5 +129,6 @@ export function buildCandidate(
   const all = slots as Slot[];
   const prefix = all[0]!.role === "prefix" ? all[0]!.text : "";
   const { body, owners } = joinBody(all);
-  return { text: prefix + capitalize(body), parts: all.map((slot) => slot.text), prefix, body, owners };
+  const parts = all.map((slot) => slot.text);
+  return { text: prefix + capitalize(body), parts, prefix, body, owners };
 }

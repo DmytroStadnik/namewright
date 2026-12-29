@@ -24,7 +24,8 @@ for (const { id, names, shared, options } of await loadNames()) {
   const at = (p: Position) => data.parts.filter((x) => p in x.weights).length;
   const rng = createRng(1);
   const pool = [...used.keys()].sort();
-  const samples = Array.from({ length: 20 }, () => pool.splice(Math.floor(rng() * pool.length), 1)[0]!);
+  const takeOne = () => pool.splice(Math.floor(rng() * pool.length), 1)[0]!;
+  const samples = Array.from({ length: 20 }, takeOne);
 
   console.log(`\n== ${id}`);
   console.log(`names ${names.size} (${[...kinds].map(([k, n]) => `${k} ${n}`).join(", ")})`);

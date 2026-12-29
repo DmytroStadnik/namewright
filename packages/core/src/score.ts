@@ -21,7 +21,10 @@ export function lettersInTriples(name: string): string[] {
   });
 }
 
-/** Lets every value count its neighbours too: `strength` for the next one, squared for the one after. */
+/**
+ * Lets every value count its neighbours too: `strength` for the next one, squared for the
+ * one after.
+ */
 function addNeighbours(values: number[], strength: number): number[] {
   return values.map((_, i) =>
     values.reduce((sum, value, j) => sum + value * strength ** Math.abs(i - j), 0),
@@ -68,7 +71,10 @@ export function createScorer(
       const triples = lettersInTriples(name);
       const logs = triples.map((t) =>
         Math.log10(
-          models.reduce<number>((sum, m) => sum + chosen[m.id] * m.frequency(t), SCORE_CONFIG.unseenFrequency),
+          models.reduce<number>(
+            (sum, m) => sum + chosen[m.id] * m.frequency(t),
+            SCORE_CONFIG.unseenFrequency,
+          ),
         ),
       );
       return logs.reduce((sum, n) => sum + n, 0) / Math.max(1, logs.length);

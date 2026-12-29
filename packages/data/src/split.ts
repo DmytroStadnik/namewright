@@ -120,8 +120,10 @@ function isVowelPair(units: string[], i: number, group: GroupId): boolean {
  * otherwise the one before if the result isn't too long.
  */
 function mergeSingles(syllables: string[]): string[] {
+  const { maxPartLength } = DATA_CONFIG;
   const parts = [...syllables];
-  for (let i = 0; i < parts.length && parts.length > 1; ) {
+  let i = 0;
+  while (i < parts.length && parts.length > 1) {
     const part = parts[i]!;
     if (part.length > 1) {
       i++;
@@ -132,7 +134,7 @@ function mergeSingles(syllables: string[]): string[] {
     const useBefore =
       before !== undefined &&
       after?.length !== 1 &&
-      (after === undefined || before.length < DATA_CONFIG.maxPartLength || after.length >= DATA_CONFIG.maxPartLength);
+      (after === undefined || before.length < maxPartLength || after.length >= maxPartLength);
     if (useBefore) parts.splice(i - 1, 2, before + part);
     else parts.splice(i, 2, part + after!);
   }

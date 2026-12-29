@@ -14,7 +14,7 @@ for (const pair of pairsOf(GROUP_IDS)) {
     const label = `${id} against ${pair.find((other) => other !== id)}`;
     console.log(
       `${label.padEnd(26)} highest ${percent(correct)} ${verdict(correct, TARGETS.pair.correct)}, ` +
-        `own share ${percent(ownShare)} ${verdict(ownShare, TARGETS.pair.ownShare)}`,
+      `own share ${percent(ownShare)} ${verdict(ownShare, TARGETS.pair.ownShare)}`,
     );
   }
 }
@@ -25,7 +25,7 @@ for (const id of GROUP_IDS) {
   const { correct, ownShare, misses } = evaluate(scorer, id, heldBack[id]);
   console.log(
     `${id}, ${heldBack[id].length} names: highest ${percent(correct)} ` +
-      `${verdict(correct, TARGETS.all.correct)}, own share ${percent(ownShare)}`,
+    `${verdict(correct, TARGETS.all.correct)}, own share ${percent(ownShare)}`,
   );
   console.log(`  worst misses: ${misses.slice(0, 10).map((m) => `${m.name} ${percent(m.share)}`).join(", ")}`);
 }

@@ -20,7 +20,8 @@ describe("realism", () => {
     ({ realism, type: "clan", sound: "masculine", ...changes }) as Settings;
 
   it("has the three ranges of the spec", () => {
-    expect([0, 33, 34, 66, 67, 100].map((r) => realismLevel(r).maxDrift)).toEqual([30, 30, 20, 20, 25, 25]);
+    expect([0, 33, 34, 66, 67, 100].map((r) => realismLevel(r).maxDrift))
+      .toEqual([30, 30, 20, 20, 25, 25]);
     expect(realismLevel(33.4).maxEdits).toBe(1);
   });
 

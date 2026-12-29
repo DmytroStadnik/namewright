@@ -80,7 +80,8 @@ export function buildGroup(
     }
     const parts = splitName(name, id);
     parts.forEach((text, i) => {
-      if (text.length < DATA_CONFIG.minPartLength || text.length > DATA_CONFIG.maxPartLength) return;
+      const { minPartLength, maxPartLength } = DATA_CONFIG;
+      if (text.length < minPartLength || text.length > maxPartLength) return;
       const entry = seen.get(text) ?? {
         start: { count: 0, weight: 0 },
         mid: { count: 0, weight: 0 },
@@ -114,7 +115,10 @@ export function buildGroup(
       .map(({ text, uses }) => ({
         text,
         weights: Object.fromEntries(
-          uses.map((use) => [use.position, Number((use.weight / totals[use.position]).toPrecision(6))]),
+          uses.map(({ position, weight }) => [
+            position,
+            Number((weight / totals[position]).toPrecision(6)),
+          ]),
         ),
       })),
     triples: Object.fromEntries(

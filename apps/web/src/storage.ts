@@ -15,7 +15,10 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** Reads a JSON object. Missing or broken data gives undefined. */
-export function readRecord(store: Store | undefined, key: string): Record<string, unknown> | undefined {
+export function readRecord(
+  store: Store | undefined,
+  key: string,
+): Record<string, unknown> | undefined {
   try {
     const value: unknown = JSON.parse(store?.getItem(key) ?? "null");
     return isRecord(value) ? value : undefined;

@@ -53,7 +53,8 @@ Then open the address it prints. The name data is included, so nothing else is n
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Runs the site locally |
-| `pnpm check` | Type-checks, tests and builds |
+| `pnpm check` | Type-checks, lints, tests and builds |
+| `pnpm lint:fix` | Fixes formatting and code style |
 | `pnpm names --slavic 60 --japanese 40` | Prints names in the terminal; `--help` lists the options |
 | `pnpm eval` | Checks how well the languages can be told apart |
 | `pnpm calibrate` | Compares scoring settings |

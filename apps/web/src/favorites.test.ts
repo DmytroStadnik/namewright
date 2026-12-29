@@ -83,7 +83,9 @@ describe("controls", () => {
   const saved = (settings: object) => loadControls(storeWith(JSON.stringify({ settings })), all);
 
   it("find the groups in settings saved before groups could be removed", () => {
-    const { groups, percents } = saved({ percents: { slavic: 0, norse: 70, japanese: 0, arabic: 30 } });
+    const { groups, percents } = saved({
+      percents: { slavic: 0, norse: 70, japanese: 0, arabic: 30 },
+    });
     expect(groups).toEqual(["norse", "arabic"]);
     expect(percents).toEqual(perGroup({ norse: 70, arabic: 30 }));
   });

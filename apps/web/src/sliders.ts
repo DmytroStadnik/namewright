@@ -41,7 +41,11 @@ export function moveSlider(
   if (others.length === 0) return toPercents({ [moved]: 1 }, available);
   const next = Math.min(TOTAL, Math.max(0, Math.round(value)));
   const shares = divide(TOTAL - next, others.map((id) => percents[id]));
-  return { ...percents, [moved]: next, ...Object.fromEntries(others.map((id, i) => [id, shares[i]])) };
+  return {
+    ...percents,
+    [moved]: next,
+    ...Object.fromEntries(others.map((id, i) => [id, shares[i]])),
+  };
 }
 
 /** Adds a group with an equal share. The others keep their proportions. */

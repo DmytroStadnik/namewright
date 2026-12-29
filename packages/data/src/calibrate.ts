@@ -54,9 +54,9 @@ for (const neighbour of neighbourSteps) {
     const all = measure(GROUP_IDS, { neighbour, sharpness });
     console.log(
       `neighbour ${neighbour} k ${String(sharpness).padEnd(4)} ` +
-        `worst pair: highest ${percent(correct.correct)} (${correct.label}), ` +
-        `share ${percent(share.ownShare)} (${share.label}) | ` +
-        `all groups: ${all.map((r) => `${r.id} ${percent(r.correct)}/${percent(r.ownShare)}`).join(" ")}`,
+      `worst pair: highest ${percent(correct.correct)} (${correct.label}), ` +
+      `share ${percent(share.ownShare)} (${share.label}) | ` +
+      `all groups: ${all.map((r) => `${r.id} ${percent(r.correct)}/${percent(r.ownShare)}`).join(" ")}`,
     );
   }
   console.log(best ? `-> lowest k with every pair at ${percent(minShare)}: ${best}` : `-> no k reaches ${percent(minShare)}`);

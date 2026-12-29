@@ -52,7 +52,7 @@ const basque = table({
 });
 const turkish = table({ ş: "sh", ç: "ch", c: "j", ı: "i" });
 /** The line below s can be a separate sign. */
-const yoruba = table({ ṣ: "sh", "s\u0329": "sh" });
+const yoruba = table({ "ṣ": "sh", "s\u0329": "sh" });
 
 /** A softened consonant is written with an h in Irish and Scottish Gaelic. */
 const gaelic = table({ bh: "v", mh: "v", fh: "", dh: "d", gh: "g", sh: "h", ph: "f" });

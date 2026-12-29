@@ -10,6 +10,7 @@ import {
   soundsRussian,
   toNameList,
   withoutShared,
+  type Kind,
   type NameList,
   type RawName,
 } from "./sources";
@@ -98,9 +99,9 @@ function removeBasque(spanish: NameList, basque: NameList): void {
  */
 function readLists(id: GroupId): NameList {
   const starter = `${RAW}/${id}.csv`;
-  const names = existsSync(starter)
+  const names: NameList = existsSync(starter)
     ? toNameList(parseCsv(readFileSync(starter, "utf8")), id)
-    : new Map();
+    : new Map<string, Set<Kind>>();
   const byCountry = new Map<string, RawName[]>();
   for (const file of [`wikidata-${id}.csv`, `wiktionary-${id}.csv`]) {
     if (!existsSync(`${RAW}/${file}`)) continue;

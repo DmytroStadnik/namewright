@@ -31,7 +31,9 @@ const DEFAULTS: Partial<Percents> = { slavic: 60, japanese: 40 };
 /** Settings saved before groups could be added and removed have only percents. */
 function readGroups(groups: unknown, percents: Partial<Percents>, available: readonly GroupId[]) {
   const chosen = Array.isArray(groups)
-    ? available.filter((id) => groups.includes(id)).sort((a, b) => groups.indexOf(a) - groups.indexOf(b))
+    ? available
+        .filter((id) => groups.includes(id))
+        .sort((a, b) => groups.indexOf(a) - groups.indexOf(b))
     : available.filter((id) => (percents[id] ?? 0) > 0);
   return chosen.slice(0, MAX_GROUPS);
 }
