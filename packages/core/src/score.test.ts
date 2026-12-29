@@ -6,7 +6,11 @@ const none: Mix = perGroup();
 
 function group(id: GroupId, names: string[]): Group {
   const triples: Record<string, number> = {};
-  for (const t of names.flatMap(lettersInTriples)) triples[t] = (triples[t] ?? 0) + 1;
+
+  for (const t of names.flatMap(lettersInTriples)) {
+    triples[t] = (triples[t] ?? 0) + 1;
+  }
+
   return { id, triples, rules: [], maxCluster: 3, allowedFinals: "any" };
 }
 
@@ -30,12 +34,14 @@ describe("createScorer", () => {
 
   it("sees both groups in a blend", () => {
     const mix = scorer.measure("bogdantakeshi");
+
     expect(mix.slavic).toBeGreaterThan(0.25);
     expect(mix.japanese).toBeGreaterThan(0.25);
   });
 
   it("returns shares that add up to 1, with 0 for groups without data", () => {
     const mix = scorer.measure("vlakeshi");
+
     expect(mix.slavic + mix.japanese).toBeCloseTo(1);
     expect(mix.norse + mix.arabic).toBe(0);
   });
@@ -48,11 +54,13 @@ describe("createScorer", () => {
     const plain = createScorer(tiny, { smoothing: 0.5, neighbour: 0, sharpness: 2 });
     const slavic = (3.5 / 5) ** 2;
     const japanese = (1.5 / 2) ** 2;
+
     expect(plain.measure("a").slavic).toBeCloseTo(slavic / (slavic + japanese));
   });
 
   it("lets neighbours settle unclear triples", () => {
     const alone = createScorer(groups, { ...settings, neighbour: 0 });
+
     // "xx" is unknown to both groups; "bogd" isn't.
     expect(scorer.measure("bogdxx").slavic).toBeGreaterThan(alone.measure("bogdxx").slavic);
   });
@@ -64,12 +72,14 @@ describe("createScorer", () => {
 
 it("finds the strongest group and the drift", () => {
   const measured = { ...none, slavic: 0.45, japanese: 0.55 };
+
   expect(strongestGroup(measured)).toBe("japanese");
   expect(driftBetween(measured, { ...none, slavic: 0.6, japanese: 0.4 })).toBeCloseTo(15);
 });
 
 it("rates names made of common triples as more familiar", () => {
   const mix = { ...none, slavic: 1 };
+
   expect(scorer.familiarity("bogdan", mix)).toBeGreaterThan(scorer.familiarity("bogxan", mix));
   // Triples of a group that isn't chosen don't count.
   expect(scorer.familiarity("takeshi", mix)).toBeCloseTo(-6);

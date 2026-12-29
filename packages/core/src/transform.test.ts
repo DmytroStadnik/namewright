@@ -4,6 +4,7 @@ import { applyTransformation, transformPart, type Transformation } from "./trans
 
 const results = (text: string, kind: Transformation) => {
   const rng = createRng(1);
+
   return new Set(Array.from({ length: 200 }, () => applyTransformation(text, kind, rng)));
 };
 
@@ -26,5 +27,6 @@ it("changes one vowel and never doubles its neighbour", () => {
 it("uses all three", () => {
   const rng = createRng(1);
   const seen = new Set(Array.from({ length: 200 }, () => transformPart("ka", rng)));
+
   expect(seen).toEqual(new Set(["ke", "ki", "ko", "ku", "ga", "ak"]));
 });

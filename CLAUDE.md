@@ -17,7 +17,8 @@ React, TypeScript, Vite, Vitest, pnpm workspaces. Static site on Render. No Nest
 
 - `pnpm dev`: run the site locally
 - `pnpm test`: run tests
-- `pnpm check`: type-check, test and build. Must pass before a step is done.
+- `pnpm lint:fix`: fix formatting and code style. `pnpm lint` only reports.
+- `pnpm check`: type-check, lint, test and build. Must pass before a step is done.
 
 ## Rules
 
@@ -31,6 +32,8 @@ React, TypeScript, Vite, Vitest, pnpm workspaces. Static site on Render. No Nest
 - Never use the `philipperemy/name-dataset` data or package. It comes from a Facebook data leak.
 - Record every new source and its license in `packages/data/SOURCES.md`.
 - Ask before adding a runtime dependency.
+- ESLint also does the formatting, so don't add Prettier. The style is in `eslint.config.js`.
+- `typescript` in the root `package.json` is version 6, because ESLint needs it. `tsc` is version 7, from `@typescript/native`.
 
 ## Checking quality
 
