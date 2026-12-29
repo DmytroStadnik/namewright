@@ -1,4 +1,4 @@
-# Fantasy name generator
+# Namewright
 
 Builds fantasy names from short parts. Each name blends up to four language groups in the proportions you set, and combinations that don't fit are repaired.
 

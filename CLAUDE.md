@@ -1,4 +1,4 @@
-# Fantasy name generator
+# Namewright
 
 Personal browser tool. It builds fantasy names from 2-4 letter parts, blends language groups by percentage, then repairs combinations that don't fit.
 

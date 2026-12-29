@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: fantasy-name-generator
+    name: namewright
     runtime: static
     buildCommand: pnpm install --frozen-lockfile && pnpm build
     staticPublishPath: apps/web/dist
