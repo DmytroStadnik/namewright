@@ -1,58 +1,45 @@
 import { perGroup, type GroupId } from "@namegen/core";
 import { describe, expect, it } from "vitest";
-import { addGroup, moveSlider, toMix, toPercents } from "./sliders";
+import { toMix } from "./sliders";
 
-const all: GroupId[] = ["slavic", "norse", "japanese", "arabic"];
-const two: GroupId[] = ["slavic", "japanese"];
-const sum = (percents: Record<GroupId, number>) => all.reduce((n, id) => n + percents[id], 0);
+const four: GroupId[] = ["slavic", "norse", "japanese", "arabic"];
+const same = (amount: number) => perGroup(Object.fromEntries(four.map((id) => [id, amount])));
+const quarters = perGroup(same(0.25));
 
-describe("moveSlider", () => {
-  it("rescales the others in proportion", () => {
-    const start = perGroup({ slavic: 40, norse: 30, japanese: 20, arabic: 10 });
+describe("toMix", () => {
+  it.each([1, 0.3, 0.01, 0])("shares equally when every slider is at %s", (amount) => {
+    const mix = toMix(same(amount), four);
 
-    expect(moveSlider(start, all, "slavic", 70)).toEqual(perGroup({ slavic: 70, norse: 15, japanese: 10, arabic: 5 }));
-  });
-
-  it("always adds up to 100 in whole numbers", () => {
-    let percents = toPercents({ slavic: 1, norse: 1, japanese: 1, arabic: 1 }, all);
-
-    for (let i = 0; i < 2000; i++) {
-      percents = moveSlider(percents, all, all[i % 4]!, (i * 37) % 101);
-      expect(sum(percents)).toBe(100);
-      expect(all.every((id) => Number.isInteger(percents[id]) && percents[id] >= 0)).toBe(true);
+    for (const id of four) {
+      expect(mix[id]).toBeCloseTo(quarters[id]);
     }
   });
 
-  it("shares the rest equally when the others are at 0", () => {
-    const start = perGroup({ slavic: 100, norse: 0, japanese: 0, arabic: 0 });
-
-    expect(moveSlider(start, all, "slavic", 40)).toEqual(perGroup({ slavic: 40, norse: 20, japanese: 20, arabic: 20 }));
+  it("gives each group its part of the total", () => {
+    expect(toMix({ slavic: 1, japanese: 0.25 }, ["slavic", "japanese"]))
+      .toEqual(perGroup({ slavic: 0.8, japanese: 0.2 }));
   });
 
-  it("leaves groups without data at 0 and limits the value", () => {
-    const start = toPercents({ slavic: 60, japanese: 40 }, two);
-
-    expect(moveSlider(start, two, "slavic", 25)).toEqual(perGroup({ slavic: 25, norse: 0, japanese: 75, arabic: 0 }));
-    expect(moveSlider(start, two, "slavic", 140).slavic).toBe(100);
-    expect(moveSlider(start, ["slavic"], "slavic", 10).slavic).toBe(100);
+  it("leaves out a group at 0 when another is above it", () => {
+    expect(toMix({ slavic: 0.2, japanese: 0 }, ["slavic", "japanese"])).toEqual(perGroup({ slavic: 1 }));
   });
-});
 
-it("toPercents repairs weights that don't add up", () => {
-  expect(toPercents({ slavic: 30, norse: 50, japanese: 30 }, two))
-    .toMatchObject({ slavic: 50, norse: 0, japanese: 50 });
+  it("gives a single group everything, wherever its slider is", () => {
+    for (const amount of [0, 0.07, 0.5, 1]) {
+      expect(toMix({ latin: amount }, ["latin"])).toEqual(perGroup({ latin: 1 }));
+    }
+  });
 
-  expect(toPercents({ slavic: Number.NaN, japanese: -5 }, two))
-    .toMatchObject({ slavic: 50, japanese: 50 });
-});
+  it("ignores groups that aren't in the mix", () => {
+    expect(toMix({ slavic: 0.5, norse: 1 }, ["slavic"])).toEqual(perGroup({ slavic: 1 }));
+  });
 
-it("toMix gives shares from 0 to 1", () => {
-  expect(toMix(perGroup({ slavic: 60, norse: 0, japanese: 40, arabic: 0 })))
-    .toEqual(perGroup({ slavic: 0.6, norse: 0, japanese: 0.4, arabic: 0 }));
-});
+  it("adds up to 1", () => {
+    for (let i = 1; i <= 100; i++) {
+      const amounts = { slavic: i / 100, norse: 0.37, japanese: 0.91, arabic: (i % 7) / 10 };
+      const sum = Object.values(toMix(amounts, four)).reduce((a, b) => a + b, 0);
 
-it("addGroup gives the new group an equal share and keeps the proportions of the others", () => {
-  const start = toPercents({ slavic: 60, japanese: 40 }, two);
-
-  expect(addGroup(start, two, "latin")).toEqual(perGroup({ slavic: 40, japanese: 27, latin: 33 }));
+      expect(sum).toBeCloseTo(1, 10);
+    }
+  });
 });

@@ -257,6 +257,24 @@ header legend {
   border-left: var(--border);
 }
 
+/* Four options are too wide for one row, so they go in two. */
+.options:has(> :nth-child(4)) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.options:has(> :nth-child(4)) > :nth-child(3) {
+  border-left: 0;
+}
+
+.options:has(> :nth-child(4)) > :nth-child(n + 3) {
+  border-top: var(--border);
+}
+
+.options:has(> :nth-child(4)) span {
+  text-transform: none;
+}
+
 .options input {
   position: absolute;
   inset: 0;

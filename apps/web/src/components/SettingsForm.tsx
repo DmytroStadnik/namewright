@@ -1,15 +1,15 @@
-import { LENGTHS, NAME_TYPES, SOUNDS, type Controls } from "../storage/controls";
+import {
+  LENGTHS,
+  NAME_TYPES,
+  REALISM_STAGES,
+  realismStage,
+  SOUNDS,
+  TYPE_LABELS,
+  type Controls,
+} from "../storage/controls";
 import { Choice } from "./Choice";
 import { MixFields } from "./MixFields";
 import { Slider } from "./Slider";
-
-function realismLabel(realism: number): string {
-  if (realism <= 33) {
-    return "strange";
-  }
-
-  return realism <= 66 ? "believable" : "close to real";
-}
 
 export function SettingsForm(props: {
   controls: Controls;
@@ -17,7 +17,8 @@ export function SettingsForm(props: {
   onGenerate: () => void;
 }) {
   const { controls, onChange, onGenerate } = props;
-  const { groups, percents, type, length, sound, realism } = controls;
+  const { groups, amounts, type, length, sound, realism } = controls;
+  const stage = realismStage(realism);
 
   return (
     <form
@@ -29,10 +30,11 @@ export function SettingsForm(props: {
     >
       <h2 className="title">Settings</h2>
       <div className="fields">
-        <MixFields groups={groups} percents={percents} onChange={onChange} />
+        <MixFields groups={groups} amounts={amounts} onChange={onChange} />
         <Choice
           label="Type"
           options={NAME_TYPES}
+          labels={TYPE_LABELS}
           value={type}
           onChange={(value) => onChange({ type: value })}
         />
@@ -51,9 +53,11 @@ export function SettingsForm(props: {
         />
         <Slider
           label="Realism"
-          value={realism}
-          text={realismLabel(realism)}
-          onChange={(value) => onChange({ realism: value })}
+          value={stage}
+          max={REALISM_STAGES.length - 1}
+          step={1}
+          text={REALISM_STAGES[stage]!.label}
+          onChange={(value) => onChange({ realism: REALISM_STAGES[value]!.realism })}
         />
         <button type="submit" className="primary">
           Generate names
