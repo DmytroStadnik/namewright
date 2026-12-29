@@ -13,9 +13,9 @@ import japanese from "../generated/japanese.json";
 import latin from "../generated/latin.json";
 import norse from "../generated/norse.json";
 import slavic from "../generated/slavic.json";
-import { affixes } from "./affixes";
-import type { GroupData } from "./group";
-import { groupRules } from "./rules";
+import { affixes } from "./language/affixes";
+import type { GroupData } from "./parts/group";
+import { groupRules } from "./language/rules";
 
 /** Combines the group files: a part that several groups have becomes one part. */
 export function mergeGroups(all: GroupData[]): Dataset {

@@ -1,11 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createRng, type Position } from "@namegen/core";
-import { buildGroup, holdBack } from "./group";
-import { loadNames } from "./load";
-import { splitName } from "./split";
+import { buildGroup, holdBack } from "../parts/group";
+import { loadNames } from "../sources/load";
+import { splitName } from "../parts/split";
 
-const OUT = fileURLToPath(new URL("../generated", import.meta.url));
+const OUT = fileURLToPath(new URL("../../generated", import.meta.url));
 
 /** One line per part or triple keeps the diffs readable. */
 function toJson(value: unknown): string {

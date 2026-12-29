@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { pairsOf, pickGroups, TARGETS } from "./compare";
 import { evaluate } from "./evaluate";
 import { heldBack } from "./heldBack";
-import { dataset } from "./index";
+import { dataset } from "../index";
 
 it("averages the results and lists the worst names first", () => {
   const mixes: Record<string, number> = { a: 0.9, b: 0.3, c: 0.6 };

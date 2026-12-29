@@ -1,6 +1,6 @@
 import { perGroup, generateNames, repairName, type RepairOptions, type Settings } from "@namegen/core";
 import { describe, expect, it } from "vitest";
-import { dataset } from "./index";
+import { dataset } from "../index";
 
 const { japanese, slavic } = dataset.groups;
 const repair = (name: string, options: Partial<RepairOptions> = {}) =>

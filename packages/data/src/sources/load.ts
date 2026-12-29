@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createRng, DATA_CONFIG, GROUP_IDS, type GroupId } from "@namegen/core";
 import { convertName } from "./convert";
-import { shuffle, type BuildOptions } from "./group";
+import { shuffle, type BuildOptions } from "../parts/group";
 import { findJmnedict, readJmnedict } from "./jmnedict";
 import {
   addName,
@@ -13,9 +13,9 @@ import {
   type Kind,
   type NameList,
   type RawName,
-} from "./sources";
+} from "./nameList";
 
-const RAW = fileURLToPath(new URL("../raw", import.meta.url));
+const RAW = fileURLToPath(new URL("../../raw", import.meta.url));
 
 export type LoadedGroup = {
   id: GroupId;

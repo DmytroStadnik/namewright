@@ -1,9 +1,9 @@
 import { CALIBRATION_CONFIG, createRng, createScorer, GROUP_IDS, SCORE_CONFIG, type Dataset, type GroupId } from "@namegen/core";
-import { pairsOf, pickGroups } from "./compare";
-import { evaluate, percent } from "./evaluate";
-import { buildGroup, holdBack, shuffle } from "./group";
-import { loadNames } from "./load";
-import { groupRules } from "./rules";
+import { pairsOf, pickGroups } from "../scoring/compare";
+import { evaluate, percent } from "../scoring/evaluate";
+import { buildGroup, holdBack, shuffle } from "../parts/group";
+import { loadNames } from "../sources/load";
+import { groupRules } from "../language/rules";
 
 /** Compares scoring settings by cross-validation. The held-back names are never used. */
 const { folds, seed, sample, sharpnessSteps, neighbourSteps, minShare } = CALIBRATION_CONFIG;

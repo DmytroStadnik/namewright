@@ -1,7 +1,7 @@
 import { createReadStream, existsSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { createGunzip } from "node:zlib";
-import type { Kind, RawName } from "./sources";
+import type { Kind, RawName } from "./nameList";
 
 const KINDS: Record<string, Kind> = {
   given: "given",

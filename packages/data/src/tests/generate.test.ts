@@ -1,6 +1,6 @@
 import { perGroup, driftBetween, generateNames, GROUP_IDS, realismLevel, type Mix, type Settings } from "@namegen/core";
 import { describe, expect, it } from "vitest";
-import { dataset } from "./index";
+import { dataset } from "../index";
 
 const mixOf = (slavic: number): Mix => perGroup({ slavic, japanese: 1 - slavic });
 

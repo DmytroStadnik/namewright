@@ -9,7 +9,7 @@ import {
   type NameType,
   type Sound,
 } from "@namegen/core";
-import { dataset } from "./index";
+import { dataset } from "../index";
 
 const HELP = `pnpm names --slavic 60 --japanese 40 [options]
   Groups: ${GROUP_IDS.join(", ")}

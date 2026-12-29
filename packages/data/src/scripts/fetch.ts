@@ -2,11 +2,11 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /**
- * Downloads extra names into ../raw. Run by hand with `pnpm data:fetch`, or name the groups to
+ * Downloads extra names into ../../raw. Run by hand with `pnpm data:fetch`, or name the groups to
  * fetch, as in `pnpm data:fetch latin greek`. The sources change over time, so the saved files
  * are what the build uses.
  */
-const RAW = fileURLToPath(new URL("../raw", import.meta.url));
+const RAW = fileURLToPath(new URL("../../raw", import.meta.url));
 const HEADERS = { "User-Agent": "name-list-fetch/1.0" };
 
 const KINDS: Record<string, { kind: string; gender: string }> = {

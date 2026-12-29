@@ -1,8 +1,8 @@
 import { createScorer, GROUP_IDS } from "@namegen/core";
-import { pairsOf, pickGroups, TARGETS } from "./compare";
-import { evaluate, percent } from "./evaluate";
-import { heldBack } from "./heldBack";
-import { dataset } from "./index";
+import { pairsOf, pickGroups, TARGETS } from "../scoring/compare";
+import { evaluate, percent } from "../scoring/evaluate";
+import { heldBack } from "../scoring/heldBack";
+import { dataset } from "../index";
 
 const verdict = (value: number, target: number) => (value >= target ? "ok" : "MISSED");
 

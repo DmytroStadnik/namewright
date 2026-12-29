@@ -1,5 +1,5 @@
 import { createRng, DATA_CONFIG, lettersInTriples, type GroupId, type Position, type Rng } from "@namegen/core";
-import type { Kind, NameList } from "./sources";
+import type { Kind, NameList } from "../sources/nameList";
 import { splitName } from "./split";
 
 export type GroupPart = {
@@ -8,7 +8,7 @@ export type GroupPart = {
   weights: Partial<Record<Position, number>>;
 };
 
-/** Contents of one file in ../generated. */
+/** Contents of one file in ../../generated. */
 export type GroupData = {
   id: GroupId;
   parts: GroupPart[];
