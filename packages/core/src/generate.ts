@@ -39,17 +39,25 @@ export function capitalize(text: string): string {
 function joinBody(slots: (Slot | undefined)[]): { body: string; owners: number[] } {
   let body = "";
   let owners: number[] = [];
+
   slots.forEach((slot, index) => {
-    if (!slot || slot.role === "prefix") return;
+    if (!slot || slot.role === "prefix") {
+      return;
+    }
+
     const { text, role } = slot;
+
     if (role === "ending" && body.length > 1 && VOWEL.test(text.charAt(0)) && VOWEL.test(body.slice(-1))) {
       body = body.slice(0, -1);
       owners = owners.slice(0, -1);
     }
+
     const added = body.slice(-1) === text.charAt(0) ? text.slice(1) : text;
+
     body += added;
     owners = [...owners, ...Array.from(added, () => index)];
   });
+
   return { body, owners };
 }
 
@@ -62,6 +70,7 @@ export function preparePools(dataset: Dataset, mix: Mix): PartPools {
     dataset.parts
       .map((part) => ({ text: part.text, weight: mixWeight(part.weights[position], mix) }))
       .filter((part) => part.weight > 0);
+
   return { start: pool("start"), mid: pool("mid"), end: pool("end") };
 }
 
@@ -82,27 +91,49 @@ function fixedSlots(dataset: Dataset, settings: Settings, rng: Rng): (Slot | und
       dataset.affixes.some(
         (a) => a.slot === slot && a.text === text && a.types.includes(settings.type),
       );
-    if (index === 0 && isAffix("prefix")) return "prefix";
-    if (index === count - 1 && isAffix("ending")) return "ending";
+
+    if (index === 0 && isAffix("prefix")) {
+      return "prefix";
+    }
+
+    if (index === count - 1 && isAffix("ending")) {
+      return "ending";
+    }
+
     return "part";
   };
+
   for (const { index, text } of settings.locked) {
-    if (index >= 0 && index < count) slots[index] = { text, role: roleOf(text, index) };
+    if (index >= 0 && index < count) {
+      slots[index] = { text, role: roleOf(text, index) };
+    }
   }
 
   // Always drawn, so locking a part doesn't shift the rest of the sequence.
   const wanted = rng() < affixChance(settings);
-  if (!wanted || slots.some((slot) => slot && slot.role !== "part")) return slots;
+
+  if (!wanted || slots.some((slot) => slot && slot.role !== "part")) {
+    return slots;
+  }
+
   const slotIndex = (affix: Affix) => (affix.slot === "prefix" ? 0 : count - 1);
   const free = affixesFor(dataset, settings).filter((affix) => !slots[slotIndex(affix)]);
   const affix = pickWeighted(free, (a) => mixWeight(a.weights, settings.mix), rng);
-  if (affix) slots[slotIndex(affix)] = { text: affix.text, role: affix.slot };
+
+  if (affix) {
+    slots[slotIndex(affix)] = { text: affix.text, role: affix.slot };
+  }
+
   return slots;
 }
 
 function fits(slots: (Slot | undefined)[], index: number): boolean {
   const text = slots[index]!.text;
-  if (slots[index - 1]?.text === text || slots[index + 1]?.text === text) return false;
+
+  if (slots[index - 1]?.text === text || slots[index + 1]?.text === text) {
+    return false;
+  }
+
   return !VOWEL_RUN.test(joinBody(slots.slice(0, index + 2)).body);
 }
 
@@ -115,19 +146,35 @@ export function buildCandidate(
 ): BuiltName {
   const slots = fixedSlots(dataset, settings, rng);
   const first = slots[0]?.role === "prefix" ? 1 : 0;
+
   for (let i = first; i < slots.length; i++) {
-    if (slots[i]) continue;
+    if (slots[i]) {
+      continue;
+    }
+
     const position: Position = i === first ? "start" : i === slots.length - 1 ? "end" : "mid";
+
     for (let tries = 0; tries < GENERATE_CONFIG.joinTries; tries++) {
       const part = pickWeighted(pools[position], (p) => p.weight, rng);
-      if (!part) throw new Error("No name parts for this mix");
+
+      if (!part) {
+        throw new Error("No name parts for this mix");
+      }
+
       const changed = rng() < transformChance(settings);
+
       slots[i] = { text: changed ? transformPart(part.text, rng) : part.text, role: "part" };
-      if (fits(slots, i)) break;
+
+      if (fits(slots, i)) {
+        break;
+      }
     }
   }
+
   const all = slots as Slot[];
   const prefix = all[0]!.role === "prefix" ? all[0]!.text : "";
   const { body, owners } = joinBody(all);
-  return { text: prefix + capitalize(body), parts: all.map((slot) => slot.text), prefix, body, owners };
+  const parts = all.map((slot) => slot.text);
+
+  return { text: prefix + capitalize(body), parts, prefix, body, owners };
 }

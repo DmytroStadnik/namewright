@@ -25,19 +25,24 @@ type Edit = { from: number; to: number; insert: string };
 function findEdits(text: string, rule: Rule): Edit[] {
   return [...text.matchAll(new RegExp(rule.pattern, "g"))].flatMap((match) => {
     const at = new RegExp(rule.pattern, "y");
+
     at.lastIndex = match.index;
+
     const result = text.replace(at, rule.fix);
     let from = match.index;
     let to = match.index + match[0].length;
     let insert = result.slice(from, result.length - (text.length - to));
+
     while (from < to && insert !== "" && text[from] === insert[0]) {
       from++;
       insert = insert.slice(1);
     }
+
     while (from < to && insert !== "" && text[to - 1] === insert.at(-1)) {
       to--;
       insert = insert.slice(0, -1);
     }
+
     return from === to && insert === "" ? [] : [{ from, to, insert }];
   });
 }
@@ -46,8 +51,10 @@ function findEdits(text: string, rule: Rule): Edit[] {
 function touchesLocked({ from, to }: Edit, owners: number[], locked: ReadonlySet<number>): boolean {
   if (from === to) {
     const before = owners[from - 1];
+
     return before !== undefined && before === owners[from] && locked.has(before);
   }
+
   return owners.slice(from, to).some((owner) => locked.has(owner));
 }
 
@@ -55,14 +62,24 @@ export function breaksRules(text: string, group: Group): boolean {
   if (group.rules.some((rule) => rule.severity === "hard" && findEdits(text, rule).length > 0)) {
     return true;
   }
+
   let run = 0;
+
   for (const unit of toUnits(text)) {
     // A y, or a j after a consonant as in "bjorn", glides into the vowel and doesn't count.
-    if (unit === "y" || (unit === "j" && run > 0)) continue;
+    if (unit === "y" || (unit === "j" && run > 0)) {
+      continue;
+    }
+
     run = /[aeiou]/.test(unit) ? 0 : run + 1;
-    if (run > group.maxCluster) return true;
+
+    if (run > group.maxCluster) {
+      return true;
+    }
   }
+
   const last = toUnits(text).at(-1) ?? "";
+
   return group.allowedFinals !== "any" && !/[aeiouy]/.test(last) && !group.allowedFinals.includes(last);
 }
 
@@ -79,13 +96,19 @@ export function repairName(name: string, group: Group, options: RepairOptions): 
     while (edits < maxEdits) {
       const found = rules.flatMap((rule) => findEdits(text, rule));
       const edit = found.find((e) => !touchesLocked(e, owners, locked)) ?? found[0];
-      if (!edit) break;
+
+      if (!edit) {
+        break;
+      }
+
       const { from, to, insert } = edit;
       const owner = owners[from === to ? from - 1 : from] ?? owners[from] ?? -1;
+
       text = text.slice(0, from) + insert + text.slice(to);
       owners = [...owners.slice(0, from), ...Array.from(insert, () => owner), ...owners.slice(to)];
       edits++;
     }
   }
+
   return { text, edits, owners, broken: breaksRules(text, group) };
 }

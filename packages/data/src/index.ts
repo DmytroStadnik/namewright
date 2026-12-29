@@ -13,27 +13,31 @@ import japanese from "../generated/japanese.json";
 import latin from "../generated/latin.json";
 import norse from "../generated/norse.json";
 import slavic from "../generated/slavic.json";
-import { affixes } from "./affixes";
-import type { GroupData } from "./group";
-import { groupRules } from "./rules";
+import { affixes } from "./language/affixes";
+import type { GroupData } from "./parts/group";
+import { groupRules } from "./language/rules";
 
 /** Combines the group files: a part that several groups have becomes one part. */
 export function mergeGroups(all: GroupData[]): Dataset {
   const parts = new Map<string, Part>();
   const groups: Partial<Record<GroupId, Group>> = {};
+
   for (const { id, parts: groupParts, triples } of all) {
     groups[id] = { id, triples, ...groupRules[id] };
+
     for (const { text, weights } of groupParts) {
       const part = parts.get(text) ?? {
         text,
         weights: { start: perGroup(), mid: perGroup(), end: perGroup() },
       };
+
       part.weights.start[id] = weights.start ?? 0;
       part.weights.mid[id] = weights.mid ?? 0;
       part.weights.end[id] = weights.end ?? 0;
       parts.set(text, part);
     }
   }
+
   return { parts: [...parts.values()], affixes, groups };
 }
 

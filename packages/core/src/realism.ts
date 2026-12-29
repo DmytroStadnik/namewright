@@ -5,6 +5,7 @@ export type RealismLevel = (typeof REALISM_CONFIG.levels)[number];
 
 export function realismLevel(realism: number): RealismLevel {
   const { levels } = REALISM_CONFIG;
+
   // Whole numbers only, so nothing falls between two levels.
   return levels.find((level) => Math.round(realism) <= level.upTo) ?? levels[2];
 }
@@ -18,8 +19,12 @@ export function transformChance({ realism }: Settings): number {
 }
 
 export function affixChance({ type, sound, realism }: Settings): number {
-  if (type === "word") return 0;
+  if (type === "word") {
+    return 0;
+  }
+
   const chance = between(REALISM_CONFIG.affixChance, realism);
   const neutral = type === "character" && sound === "neutral";
+
   return neutral ? chance * REALISM_CONFIG.neutralAffixFactor : chance;
 }

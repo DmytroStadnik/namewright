@@ -14,7 +14,7 @@ export const DATA_CONFIG = {
   maxPartLength: 4,
   /** Longest JMnedict name kept, counted after spelling conversion. */
   maxJmnedictLength: 10,
-  /** Most surnames taken from the downloaded lists of a group, so they don't crowd out the given names. */
+  /** Most surnames taken from a group's downloads, so they don't crowd out the given names. */
   maxExtraSurnames: 3000,
 } as const;
 

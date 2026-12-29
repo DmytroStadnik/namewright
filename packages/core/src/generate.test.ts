@@ -7,6 +7,7 @@ const none = perGroup();
 
 function part(text: string, group: GroupId, positions: Position[] = ["start", "mid", "end"]): Part {
   const at = (p: Position) => ({ ...none, [group]: positions.includes(p) ? 1 : 0 });
+
   return { text, weights: { start: at("start"), mid: at("mid"), end: at("end") } };
 }
 
@@ -47,10 +48,15 @@ function build(changes: Partial<Settings> = {}, data = dataset): BuiltName[] {
   const settings = { ...base, ...changes };
   const rng = createRng(settings.seed);
   const found = new Map<string, BuiltName>();
+
   for (let tries = 0; tries < settings.count * 20 && found.size < settings.count; tries++) {
     const name = buildCandidate(data, settings, rng);
-    if (!found.has(name.text)) found.set(name.text, name);
+
+    if (!found.has(name.text)) {
+      found.set(name.text, name);
+    }
   }
+
   return [...found.values()];
 }
 
@@ -72,12 +78,14 @@ describe("buildCandidate", () => {
 
   it("uses only parts of the chosen groups", () => {
     const parts = build({ mix: { ...none, japanese: 1 }, type: "word" }).flatMap((c) => c.parts);
+
     expect(new Set(parts)).toEqual(new Set(["ka", "to", "shi", "mu", "ne"]));
   });
 
   it("blends the groups inside names", () => {
     const slavic = new Set(["mir", "bog", "lad", "vol", "zor"]);
     const parts = build({ type: "word", length: "long", count: 300 }).flatMap((c) => c.parts);
+
     expect(parts.filter((p) => slavic.has(p)).length / parts.length).toBeCloseTo(0.6, 1);
   });
 
@@ -86,6 +94,7 @@ describe("buildCandidate", () => {
       ...dataset,
       parts: [part("ka", "slavic", ["start"]), part("ro", "slavic", ["mid"]), part("vich", "slavic", ["end"])],
     };
+
     expect(build({ type: "word" }, data).map((c) => c.text)).toEqual(["Karovich"]);
   });
 
@@ -100,10 +109,13 @@ describe("endings and prefixes", () => {
 
   it("match the sound, and are sometimes left out", () => {
     const masculine = endingsOf({ sound: "masculine", realism: 50 });
+
     expect(masculine).toContain("slav");
     expect(masculine).not.toContain("mila");
     expect(masculine.some((e) => e !== "slav")).toBe(true);
+
     const neutral = endingsOf({ sound: "neutral" });
+
     expect(neutral).toEqual(expect.arrayContaining(["slav", "mila"]));
   });
 
@@ -114,8 +126,11 @@ describe("endings and prefixes", () => {
   it("keep a prefix as a separate word", () => {
     const mix = { ...none, arabic: 1 };
     const places = build({ mix, type: "place", length: "short", count: 4 }).map((c) => c.text);
+
     expect(places.some((t) => /^Dar [A-Z][a-z]+$/.test(t))).toBe(true);
+
     const clans = build({ mix, type: "clan", length: "short", count: 4 }).map((c) => c.text);
+
     expect(clans.some((t) => /^al-[A-Z][a-z]+$/.test(t))).toBe(true);
   });
 });
@@ -138,6 +153,7 @@ describe("joining", () => {
     const bad = names.filter(
       ({ text, parts }) => /[aeiou]{3}/i.test(text) || parts.some((p, i) => p === parts[i + 1]),
     );
+
     // Only names that fail all 5 tries keep a bad join.
     expect(bad.length).toBeLessThanOrEqual(1);
   });
@@ -146,15 +162,19 @@ describe("joining", () => {
 describe("locked parts", () => {
   it("stay in place while the rest changes", () => {
     const names = build({ locked: [{ index: 1, text: "zor" }] });
+
     expect(names.every((c) => c.parts[1] === "zor")).toBe(true);
     expect(new Set(names.map((c) => c.parts[0])).size).toBeGreaterThan(1);
   });
 
   it("can be an ending or a prefix", () => {
     const clans = build({ type: "clan", locked: [{ index: 2, text: "enko" }], count: 10 });
+
     expect(clans.every((c) => c.parts[2] === "enko")).toBe(true);
+
     const mix = { ...none, arabic: 1 };
     const places = build({ mix, type: "place", locked: [{ index: 0, text: "Dar " }], count: 5 });
+
     expect(places.every((c) => /^Dar [A-Z][a-z]+$/.test(c.text))).toBe(true);
   });
 
@@ -170,6 +190,7 @@ describe("realism", () => {
       build({ realism, type: "clan", locked: [{ index: 0, text: "zor" }], count: 100 }).flatMap(
         (c) => c.parts.filter((p) => !known.has(p)),
       ).length;
+
     expect(changed(100)).toBe(0);
     expect(changed(50)).toBeGreaterThan(0);
     expect(changed(0)).toBeGreaterThan(changed(50));
@@ -181,11 +202,13 @@ describe("realism", () => {
       build({ realism, sound: "masculine", mix: { ...none, slavic: 1 }, count: 60 }).filter(
         (c) => c.parts[2] === "slav",
       ).length;
+
     expect(endings(90)).toBeGreaterThan(endings(10));
   });
 });
 
 it("remembers which part each letter came from", () => {
   const [name] = build({ locked: ["mir", "ra", "to"].map((text, index) => ({ index, text })), count: 1 });
+
   expect(name).toMatchObject({ body: "mirato", owners: [0, 0, 0, 1, 2, 2] });
 });

@@ -11,20 +11,35 @@ type Ranked = GeneratedName & { rank: number };
 /** True if one added, removed or changed letter at most separates the two. */
 export function isNearDuplicate(a: string, b: string): boolean {
   const [short, long] = a.length <= b.length ? [a, b] : [b, a];
-  if (long.length - short.length > 1) return false;
+
+  if (long.length - short.length > 1) {
+    return false;
+  }
+
   let start = 0;
-  while (start < short.length && short[start] === long[start]) start++;
+
+  while (start < short.length && short[start] === long[start]) {
+    start++;
+  }
+
   const skip = long.length === short.length ? 1 : 0;
+
   return short.slice(start + skip) === long.slice(start + 1);
 }
 
 function toSegments(prefix: string, body: string, owners: number[]): Segment[] {
   const segments: Segment[] = prefix ? [{ text: prefix, part: 0 }] : [];
+
   Array.from(body).forEach((letter, i) => {
     const last = segments.at(-1);
-    if (i > 0 && last?.part === owners[i]) last!.text += letter;
-    else segments.push({ text: letter, part: owners[i]! });
+
+    if (i > 0 && last?.part === owners[i]) {
+      last!.text += letter;
+    } else {
+      segments.push({ text: letter, part: owners[i]! });
+    }
   });
+
   return segments;
 }
 
@@ -54,7 +69,10 @@ function tryName(
       })
     : { text: body, edits: 0, owners, broken: false };
   const { edits, broken } = repaired;
-  if (broken && !level.keepBroken) return undefined;
+
+  if (broken && !level.keepBroken) {
+    return undefined;
+  }
 
   const finished = capitalize(repaired.text);
   const full = prefix + finished;
@@ -64,9 +82,14 @@ function tryName(
   const { maxDrift, driftWeight } = single
     ? REALISM_CONFIG.singleGroup
     : { maxDrift: level.maxDrift, driftWeight: 1 };
-  if (drift > maxDrift) return undefined;
+
+  if (drift > maxDrift) {
+    return undefined;
+  }
+
   const rank = driftWeight * drift - level.familiarity * scorer.familiarity(full, settings.mix);
   const segments = toSegments(prefix, finished, repaired.owners);
+
   return { text: full, parts, segments, measuredMix, drift, edits, rank };
 }
 
@@ -82,7 +105,11 @@ function repeatsOf({ text, parts }: Ranked, limits: Limits): [string, number][] 
     [`ending ${parts.at(-1)}`, limits.ending],
     [`letters ${text.slice(-2).toLowerCase()}`, limits.letters],
   ];
-  if (/[ -]$/.test(first)) repeats.push(["prefixed", limits.prefixed], [`prefix ${first}`, limits.prefix]);
+
+  if (/[ -]$/.test(first)) {
+    repeats.push(["prefixed", limits.prefixed], [`prefix ${first}`, limits.prefix]);
+  }
+
   return repeats;
 }
 
@@ -95,15 +122,31 @@ function pickBest(
 ): Ranked[] {
   const best: Ranked[] = [];
   const uses = new Map<string, number>();
+
   for (const name of pool) {
-    if (best.length === count) break;
+    if (best.length === count) {
+      break;
+    }
+
     const repeats = repeatsOf(name, limits);
-    if (repeats.some(([what, most]) => (uses.get(what) ?? 0) >= most)) continue;
+
+    if (repeats.some(([what, most]) => (uses.get(what) ?? 0) >= most)) {
+      continue;
+    }
+
     const text = name.text.toLowerCase();
-    if (best.some((other) => isDuplicate(other.text.toLowerCase(), text))) continue;
+
+    if (best.some((other) => isDuplicate(other.text.toLowerCase(), text))) {
+      continue;
+    }
+
     best.push(name);
-    for (const [what] of repeats) uses.set(what, (uses.get(what) ?? 0) + 1);
+
+    for (const [what] of repeats) {
+      uses.set(what, (uses.get(what) ?? 0) + 1);
+    }
   }
+
   return best;
 }
 
@@ -118,10 +161,19 @@ export function scorerFor({ groups }: Dataset, mix: Mix): Scorer {
     createScorer(Object.fromEntries(chosen.map((id) => [id, groups[id]])));
   const chosen = ids.filter((id) => mix[id] > 0);
   const [only] = chosen;
-  if (!only) return createScorer(groups);
+
+  if (!only) {
+    return createScorer(groups);
+  }
+
   const alone = pick(chosen);
-  if (chosen.length > 1 || ids.length === 1) return alone;
+
+  if (chosen.length > 1 || ids.length === 1) {
+    return alone;
+  }
+
   const pairs = ids.filter((id) => id !== only).map((rival) => pick([only, rival]));
+
   return {
     measure: (name) =>
       pairs
@@ -166,19 +218,29 @@ export function generateNames(dataset: Dataset, settings: Settings): GeneratedNa
 
   const pool: Ranked[] = [];
   let best: Ranked[] = [];
+
   for (let batch = 0; batch < maxBatches && best.length < count; batch++) {
     for (let i = 0; i < batchSize; i++) {
       const name = tryName(dataset, settings, scorer, rng, pools);
-      if (name) pool.push(name);
+
+      if (name) {
+        pool.push(name);
+      }
     }
+
     pool.sort((a, b) => a.rank - b.rank || (a.text < b.text ? -1 : 1));
     best = pickBest(pool, count, limits);
   }
+
   // Repetition is better than a short list.
-  if (best.length < count) best = pickBest(pool, count, noLimits);
+  if (best.length < count) {
+    best = pickBest(pool, count, noLimits);
+  }
+
   // With locked parts, similar names are often all there is.
   if (best.length < count && locked.length > 0) {
     best = pickBest(pool, count, noLimits, (a, b) => a === b);
   }
+
   return best.map(({ rank: _, ...name }) => name);
 }
