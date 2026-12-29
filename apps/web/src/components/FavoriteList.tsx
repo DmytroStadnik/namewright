@@ -7,6 +7,7 @@ export function FavoriteList(props: {
   onRemove: (text: string) => void;
 }) {
   const { favorites, onCopy, onCopyAll, onRemove } = props;
+
   return (
     <>
       <div className="bar">

@@ -11,6 +11,7 @@ export function NameList(props: {
   onStar: (text: string) => void;
 }) {
   const { names, locked, isFavorite, onLock, onCopy, onStar } = props;
+
   return (
     <>
       <div className="bar">

@@ -27,10 +27,13 @@ const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 export function shuffle<T>(items: readonly T[], rng: Rng): T[] {
   const order = [...items];
+
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
+
     [order[i], order[j]] = [order[j]!, order[i]!];
   }
+
   return order;
 }
 
@@ -41,26 +44,38 @@ export function holdBack(names: NameList): { used: NameList; heldBack: string[] 
   const order = shuffle([...names.keys()].sort(byText), rng);
   const heldBack = order.slice(0, Math.round(order.length * DATA_CONFIG.holdoutShare)).sort(byText);
   const skip = new Set(heldBack);
+
   return { used: new Map([...names].filter(([name]) => !skip.has(name))), heldBack };
 }
 
 /** Weights average 1. With `balanceKinds`, each kind of name gets the same total. */
 function nameWeights(names: NameList, balanceKinds: boolean): Map<string, number> {
-  if (!balanceKinds) return new Map([...names.keys()].map((name) => [name, 1]));
-  const sizes = new Map<Kind, number>();
-  for (const kinds of names.values()) {
-    for (const kind of kinds) sizes.set(kind, (sizes.get(kind) ?? 0) + 1);
+  if (!balanceKinds) {
+    return new Map([...names.keys()].map((name) => [name, 1]));
   }
+
+  const sizes = new Map<Kind, number>();
+
+  for (const kinds of names.values()) {
+    for (const kind of kinds) {
+      sizes.set(kind, (sizes.get(kind) ?? 0) + 1);
+    }
+  }
+
   return new Map(
     [...names].map(([name, kinds]) => {
       const share = [...kinds].reduce((sum, kind) => sum + 1 / sizes.get(kind)!, 0);
+
       return [name, (share * names.size) / sizes.size];
     }),
   );
 }
 
 function positionsOf(index: number, count: number): Position[] {
-  if (count === 1) return ["start", "end"];
+  if (count === 1) {
+    return ["start", "end"];
+  }
+
   return [index === 0 ? "start" : index === count - 1 ? "end" : "mid"];
 }
 
@@ -75,22 +90,31 @@ export function buildGroup(
 
   for (const name of [...names.keys()].sort(byText)) {
     const weight = weights.get(name)!;
+
     for (const triple of lettersInTriples(name)) {
       triples.set(triple, (triples.get(triple) ?? 0) + weight);
     }
+
     const parts = splitName(name, id);
+
     parts.forEach((text, i) => {
       const { minPartLength, maxPartLength } = DATA_CONFIG;
-      if (text.length < minPartLength || text.length > maxPartLength) return;
+
+      if (text.length < minPartLength || text.length > maxPartLength) {
+        return;
+      }
+
       const entry = seen.get(text) ?? {
         start: { count: 0, weight: 0 },
         mid: { count: 0, weight: 0 },
         end: { count: 0, weight: 0 },
       };
+
       for (const position of positionsOf(i, parts.length)) {
         entry[position].count++;
         entry[position].weight += weight;
       }
+
       seen.set(text, entry);
     });
   }
@@ -104,7 +128,13 @@ export function buildGroup(
       ),
     }))
     .filter((part) => part.uses.length > 0);
-  for (const { uses } of kept) for (const use of uses) totals[use.position] += use.weight;
+
+  for (const { uses } of kept) {
+    for (const use of uses) {
+      totals[use.position] += use.weight;
+    }
+  }
+
   const sum = (part: (typeof kept)[number]) => part.uses.reduce((n, use) => n + use.weight, 0);
 
   return {

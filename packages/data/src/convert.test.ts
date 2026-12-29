@@ -22,6 +22,7 @@ describe("convertName", () => {
       ["Marcin", "marcin"],
     ]);
   });
+
   describe("Czech and Slovak", () => {
     check("slavic", ["CZ", "SK"], [
       ["Vojtěch", "voytekh"],
@@ -30,6 +31,7 @@ describe("convertName", () => {
       ["Matouš", "matoush"],
     ]);
   });
+
   describe("Ukrainian", () => {
     check("slavic", ["UA"], [
       ["Зеленський", "zelensky"],
@@ -43,6 +45,7 @@ describe("convertName", () => {
       ["Shevchenko", "shevchenko"],
     ]);
   });
+
   describe("Japanese keeps long vowels", () => {
     check("japanese", ["JP"], [
       ["Kenzō", "kenzou"],
@@ -51,6 +54,7 @@ describe("convertName", () => {
       ["En'ichi", "enichi"],
     ]);
   });
+
   describe("Norse", () => {
     check("norse", ["IS", "NO"], [
       ["Þór", "thor"],
@@ -59,12 +63,14 @@ describe("convertName", () => {
       ["Bjørn", "bjorn"],
       ["Einar", "einar"],
     ]);
+
     check("norse", [OLD_NORSE], [
       ["Einarr", "einar"],
       ["Sigurðr", "sigurd"],
       ["Ivar", "ivar"],
     ]);
   });
+
   describe("Icelandic", () => {
     check("norse", ["IS"], [
       ["Eymundur", "eymund"],
@@ -72,6 +78,7 @@ describe("convertName", () => {
       ["Gunnar", "gunnar"],
     ]);
   });
+
   describe("Arabic", () => {
     check("arabic", ["AR"], [
       ["Al-Asir", "asir"],
@@ -82,17 +89,20 @@ describe("convertName", () => {
       ["Alya", "alya"],
     ]);
   });
+
   describe("Anglo-Saxon and Gothic", () => {
     check("anglosaxon", ["ANG"], [
       ["Wulfþryþ", "wulfthryth"],
       ["Æþelræd", "aethelraed"],
       ["Cūðwine", "cuthwine"],
     ]);
+
     check("anglosaxon", ["GOT"], [
       ["𐍅𐌿𐌻𐍆𐌹𐌻𐌰", "wulfila"],
       ["𐌰𐌻𐌰𐍂𐌴𐌹𐌺𐍃", "alariks"],
     ]);
   });
+
   describe("Latin", () => {
     check("latin", ["LA"], [
       ["Volumnius", "volumnius"],
@@ -100,6 +110,7 @@ describe("convertName", () => {
       ["Cæcilia", "caecilia"],
     ]);
   });
+
   describe("Greek", () => {
     check("greek", ["GRC"], [
       ["Ἀγαμέμνων", "agamemnon"],
@@ -112,6 +123,7 @@ describe("convertName", () => {
       ["Λουκᾶς", "loukas"],
     ]);
   });
+
   describe("Irish", () => {
     check("celtic", ["GA"], [
       ["Niamh", "niav"],
@@ -120,6 +132,7 @@ describe("convertName", () => {
       ["McAllister", "macallister"],
     ]);
   });
+
   describe("Welsh", () => {
     check("celtic", ["CY"], [
       ["Gwladys", "guladys"],
@@ -127,24 +140,28 @@ describe("convertName", () => {
       ["Alawn", "alawn"],
     ]);
   });
+
   describe("Breton", () => {
     check("celtic", ["BR"], [
       ["Yec'hed", "yeched"],
       ["Koulmez", "koulmez"],
     ]);
   });
+
   describe("Finnish", () => {
     check("finnish", ["FI"], [
       ["Näätänen", "naatanen"],
       ["Väinö", "vaino"],
     ]);
   });
+
   describe("Spanish", () => {
     check("spanish", ["ES"], [
       ["Muñoz", "munyoz"],
       ["Crispín", "crispin"],
     ]);
   });
+
   describe("Basque", () => {
     check("basque", ["EU"], [
       ["Etxenike", "etxenike"],
@@ -154,6 +171,7 @@ describe("convertName", () => {
       ["Usanariça", "usanariza"],
     ]);
   });
+
   describe("Turkish", () => {
     check("turkish", ["TR"], [
       ["Erdoğan", "erdogan"],
@@ -164,6 +182,7 @@ describe("convertName", () => {
       ["İsmet", "ismet"],
     ]);
   });
+
   describe("Yoruba", () => {
     check("yoruba", ["YO"], [
       ["Ọṣuntokun", "oshuntokun"],
@@ -171,6 +190,7 @@ describe("convertName", () => {
       ["Os\u0329un", "oshun"],
     ]);
   });
+
   describe("General", () => {
     check("slavic", ["UA"], [
       ["Šima", "shima"],
@@ -180,6 +200,7 @@ describe("convertName", () => {
       ["Zoë-Ann'a", "zoeanna"],
     ]);
   });
+
   it("reads accents written as separate characters", () => {
     expect(convertName("Kovač".normalize("NFD"), "slavic", "SK")).toBe("kovach");
   });

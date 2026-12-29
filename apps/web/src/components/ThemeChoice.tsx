@@ -7,8 +7,11 @@ export function ThemeChoice({ store }: { store: Store | undefined }) {
   const [theme, setTheme] = useState(() => loadTheme(store));
 
   useLayoutEffect(() => {
-    if (theme === "auto") delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
+    if (theme === "auto") {
+      delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = theme;
+    }
   }, [theme]);
 
   return (

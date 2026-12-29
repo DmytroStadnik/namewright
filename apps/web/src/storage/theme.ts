@@ -10,6 +10,7 @@ const VERSION = 1;
 /** Anything missing or invalid follows the system. */
 export function loadTheme(store: Store | undefined): Theme {
   const saved = readRecord(store, KEY)?.theme;
+
   return THEMES.find((theme) => theme === saved) ?? "auto";
 }
 

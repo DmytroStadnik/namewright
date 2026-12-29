@@ -4,6 +4,9 @@ import reactHooks from "eslint-plugin-react-hooks";
 import { defineConfig, globalIgnores } from "eslint/config";
 import tseslint from "typescript-eslint";
 
+/** Statements that stand on their own, such as an if or a forEach over several lines. */
+const STEPS = ["block-like", "multiline-expression"];
+
 export default defineConfig(
   globalIgnores(["**/dist", "**/node_modules", "packages/data/generated"]),
   { linterOptions: { reportUnusedDisableDirectives: "error" } },
@@ -30,6 +33,16 @@ export default defineConfig(
         ignoreTemplateLiterals: true,
         ignoreRegExpLiterals: true,
       }],
+      // Braces always, with the body on its own line.
+      "curly": ["error", "all"],
+      "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: false }],
+      // Blank lines between steps: around blocks and declarations, and before a return.
+      // Declarations may stay together. Of the entries that match, the last one counts.
+      "@stylistic/padding-line-between-statements": ["error",
+        { blankLine: "always", prev: "*", next: [...STEPS, "const", "let", "return"] },
+        { blankLine: "always", prev: [...STEPS, "const", "let"], next: "*" },
+        { blankLine: "any", prev: ["const", "let"], next: ["const", "let"] },
+      ],
       "@stylistic/quotes": ["error", "double", {
         avoidEscape: true, allowTemplateLiterals: "always",
       }],

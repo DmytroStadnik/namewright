@@ -33,9 +33,11 @@ function oneOf<T extends string>(option: string, value: string, allowed: readonl
 
 function toNumber(option: string, value: string): number {
   const number = Number(value);
+
   if (value.trim() === "" || !Number.isInteger(number) || number < 0) {
     fail(`--${option} must be a whole number, 0 or more`);
   }
+
   return number;
 }
 
@@ -65,26 +67,35 @@ function readOptions() {
 }
 
 const options = readOptions();
+
 if (options.help) {
   console.log(HELP);
   process.exit(0);
 }
 
 const percent = Object.fromEntries(GROUP_IDS.map((id) => [id, toNumber(id, options[id])])) as Mix;
+
 if (GROUP_IDS.reduce((sum, id) => sum + percent[id], 0) !== 100) {
   fail("The group percentages must add up to 100");
 }
+
 for (const id of GROUP_IDS) {
-  if (percent[id] > 0 && !dataset.groups[id]) fail(`There is no data for ${id} yet`);
+  if (percent[id] > 0 && !dataset.groups[id]) {
+    fail(`There is no data for ${id} yet`);
+  }
 }
 
 const locked: LockedPart[] = options.lock.map((lock) => {
   const [, index, text] = /^(\d+):([A-Za-z]+[ -]?)$/.exec(lock) ?? fail(`Can't read --lock ${lock}`);
+
   return { index: Number(index), text: text! };
 });
 
 const realism = toNumber("realism", options.realism);
-if (realism > 100) fail("--realism must be 100 or less");
+
+if (realism > 100) {
+  fail("--realism must be 100 or less");
+}
 
 const names = generateNames(dataset, {
   mix: Object.fromEntries(GROUP_IDS.map((id) => [id, percent[id] / 100])) as Mix,
@@ -98,11 +109,14 @@ const names = generateNames(dataset, {
 });
 
 const groups = (Object.keys(dataset.groups) as GroupId[]).filter((id) => dataset.groups[id]);
+
 if (!options.plain) {
   console.log(`${"name".padEnd(18)} ${groups.map((id) => id.padStart(8)).join(" ")}  drift  edits  parts`);
 }
+
 for (const { text, parts, measuredMix, drift, edits } of names) {
   const shares = groups.map((id) => `${Math.round(measuredMix[id] * 100)}%`.padStart(8)).join(" ");
   const numbers = `${drift.toFixed(0).padStart(5)}  ${String(edits).padStart(5)}`;
+
   console.log(options.plain ? text : `${text.padEnd(18)} ${shares}  ${numbers}  ${parts.join(" + ")}`);
 }

@@ -9,6 +9,7 @@ type Replacer = (name: string) => string;
 function table(pairs: Record<string, string>): Replacer {
   const keys = Object.keys(pairs).sort((a, b) => b.length - a.length);
   const pattern = new RegExp(keys.join("|"), "g");
+
   return (name) => name.replace(pattern, (found) => pairs[found] ?? found);
 }
 
@@ -72,6 +73,7 @@ const GREEK = letters("αβγδεζηθικλμνξοπρσςτυφχψω", "a b
 
 function gothic(name: string): string {
   const text = [...name].map((letter) => GOTHIC.get(letter) ?? letter).join("");
+
   // "ei" was a long i, and "gg" sounded as in "finger".
   return text.replace(/ei/g, "i").replace(/g(?=[gkq])/g, "n");
 }
@@ -86,30 +88,78 @@ function greek(name: string): string {
   const text = plain
     .replace(/([αεοη])υ/g, "$1u")
     .replace(/./gu, (letter) => GREEK.get(letter) ?? letter);
-  if (!breathing) return text;
+
+  if (!breathing) {
+    return text;
+  }
+
   return text.startsWith("r") ? text.replace("r", "rh") : `h${text}`;
 }
 
 /** Turns a name from a source list into plain a-z letters. */
 export function convertName(name: string, group: GroupId, country: string): string {
   let text = name.normalize("NFC").toLowerCase();
-  if (group === "slavic") text = BY_COUNTRY[country]?.(text) ?? text;
-  if (group === "japanese") text = japanese(text);
+
+  if (group === "slavic") {
+    text = BY_COUNTRY[country]?.(text) ?? text;
+  }
+
+  if (group === "japanese") {
+    text = japanese(text);
+  }
+
   if (group === "norse") {
     text = norse(text);
-    if (country === OLD_NORSE) text = text.replace(/([^aeiouyáéíóúýöǫ])r$/, "$1");
-    if (country === "IS") text = text.replace(/([^aeiouyáéíóúýö])ur$/, "$1");
+
+    if (country === OLD_NORSE) {
+      text = text.replace(/([^aeiouyáéíóúýöǫ])r$/, "$1");
+    }
+
+    if (country === "IS") {
+      text = text.replace(/([^aeiouyáéíóúýö])ur$/, "$1");
+    }
   }
-  if (group === "anglosaxon") text = country === "GOT" ? gothic(text) : oldEnglish(text);
-  if (group === "celtic") text = (CELTIC[country]?.(text) ?? text).replace(/^mc/, "mac");
-  if (group === "finnish") text = finnish(text);
-  if (group === "spanish") text = spanish(text);
-  if (group === "basque") text = basque(text.replace(/[íéáóú]/g, (v) => v.normalize("NFD").charAt(0)));
-  if (group === "turkish") text = turkish(text);
-  if (group === "yoruba") text = yoruba(text);
-  if (group === "latin") text = latin(text);
-  if (group === "greek") text = greek(text);
-  if (group === "arabic") text = arabic(text.replace(ARTICLE, ""));
+
+  if (group === "anglosaxon") {
+    text = country === "GOT" ? gothic(text) : oldEnglish(text);
+  }
+
+  if (group === "celtic") {
+    text = (CELTIC[country]?.(text) ?? text).replace(/^mc/, "mac");
+  }
+
+  if (group === "finnish") {
+    text = finnish(text);
+  }
+
+  if (group === "spanish") {
+    text = spanish(text);
+  }
+
+  if (group === "basque") {
+    text = basque(text.replace(/[íéáóú]/g, (v) => v.normalize("NFD").charAt(0)));
+  }
+
+  if (group === "turkish") {
+    text = turkish(text);
+  }
+
+  if (group === "yoruba") {
+    text = yoruba(text);
+  }
+
+  if (group === "latin") {
+    text = latin(text);
+  }
+
+  if (group === "greek") {
+    text = greek(text);
+  }
+
+  if (group === "arabic") {
+    text = arabic(text.replace(ARTICLE, ""));
+  }
+
   return general(text)
     .normalize("NFD")
     .replace(/[\u0300-\u036f'’ʻʼʾʿ`-]/g, "");

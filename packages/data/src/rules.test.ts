@@ -29,7 +29,10 @@ it("Arabic rules replace p and open a cluster at the start", () => {
   expect(applyHard("paruk", "arabic")).toBe("baruk");
   expect(applyHard("mbarek", "arabic")).toBe("mibarek");
   expect(applyHard("ghrib", "arabic")).toBe("ghirib");
-  for (const name of ["ghazi", "khalid", "yahya", "hamza"]) expect(applyHard(name, "arabic")).toBe(name);
+
+  for (const name of ["ghazi", "khalid", "yahya", "hamza"]) {
+    expect(applyHard(name, "arabic")).toBe(name);
+  }
 });
 
 it.each([

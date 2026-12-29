@@ -14,6 +14,7 @@ function storeWith(value: string | null): Store {
 describe("theme", () => {
   it.each(THEMES)("%s comes back as it was saved", (theme) => {
     const store = storeWith(null);
+
     expect(saveTheme(store, theme)).toBe(true);
     expect(loadTheme(store)).toBe(theme);
   });
@@ -32,6 +33,7 @@ describe("theme", () => {
       throw new Error("blocked");
     };
     const blocked: Store = { getItem: fail, setItem: fail };
+
     expect(loadTheme(blocked)).toBe("auto");
     expect(saveTheme(blocked, "dark")).toBe(false);
     expect(loadTheme(undefined)).toBe("auto");

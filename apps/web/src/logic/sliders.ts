@@ -13,8 +13,13 @@ function divide(total: number, weights: number[]): number[] {
   const left = total - result.reduce((a, b) => a + b, 0);
   // The largest fractions get the points lost to rounding.
   const order = exact.map((value, i) => ({ i, rest: value - result[i]! }));
+
   order.sort((a, b) => b.rest - a.rest || a.i - b.i);
-  for (const { i } of order.slice(0, left)) result[i]!++;
+
+  for (const { i } of order.slice(0, left)) {
+    result[i]!++;
+  }
+
   return result;
 }
 
@@ -22,9 +27,11 @@ function divide(total: number, weights: number[]): number[] {
 export function toPercents(weights: Partial<Percents>, available: readonly GroupId[]): Percents {
   const safe = available.map((id) => {
     const value = weights[id];
+
     return typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
   });
   const shares = divide(TOTAL, safe);
+
   return Object.fromEntries(
     GROUP_IDS.map((id) => [id, shares[available.indexOf(id)] ?? 0]),
   ) as Percents;
@@ -38,9 +45,14 @@ export function moveSlider(
   value: number,
 ): Percents {
   const others = available.filter((id) => id !== moved);
-  if (others.length === 0) return toPercents({ [moved]: 1 }, available);
+
+  if (others.length === 0) {
+    return toPercents({ [moved]: 1 }, available);
+  }
+
   const next = Math.min(TOTAL, Math.max(0, Math.round(value)));
   const shares = divide(TOTAL - next, others.map((id) => percents[id]));
+
   return {
     ...percents,
     [moved]: next,
@@ -51,6 +63,7 @@ export function moveSlider(
 /** Adds a group with an equal share. The others keep their proportions. */
 export function addGroup(percents: Percents, groups: readonly GroupId[], added: GroupId): Percents {
   const next = [...groups, added];
+
   return moveSlider(percents, next, added, TOTAL / next.length);
 }
 

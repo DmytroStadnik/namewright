@@ -12,6 +12,7 @@ export type Evaluation = {
 export function evaluate(scorer: Scorer, id: GroupId, names: readonly string[]): Evaluation {
   const scored = names.map((name) => ({ name, mix: scorer.measure(name) }));
   const average = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+
   return {
     correct: average(scored.map(({ mix }) => (strongestGroup(mix) === id ? 1 : 0))),
     ownShare: average(scored.map(({ mix }) => mix[id])),

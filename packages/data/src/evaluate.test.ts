@@ -12,6 +12,7 @@ it("averages the results and lists the worst names first", () => {
     familiarity: () => 0,
   };
   const result = evaluate(scorer, "slavic", ["a", "b", "c"]);
+
   expect(result.correct).toBeCloseTo(2 / 3);
   expect(result.ownShare).toBeCloseTo(0.6);
   expect(result.misses.map((m) => m.name)).toEqual(["b", "c", "a"]);
@@ -19,8 +20,10 @@ it("averages the results and lists the worst names first", () => {
 
 it.each(pairsOf(GROUP_IDS))("held-back %s and %s names reach the targets for pairs", (...pair) => {
   const scorer = createScorer(pickGroups(dataset.groups, pair));
+
   for (const id of pair) {
     const { correct, ownShare } = evaluate(scorer, id, heldBack[id]);
+
     expect(correct).toBeGreaterThanOrEqual(TARGETS.pair.correct);
     expect(ownShare).toBeGreaterThanOrEqual(TARGETS.pair.ownShare);
   }
@@ -28,5 +31,6 @@ it.each(pairsOf(GROUP_IDS))("held-back %s and %s names reach the targets for pai
 
 it.each(GROUP_IDS)("held-back %s names stand out among all groups", (id) => {
   const { correct } = evaluate(createScorer(dataset.groups), id, heldBack[id]);
+
   expect(correct).toBeGreaterThanOrEqual(TARGETS.all.correct);
 });

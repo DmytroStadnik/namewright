@@ -7,8 +7,12 @@ export function useMessage(): [message: string, show: (message: string) => void]
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    if (!message) return;
+    if (!message) {
+      return;
+    }
+
     const timer = setTimeout(() => setMessage(""), SHOWN_FOR);
+
     return () => clearTimeout(timer);
   }, [message]);
 

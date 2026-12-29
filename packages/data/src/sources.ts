@@ -9,11 +9,14 @@ export type NameList = Map<string, Set<Kind>>;
 
 export function parseCsv(text: string): RawName[] {
   const [, ...rows] = text.trim().split(/\r?\n/);
+
   return rows.map((row) => {
     const [name, kind, , country] = row.split(",");
+
     if (!name || !country || (kind !== "given" && kind !== "surname" && kind !== "place")) {
       throw new Error(`Unexpected row: ${row}`);
     }
+
     return { name, kind, country };
   });
 }
@@ -33,26 +36,38 @@ export function soundsRussian({ name, kind, country }: RawName): boolean {
 
 export function addName(list: NameList, text: string, kind: Kind): void {
   const kinds = list.get(text);
-  if (kinds) kinds.add(kind);
-  else list.set(text, new Set([kind]));
+
+  if (kinds) {
+    kinds.add(kind);
+  } else {
+    list.set(text, new Set([kind]));
+  }
 }
 
 /** Names that don't convert to a-z are an error, or left out if `lenient`. */
 export function toNameList(names: Iterable<RawName>, group: GroupId, lenient = false): NameList {
   const list: NameList = new Map();
+
   for (const { name, kind, country } of names) {
     const text = convertName(name, group, country);
+
     if (!/^[a-z]+$/.test(text) || (lenient && text.length < DATA_CONFIG.minPartLength)) {
-      if (lenient) continue;
+      if (lenient) {
+        continue;
+      }
+
       throw new Error(`"${name}" converts to "${text}", not a-z`);
     }
+
     addName(list, text, kind);
   }
+
   return list;
 }
 
 /** Removes names that another group's list has too. */
 export function withoutShared(list: NameList, others: Iterable<NameList>): NameList {
   const rest = [...others];
+
   return new Map([...list].filter(([name]) => !rest.some((other) => other.has(name))));
 }

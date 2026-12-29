@@ -35,6 +35,7 @@ function readGroups(groups: unknown, percents: Partial<Percents>, available: rea
         .filter((id) => groups.includes(id))
         .sort((a, b) => groups.indexOf(a) - groups.indexOf(b))
     : available.filter((id) => (percents[id] ?? 0) > 0);
+
   return chosen.slice(0, MAX_GROUPS);
 }
 
@@ -45,10 +46,12 @@ export function loadControls(store: Store | undefined, available: readonly Group
   const { realism } = settings;
   let percents: Partial<Percents> = isRecord(settings.percents) ? settings.percents : DEFAULTS;
   let groups = readGroups(settings.groups, percents, available);
+
   if (groups.length === 0) {
     percents = DEFAULTS;
     groups = readGroups(undefined, percents, available);
   }
+
   return {
     groups,
     percents: toPercents(percents, groups),

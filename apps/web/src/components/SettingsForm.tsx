@@ -4,7 +4,10 @@ import { MixFields } from "./MixFields";
 import { Slider } from "./Slider";
 
 function realismLabel(realism: number): string {
-  if (realism <= 33) return "strange";
+  if (realism <= 33) {
+    return "strange";
+  }
+
   return realism <= 66 ? "believable" : "close to real";
 }
 
@@ -15,6 +18,7 @@ export function SettingsForm(props: {
 }) {
   const { controls, onChange, onGenerate } = props;
   const { groups, percents, type, length, sound, realism } = controls;
+
   return (
     <form
       className="window controls"

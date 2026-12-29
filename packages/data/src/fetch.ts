@@ -56,15 +56,23 @@ async function get(url: string, accept: string): Promise<string> {
   for (let tries = 1; ; tries++) {
     const response = await fetch(url, { headers: { ...HEADERS, Accept: accept } });
     const text = await response.text();
+
     // The query service can report a timeout inside a normal answer.
-    if (response.ok && !text.includes("TimeoutException")) return text;
-    if (tries === 4) throw new Error(`${response.status} from ${new URL(url).host}`);
+    if (response.ok && !text.includes("TimeoutException")) {
+      return text;
+    }
+
+    if (tries === 4) {
+      throw new Error(`${response.status} from ${new URL(url).host}`);
+    }
+
     await wait(tries * 10_000);
   }
 }
 
 function save(file: string, rows: Iterable<string>): void {
   const sorted = [...new Set(rows)].sort();
+
   writeFileSync(`${RAW}/${file}`, ["name,kind,gender,country", ...sorted].join("\n") + "\n");
   console.log(`${file}: ${sorted.length} rows`);
 }
@@ -82,8 +90,10 @@ async function fetchWikidata(
   const answer = JSON.parse(await get(url, "application/sparql-results+json")) as {
     results: { bindings: { label: { value: string } }[] };
   };
+
   return answer.results.bindings.flatMap(({ label }) => {
     const name = label.value.normalize("NFC").trim();
+
     return word.test(name) ? [`${name},${kind},${gender},${country}`] : [];
   });
 }
@@ -133,6 +143,7 @@ const ONE_WORD = /^[\p{Script=Latin}\p{Script=Greek}\p{Script=Gothic}\p{M}]+$/u;
 async function fetchCategory(title: string): Promise<string[]> {
   const titles: string[] = [];
   let next: Record<string, string> = {};
+
   do {
     const query = new URLSearchParams({
       action: "query", format: "json", list: "categorymembers", cmtype: "page", cmlimit: "500",
@@ -144,36 +155,47 @@ async function fetchCategory(title: string): Promise<string[]> {
       query: { categorymembers: { title: string }[] };
       continue?: { cmcontinue: string };
     };
+
     titles.push(...answer.query.categorymembers.map((page) => page.title));
     next = answer.continue ? { cmcontinue: answer.continue.cmcontinue } : {};
     // The site turns away anything faster.
     await wait(6000);
   } while (next.cmcontinue);
+
   return titles;
 }
 
 async function fetchWiktionary(group: string): Promise<string[]> {
   const rows: string[] = [];
+
   for (const { language, country, categories } of WIKTIONARY[group]!) {
     for (const { name, kind, gender } of categories) {
       for (const title of await fetchCategory(`${language} ${name}`)) {
         // Names known only by reconstruction: "Reconstruction:Gothic/...".
         const word = title.split("/").at(-1)!.normalize("NFC");
-        if (ONE_WORD.test(word)) rows.push(`${word},${kind},${gender},${country}`);
+
+        if (ONE_WORD.test(word)) {
+          rows.push(`${word},${kind},${gender},${country}`);
+        }
       }
     }
   }
+
   return rows;
 }
 
 const known = [...new Set([...Object.keys(WIKIDATA), ...Object.keys(WIKTIONARY)])];
 const asked = process.argv.slice(2);
 const unknown = asked.filter((group) => !known.includes(group));
-if (unknown.length > 0) throw new Error(`Unknown: ${unknown.join(", ")}. Use ${known.join(", ")}`);
+
+if (unknown.length > 0) {
+  throw new Error(`Unknown: ${unknown.join(", ")}. Use ${known.join(", ")}`);
+}
 
 for (const group of asked.length > 0 ? asked : known) {
   if (WIKIDATA[group]) {
     const rows: string[] = [];
+
     for (const language of WIKIDATA[group]) {
       // One type at a time, because the service gives up on large answers.
       for (const type of language.types) {
@@ -181,7 +203,11 @@ for (const group of asked.length > 0 ? asked : known) {
         await wait(2000);
       }
     }
+
     save(`wikidata-${group}.csv`, rows);
   }
-  if (WIKTIONARY[group]) save(`wiktionary-${group}.csv`, await fetchWiktionary(group));
+
+  if (WIKTIONARY[group]) {
+    save(`wiktionary-${group}.csv`, await fetchWiktionary(group));
+  }
 }

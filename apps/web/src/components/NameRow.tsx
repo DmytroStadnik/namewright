@@ -11,12 +11,14 @@ export function NameRow(props: {
   onStar: () => void;
 }) {
   const { name, locked, starred, onLock, onCopy, onStar } = props;
+
   return (
     <li className="row">
       <span className="name" role="group" aria-label={name.text}>
         {name.segments.map(({ text, part }) => {
           // The lock keeps the part as it was before repair.
           const lock = { index: part, text: name.parts[part]! };
+
           return (
             <button
               key={part}

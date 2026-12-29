@@ -18,17 +18,29 @@ const SINGLE_WORD = /^[A-Za-zĀāĒēĪīŌōŪū']+$/;
 /** Reads the names out of one <entry> element. */
 export function parseEntry(xml: string): RawName[] {
   const written = [...xml.matchAll(/<[kr]eb>(.*?)<\/[kr]eb>/g)].map((m) => m[1]!);
-  if (written.some((w) => KATAKANA_RUN.test(w))) return [];
+
+  if (written.some((w) => KATAKANA_RUN.test(w))) {
+    return [];
+  }
+
   const names: RawName[] = [];
+
   for (const [, trans] of xml.matchAll(/<trans>(.*?)<\/trans>/gs)) {
     const kinds = new Set(
       [...trans!.matchAll(/<name_type>&(\w+);/g)].flatMap((m) => KINDS[m[1]!] ?? []),
     );
+
     for (const [, name] of trans!.matchAll(/<trans_det>(.*?)<\/trans_det>/g)) {
-      if (!SINGLE_WORD.test(name!)) continue;
-      for (const kind of kinds) names.push({ name: name!, kind, country: "JP" });
+      if (!SINGLE_WORD.test(name!)) {
+        continue;
+      }
+
+      for (const kind of kinds) {
+        names.push({ name: name!, kind, country: "JP" });
+      }
     }
   }
+
   return names;
 }
 
@@ -37,10 +49,17 @@ export async function* readJmnedict(path: string): AsyncGenerator<RawName> {
   const file = createReadStream(path);
   const input = path.endsWith(".gz") ? file.pipe(createGunzip()) : file;
   let entry = "";
+
   for await (const line of createInterface({ input, crlfDelay: Infinity })) {
-    if (line.startsWith("<entry>")) entry = "";
+    if (line.startsWith("<entry>")) {
+      entry = "";
+    }
+
     entry += line;
-    if (line.startsWith("</entry>")) yield* parseEntry(entry);
+
+    if (line.startsWith("</entry>")) {
+      yield* parseEntry(entry);
+    }
   }
 }
 

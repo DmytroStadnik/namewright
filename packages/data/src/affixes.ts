@@ -13,6 +13,7 @@ function affixSet(
   return texts.map((text) => {
     // Prefixes are written with their separator: "Dar ", "al-".
     const slot = /[ -]$/.test(text) ? "prefix" : "ending";
+
     return { text, slot, ...use, weights: only(group, 1 / texts.length) };
   });
 }

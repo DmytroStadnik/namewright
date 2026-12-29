@@ -26,6 +26,7 @@ export function App() {
 
   function change(changes: Partial<Controls>) {
     const next = { ...controls, ...changes };
+
     setControls(next);
     saveControls(store, next);
     setLocked(fitLocks(locked, next.length));
@@ -37,8 +38,11 @@ export function App() {
   }
 
   function toggleFavorite(text: string) {
-    if (saved.has(text)) saved.remove(text);
-    else saved.add(text, result.settings);
+    if (saved.has(text)) {
+      saved.remove(text);
+    } else {
+      saved.add(text, result.settings);
+    }
   }
 
   async function copy(text: string, done = `Copied ${text}`) {

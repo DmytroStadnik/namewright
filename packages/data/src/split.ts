@@ -89,20 +89,34 @@ const DIPHTHONGS: Partial<Record<GroupId, readonly string[]>> = {
 };
 
 function mayOpenSyllable(units: string[], group: GroupId): boolean {
-  if (units.length <= 1) return true;
+  if (units.length <= 1) {
+    return true;
+  }
+
   if (units.at(-1) === "y" && GLIDES.includes(group)) {
     return units.length === 2 || mayOpenSyllable(units.slice(0, -1), group);
   }
+
   return ONSETS[group].has(units.join(""));
 }
 
 function findVowels(units: string[], group: GroupId): boolean[] {
   return units.map((unit, i) => {
-    if (/^[aeiou]$/.test(unit)) return true;
-    if (unit !== "y") return false;
-    if (!Y_AS_CONSONANT.includes(group)) return true;
+    if (/^[aeiou]$/.test(unit)) {
+      return true;
+    }
+
+    if (unit !== "y") {
+      return false;
+    }
+
+    if (!Y_AS_CONSONANT.includes(group)) {
+      return true;
+    }
+
     // Here it is a vowel only between consonants.
     const isVowel = (other: string | undefined) => /^[aeiou]$/.test(other ?? "");
+
     return !isVowel(units[i - 1]) && !isVowel(units[i + 1]);
   });
 }
@@ -110,7 +124,11 @@ function findVowels(units: string[], group: GroupId): boolean[] {
 /** Whether this vowel and the next one are a single long vowel or diphthong. */
 function isVowelPair(units: string[], i: number, group: GroupId): boolean {
   const next = units[i + 1];
-  if (group !== "japanese") return DIPHTHONGS[group]?.includes(`${units[i]}${next}`) ?? false;
+
+  if (group !== "japanese") {
+    return DIPHTHONGS[group]?.includes(`${units[i]}${next}`) ?? false;
+  }
+
   // "ou" and "uu", but not in "inoue".
   return next === "u" && (units[i] === "u" || (units[i] === "o" && units[i + 2] !== "e"));
 }
@@ -123,21 +141,29 @@ function mergeSingles(syllables: string[]): string[] {
   const { maxPartLength } = DATA_CONFIG;
   const parts = [...syllables];
   let i = 0;
+
   while (i < parts.length && parts.length > 1) {
     const part = parts[i]!;
+
     if (part.length > 1) {
       i++;
       continue;
     }
+
     const before = parts[i - 1];
     const after = parts[i + 1];
     const useBefore =
       before !== undefined &&
       after?.length !== 1 &&
       (after === undefined || before.length < maxPartLength || after.length >= maxPartLength);
-    if (useBefore) parts.splice(i - 1, 2, before + part);
-    else parts.splice(i, 2, part + after!);
+
+    if (useBefore) {
+      parts.splice(i - 1, 2, before + part);
+    } else {
+      parts.splice(i, 2, part + after!);
+    }
   }
+
   return parts;
 }
 
@@ -150,17 +176,31 @@ export function splitName(name: string, group: GroupId): string[] {
   const vowels = findVowels(units, group);
   const cuts: number[] = [];
   let last = -1;
+
   for (let i = 0; i < units.length; i++) {
-    if (!vowels[i]) continue;
+    if (!vowels[i]) {
+      continue;
+    }
+
     if (last >= 0) {
       let cut = last + 1;
-      while (cut < i && !mayOpenSyllable(units.slice(cut, i), group)) cut++;
+
+      while (cut < i && !mayOpenSyllable(units.slice(cut, i), group)) {
+        cut++;
+      }
+
       cuts.push(cut);
     }
-    if (isVowelPair(units, i, group)) i++;
+
+    if (isVowelPair(units, i, group)) {
+      i++;
+    }
+
     last = i;
   }
+
   const edges = [0, ...cuts, units.length];
   const syllables = edges.slice(1).map((end, i) => units.slice(edges[i], end).join(""));
+
   return mergeSingles(syllables.filter((s) => s !== ""));
 }

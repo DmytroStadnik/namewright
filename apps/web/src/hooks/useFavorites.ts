@@ -10,12 +10,16 @@ export function useFavorites(store: Store | undefined, onSaveFailed: () => void)
 
   function update(next: Favorite[]) {
     setFavorites(next);
-    if (!saveFavorites(store, next)) onSaveFailed();
+
+    if (!saveFavorites(store, next)) {
+      onSaveFailed();
+    }
   }
 
   function add(text: string, settings: Settings) {
     const createdAt = new Date().toISOString();
     const id = `${createdAt}-${randomNumber()}`;
+
     update([{ id, text, settings, createdAt }, ...favorites]);
   }
 

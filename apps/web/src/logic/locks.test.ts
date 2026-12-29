@@ -16,6 +16,7 @@ describe("toggleLock", () => {
 
   it("replaces another lock in the same position", () => {
     const dan = { index: 0, text: "dan" };
+
     expect(toggleLock([mir, slav], dan)).toEqual([dan, slav]);
   });
 });

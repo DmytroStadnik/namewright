@@ -21,6 +21,7 @@ export function readRecord(
 ): Record<string, unknown> | undefined {
   try {
     const value: unknown = JSON.parse(store?.getItem(key) ?? "null");
+
     return isRecord(value) ? value : undefined;
   } catch {
     return undefined;
@@ -30,8 +31,12 @@ export function readRecord(
 /** Returns false if the browser refused to save. */
 export function writeRecord(store: Store | undefined, key: string, value: object): boolean {
   try {
-    if (!store) return false;
+    if (!store) {
+      return false;
+    }
+
     store.setItem(key, JSON.stringify(value));
+
     return true;
   } catch {
     return false;

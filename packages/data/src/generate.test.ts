@@ -15,6 +15,7 @@ describe("generated names", () => {
       for (const type of ["character", "clan", "place", "word"] as const) {
         for (const realism of [0, 50, 100]) {
           const names = generateNames(dataset, { ...base, mix: mixOf(slavic), type, realism });
+
           expect(names).toHaveLength(10);
           expect(names.filter(({ text }) => !/^[A-Z][a-z]+$/.test(text))).toEqual([]);
         }
@@ -25,15 +26,21 @@ describe("generated names", () => {
   it.each([10, 50, 90])("at realism %i stay within the limits, 10 for at least 95 of 100 seeds", (realism) => {
     const { maxDrift, maxEdits } = realismLevel(realism);
     let full = 0;
+
     for (let seed = 1; seed <= 100; seed++) {
       const names = generateNames(dataset, { ...base, realism, seed });
-      if (names.length === 10) full++;
+
+      if (names.length === 10) {
+        full++;
+      }
+
       for (const { drift, edits, measuredMix } of names) {
         expect(drift).toBeLessThanOrEqual(maxDrift);
         expect(edits).toBeLessThanOrEqual(maxEdits);
         expect(drift).toBeCloseTo(driftBetween(measuredMix, base.mix));
       }
     }
+
     expect(full).toBeGreaterThanOrEqual(95);
   });
 
@@ -61,16 +68,27 @@ describe("generated names", () => {
     ["an even four-way mix", { slavic: 0.25, norse: 0.25, japanese: 0.25, arabic: 0.25 }],
   ])("fill the list for %s", (_, shares) => {
     const mix = perGroup(shares);
+
     for (const type of ["character", "clan", "place"] as const) {
       let full = 0;
+
       for (let seed = 1; seed <= 20; seed++) {
         const names = generateNames(dataset, { ...base, mix, type, seed });
-        if (names.length === 10) full++;
+
+        if (names.length === 10) {
+          full++;
+        }
+
         // Letters only, plus a space or hyphen from a prefix.
-        for (const { text } of names) expect(text).toMatch(/^([A-Z][a-z]+ |al-)?[A-Z][a-z]+$/);
+        for (const { text } of names) {
+          expect(text).toMatch(/^([A-Z][a-z]+ |al-)?[A-Z][a-z]+$/);
+        }
+
         const prefixed = names.filter(({ text }) => text.startsWith("al-") || text.startsWith("Dar "));
+
         expect(prefixed.length).toBeLessThanOrEqual(6);
       }
+
       expect(full).toBeGreaterThanOrEqual(19);
     }
   });
@@ -78,6 +96,7 @@ describe("generated names", () => {
   it("ends at most half of a Latin list in -us", () => {
     for (let seed = 1; seed <= 20; seed++) {
       const names = generateNames(dataset, { ...base, mix: perGroup({ latin: 1 }), seed });
+
       expect(names).toHaveLength(10);
       expect(names.filter(({ text }) => text.endsWith("us")).length).toBeLessThanOrEqual(5);
     }
@@ -94,6 +113,7 @@ describe("generated names", () => {
           const mix = perGroup(shares);
           const names = generateNames(dataset, { ...base, mix, type, realism, seed });
           const prefixes = names.flatMap(({ text }) => /^.*[ -]/.exec(text) ?? []);
+
           expect(names).toHaveLength(10);
           expect(prefixes.length).toBeLessThanOrEqual(3);
           expect(new Set(prefixes).size).toBe(prefixes.length);
@@ -105,15 +125,20 @@ describe("generated names", () => {
   it.each(GROUP_IDS)("rarely repeat between lists for %s alone", (id) => {
     const mix = perGroup({ [id]: 1 });
     const texts: string[] = [];
+
     for (let seed = 1; seed <= 25; seed++) {
       const list = generateNames(dataset, { ...base, mix, seed }).map(({ text }) => text);
       const starts = list.map((text) => text.slice(0, 2));
+
       expect(list).toHaveLength(10);
+
       for (const start of starts) {
         expect(starts.filter((other) => other === start).length).toBeLessThanOrEqual(2);
       }
+
       texts.push(...list);
     }
+
     expect(new Set(texts).size / texts.length).toBeGreaterThan(0.85);
   });
 
@@ -121,6 +146,7 @@ describe("generated names", () => {
     const names = (realism: number) =>
       generateNames(dataset, { ...base, realism }).map((n) => n.text);
     const strange = new Set(names(10));
+
     expect(names(90).filter((name) => strange.has(name)).length).toBeLessThanOrEqual(3);
   });
 });

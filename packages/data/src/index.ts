@@ -21,19 +21,23 @@ import { groupRules } from "./rules";
 export function mergeGroups(all: GroupData[]): Dataset {
   const parts = new Map<string, Part>();
   const groups: Partial<Record<GroupId, Group>> = {};
+
   for (const { id, parts: groupParts, triples } of all) {
     groups[id] = { id, triples, ...groupRules[id] };
+
     for (const { text, weights } of groupParts) {
       const part = parts.get(text) ?? {
         text,
         weights: { start: perGroup(), mid: perGroup(), end: perGroup() },
       };
+
       part.weights.start[id] = weights.start ?? 0;
       part.weights.mid[id] = weights.mid ?? 0;
       part.weights.end[id] = weights.end ?? 0;
       parts.set(text, part);
     }
   }
+
   return { parts: [...parts.values()], affixes, groups };
 }
 

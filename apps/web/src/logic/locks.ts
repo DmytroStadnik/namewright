@@ -7,7 +7,11 @@ export function isLocked(locked: readonly LockedPart[], { index, text }: LockedP
 /** Locks a part, or unlocks it if it was locked. Each position holds one lock at most. */
 export function toggleLock(locked: readonly LockedPart[], part: LockedPart): LockedPart[] {
   const others = locked.filter((lock) => lock.index !== part.index);
-  if (isLocked(locked, part)) return others;
+
+  if (isLocked(locked, part)) {
+    return others;
+  }
+
   return [...others, part].sort((a, b) => a.index - b.index);
 }
 

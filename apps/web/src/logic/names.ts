@@ -19,5 +19,6 @@ export function makeNames(controls: Controls, locked: LockedPart[]): Result {
     seed: randomNumber(),
     count: COUNT,
   };
+
   return { settings, names: generateNames(dataset, settings) };
 }

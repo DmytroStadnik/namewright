@@ -14,8 +14,12 @@ const VERSION = 1;
 
 /** Fills in what an older or damaged entry lacks. Only the name itself is required. */
 function readItem(value: unknown, index: number): Favorite[] {
-  if (!isRecord(value) || typeof value.text !== "string" || value.text.trim() === "") return [];
+  if (!isRecord(value) || typeof value.text !== "string" || value.text.trim() === "") {
+    return [];
+  }
+
   const { id, text, settings, createdAt } = value;
+
   return [
     {
       id: typeof id === "string" && id !== "" ? id : `restored-${index}`,
@@ -29,8 +33,13 @@ function readItem(value: unknown, index: number): Favorite[] {
 /** Loads the favorites, keeping every usable entry. Never throws. */
 export function loadFavorites(store: Store | undefined): Favorite[] {
   const items = readRecord(store, KEY)?.items;
-  if (!Array.isArray(items)) return [];
+
+  if (!Array.isArray(items)) {
+    return [];
+  }
+
   const seen = new Set<string>();
+
   return items.flatMap(readItem).filter(({ text }) => !seen.has(text) && seen.add(text));
 }
 

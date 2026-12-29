@@ -19,6 +19,7 @@ export type GroupId = (typeof GROUP_IDS)[number];
 /** A number for every group: the given ones, and 0 for the rest. */
 export function perGroup(values: Partial<Record<GroupId, number>> = {}): Record<GroupId, number> {
   const entries = GROUP_IDS.map((id) => [id, values[id] ?? 0]);
+
   return Object.fromEntries(entries) as Record<GroupId, number>;
 }
 

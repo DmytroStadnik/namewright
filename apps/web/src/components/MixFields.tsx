@@ -12,6 +12,7 @@ export function MixFields(props: Mix & { onChange: (changes: Partial<Mix>) => vo
 
   function remove(id: GroupId) {
     const rest = groups.filter((group) => group !== id);
+
     onChange({ groups: rest, percents: toPercents(percents, rest) });
   }
 
@@ -45,6 +46,7 @@ export function MixFields(props: Mix & { onChange: (changes: Partial<Mix>) => vo
           value=""
           onChange={(event) => {
             const id = event.target.value as GroupId;
+
             onChange({ groups: [...groups, id], percents: addGroup(percents, groups, id) });
           }}
         >

@@ -8,6 +8,7 @@ export function Slider(props: {
   onChange: (value: number) => void;
 }) {
   const { label, value, text, onChange } = props;
+
   return (
     <label className="slider">
       <span>{label}</span>

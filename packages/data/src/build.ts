@@ -13,14 +13,22 @@ function toJson(value: unknown): string {
 }
 
 mkdirSync(`${OUT}/holdout`, { recursive: true });
+
 for (const { id, names, shared, options } of await loadNames()) {
   const { used, heldBack } = holdBack(names);
   const data = buildGroup(id, used, options);
+
   writeFileSync(`${OUT}/${id}.json`, toJson(data));
   writeFileSync(`${OUT}/holdout/${id}.json`, toJson(heldBack));
 
   const kinds = new Map<string, number>();
-  for (const set of names.values()) for (const k of set) kinds.set(k, (kinds.get(k) ?? 0) + 1);
+
+  for (const set of names.values()) {
+    for (const k of set) {
+      kinds.set(k, (kinds.get(k) ?? 0) + 1);
+    }
+  }
+
   const at = (p: Position) => data.parts.filter((x) => p in x.weights).length;
   const rng = createRng(1);
   const pool = [...used.keys()].sort();

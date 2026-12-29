@@ -7,6 +7,7 @@ export function Choice<T extends string>(props: {
   disabled?: boolean;
 }) {
   const { label, options, value, onChange, disabled } = props;
+
   return (
     <fieldset className="choice" disabled={disabled}>
       <legend>{label}</legend>

@@ -30,6 +30,7 @@ const item: Favorite = { id: "1", text: "Todana", settings: null, createdAt: "20
 describe("favorites", () => {
   it("come back as they were saved", () => {
     const store = storeWith(null);
+
     expect(saveFavorites(store, [item])).toBe(true);
     expect(JSON.parse(store.value!)).toEqual({ version: 1, items: [item] });
     expect(loadFavorites(store)).toEqual([item]);
@@ -48,11 +49,13 @@ describe("favorites", () => {
 
   it("keep the usable entries of damaged data", () => {
     const items = [item, null, 5, { id: "2" }, { id: "3", text: " " }, { ...item, id: "4" }];
+
     expect(loadFavorites(storeWith(JSON.stringify({ version: 1, items })))).toEqual([item]);
   });
 
   it("fill in what older entries lack", () => {
     const old = JSON.stringify({ items: [{ text: "Mirako" }] });
+
     expect(loadFavorites(storeWith(old))).toEqual([
       { id: "restored-0", text: "Mirako", settings: null, createdAt: "" },
     ]);
@@ -75,6 +78,7 @@ describe("controls", () => {
   it("come back as they were saved", () => {
     const store = storeWith(null);
     const controls = { ...loadControls(store, ["slavic", "japanese"]), type: "clan" as const, realism: 80 };
+
     saveControls(store, controls);
     expect(loadControls(store, ["slavic", "japanese"])).toEqual(controls);
   });
@@ -86,12 +90,14 @@ describe("controls", () => {
     const { groups, percents } = saved({
       percents: { slavic: 0, norse: 70, japanese: 0, arabic: 30 },
     });
+
     expect(groups).toEqual(["norse", "arabic"]);
     expect(percents).toEqual(perGroup({ norse: 70, arabic: 30 }));
   });
 
   it("keep a chosen group at 0% and the order of the groups", () => {
     const { groups, percents } = saved({ groups: ["latin", "slavic"], percents: { latin: 0, slavic: 100 } });
+
     expect(groups).toEqual(["latin", "slavic"]);
     expect(percents).toEqual(perGroup({ slavic: 100 }));
   });
@@ -103,12 +109,15 @@ describe("controls", () => {
 
   it("fall back to the defaults for missing or invalid values", () => {
     const load = (value: string | null) => loadControls(storeWith(value), ["slavic", "japanese"]);
+
     expect(load(null)).toEqual(defaults);
     expect(load("{oops")).toEqual(defaults);
+
     expect(load(JSON.stringify({ settings: { type: "dragon", realism: 900, length: "long" } }))).toEqual({
       ...defaults,
       length: "long",
     });
+
     expect(loadControls(blocked, ["slavic", "japanese"])).toEqual(defaults);
   });
 });
