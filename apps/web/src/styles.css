@@ -105,6 +105,15 @@ header h1 {
   color: var(--on-coral);
 }
 
+footer {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
 button,
 input,
 select {
@@ -554,6 +563,10 @@ main.text {
 
 .text p {
   margin: 0.35rem 0;
+}
+
+.text footer {
+  margin-top: 0.9rem;
 }
 
 .text nav {

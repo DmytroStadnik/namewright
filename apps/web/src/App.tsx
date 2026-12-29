@@ -95,6 +95,11 @@ export function App() {
         )}
       </section>
 
+      <footer>
+        <span>© 2026 Dmytro Stadnik</span>
+        <a href="https://github.com/DmytroStadnik/namewright">github</a>
+      </footer>
+
       <p className="message" role="status">
         {message}
       </p>
