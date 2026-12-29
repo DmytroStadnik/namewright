@@ -84,6 +84,27 @@ header h1 {
   margin-right: auto;
 }
 
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.menu-button {
+  display: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: var(--border);
+  background: var(--panel);
+}
+
+.menu-button[aria-expanded="true"] {
+  background: var(--coral);
+  color: var(--on-coral);
+}
+
 button,
 input,
 select {
@@ -136,7 +157,14 @@ fieldset {
 
 legend {
   padding: 0 0 0.15rem;
-  color: var(--muted);
+}
+
+/* Headings inside a window. Realism is a slider, so it has no legend. */
+legend,
+.fields > .slider > span,
+.text .content h2 {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .fields {
@@ -310,6 +338,14 @@ header legend {
 header .options span {
   min-height: 1.5rem;
   padding: 0 0.5rem;
+}
+
+.icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
 }
 
 .options label:hover span {
@@ -500,7 +536,7 @@ ul {
   pointer-events: none;
 }
 
-/* The credits page. */
+/* The about and credits pages. */
 main.text {
   display: block;
   height: auto;
@@ -512,18 +548,22 @@ main.text {
 
 .text .content h2 {
   margin-top: 1rem;
+  font-family: inherit;
+  font-size: inherit;
 }
 
 .text p {
   margin: 0.35rem 0;
 }
 
-.text > p {
-  margin: 0 0 0.6rem;
+.text nav {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
 }
 
-/* Phones: one column, with the sliders in pairs to save height. */
-@media (max-width: 40rem) {
+/* Phones: one column. */
+@media (max-width: 600px) {
   body {
     align-items: start;
   }
@@ -535,12 +575,9 @@ main.text {
     gap: 0.75rem;
   }
 
+  /* Room for the last remove button, which reaches a little below its slider. */
   .mix {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.25rem 0.75rem;
     padding-bottom: 0.25rem;
-    font-size: 0.8125rem;
   }
 
   .remove {
@@ -549,21 +586,8 @@ main.text {
     margin-bottom: -0.25rem;
   }
 
-  /* In line with the remove button when it shares a row with a slider. */
-  .add {
-    align-self: end;
-    height: 2rem;
-    margin-bottom: -0.25rem;
-  }
-
   .fields {
     gap: 0.5rem;
-  }
-
-  /* The options explain themselves, so the captions stay for screen readers only. */
-  legend {
-    position: absolute;
-    clip-path: inset(50%);
   }
 
   .options span {
@@ -583,5 +607,30 @@ main.text {
 
   ul {
     overflow: visible;
+  }
+
+  /* The open menu takes its own row and pushes the page down. */
+  .menu-button {
+    display: grid;
+  }
+
+  .menu {
+    display: none;
+    flex-basis: 100%;
+    padding: 0.5rem 0.75rem;
+    border: var(--border);
+    background: var(--panel);
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 0.4rem 0;
+  }
+
+  .menu .choice {
+    margin-left: auto;
   }
 }

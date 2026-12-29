@@ -21,11 +21,11 @@ A browser tool that builds fantasy names from 2-4 letter parts, blends up to fou
 | Realism | Strange, believable or close to real: 10, 50 or 90 on the 0-100 scale. A saved value moves to the stop of its range | Sets how often parts are transformed and endings used, and how strict repair and ranking are |
 | Lock | Tap a part of a name | Keeps that part and rerolls the others |
 | Favorite | Star on a name | Saves it in this browser |
-| Theme | Auto, light, dark | Changes the colors at once; auto follows the system. The credits page uses the same choice |
+| Theme | Auto, light, dark, shown as icons with tooltips | Changes the colors at once; auto follows the system. The about and credits pages use the same choice |
 
 Names change only when the user presses the button, which also picks a new seed. The first list is made on opening the page. Locks can come from different names, one per position. The page shows no measurements such as mix or drift.
 
-The content fits in 800 x 600 pixels without scrolling. Names and favorites share one panel, and only a long list of favorites scrolls inside it. Phones get one column and may scroll a little.
+The content fits in 800 x 600 pixels without scrolling. Names and favorites share one panel, and only a long list of favorites scrolls inside it. Up to 600 pixels wide, the page has one column and may scroll, and the links and the theme choice fold into a menu that opens below the title and pushes the page down.
 
 A group's share is its slider divided by the sum of all sliders, worked out when names are generated: four sliders at 1 give 25% each. With all of them at 0, the groups also share equally. The number above each slider is this share, so it changes when another slider moves, but the sliders themselves don't. A new group starts at 0.5.
 
@@ -189,9 +189,12 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 
 Repair treats a prefix with a space or hyphen as a separate word.
 
-## Credits
+## About and credits
 
-A separate page, `apps/web/about.html`, credits the name sources and links to their licenses. JMnedict and Wiktionary require it. The main screen links to it.
+Two separate pages, linked from the main screen and from each other:
+
+- `apps/web/about.html` explains the settings, how names are made, how AI was used and where favorites are kept.
+- `apps/web/credits.html` credits the name sources and links to their licenses. JMnedict and Wiktionary require it.
 
 ## Favorites
 
