@@ -210,8 +210,8 @@ header legend {
 
 .group {
   display: flex;
-  align-items: center;
-  gap: 0.25rem;
+  align-items: end;
+  gap: 0.5rem;
 }
 
 .group .slider {
@@ -219,22 +219,37 @@ header legend {
   min-width: 0;
 }
 
+/* Slightly taller than the slider, so it moves down to keep their centers in line. */
 .remove {
-  min-width: 2rem;
-  min-height: 2.5rem;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: -0.125rem;
   padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
+  border: var(--border);
+  background: var(--peach);
   font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* A larger area to tap than the box you see. */
+.remove::after {
+  content: "";
+  position: absolute;
+  inset: -0.55rem;
 }
 
 .remove:hover {
-  color: var(--accent);
+  background: var(--coral);
+  color: var(--on-coral);
 }
 
 .add {
   width: 100%;
+  margin-top: 0.6rem;
   min-height: 2rem;
   padding: 0 0.4rem;
   border: var(--border);
@@ -524,7 +539,21 @@ main.text {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.25rem 0.75rem;
+    padding-bottom: 0.25rem;
     font-size: 0.8125rem;
+  }
+
+  .remove {
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: -0.25rem;
+  }
+
+  /* In line with the remove button when it shares a row with a slider. */
+  .add {
+    align-self: end;
+    height: 2rem;
+    margin-bottom: -0.25rem;
   }
 
   .fields {
