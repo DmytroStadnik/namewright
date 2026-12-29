@@ -4,13 +4,13 @@ import { FavoriteList } from "./components/FavoriteList";
 import { NameList } from "./components/NameList";
 import { SettingsForm } from "./components/SettingsForm";
 import { ThemeChoice } from "./components/ThemeChoice";
-import { loadControls, saveControls, type Controls } from "./controls";
-import { AVAILABLE } from "./groups";
-import { fitLocks, toggleLock } from "./locks";
-import { makeNames } from "./names";
-import { browserStore } from "./storage";
-import { useFavorites } from "./useFavorites";
-import { useMessage } from "./useMessage";
+import { loadControls, saveControls, type Controls } from "./storage/controls";
+import { AVAILABLE } from "./logic/groups";
+import { fitLocks, toggleLock } from "./logic/locks";
+import { makeNames } from "./logic/names";
+import { browserStore } from "./storage/store";
+import { useFavorites } from "./hooks/useFavorites";
+import { useMessage } from "./hooks/useMessage";
 
 const store = browserStore();
 

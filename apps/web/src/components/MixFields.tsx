@@ -1,7 +1,7 @@
 import type { GroupId } from "@namegen/core";
-import { MAX_GROUPS, type Controls } from "../controls";
-import { AVAILABLE, LABELS } from "../groups";
-import { addGroup, moveSlider, toPercents } from "../sliders";
+import { MAX_GROUPS, type Controls } from "../storage/controls";
+import { AVAILABLE, LABELS } from "../logic/groups";
+import { addGroup, moveSlider, toPercents } from "../logic/sliders";
 import { Slider } from "./Slider";
 
 type Mix = Pick<Controls, "groups" | "percents">;

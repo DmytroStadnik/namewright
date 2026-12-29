@@ -1,6 +1,6 @@
 import { generateNames, type GeneratedName, type LockedPart, type Settings } from "@namegen/core";
 import { dataset } from "@namegen/data";
-import type { Controls } from "./controls";
+import type { Controls } from "../storage/controls";
 import { randomNumber } from "./random";
 import { toMix } from "./sliders";
 

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from "react";
-import type { Store } from "../storage";
-import { loadTheme, saveTheme, THEMES } from "../theme";
+import type { Store } from "../storage/store";
+import { loadTheme, saveTheme, THEMES } from "../storage/theme";
 import { Choice } from "./Choice";
 
 export function ThemeChoice({ store }: { store: Store | undefined }) {

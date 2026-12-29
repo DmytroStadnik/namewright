@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Store } from "./storage";
+import type { Store } from "./store";
 import { loadTheme, saveTheme, THEMES } from "./theme";
 
 function storeWith(value: string | null): Store {

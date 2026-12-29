@@ -1,5 +1,5 @@
 import type { Settings } from "@namegen/core";
-import { isRecord, readRecord, writeRecord, type Store } from "./storage";
+import { isRecord, readRecord, writeRecord, type Store } from "./store";
 
 export type Favorite = {
   id: string;

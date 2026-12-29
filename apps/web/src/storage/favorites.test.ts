@@ -2,7 +2,7 @@ import { perGroup, type GroupId } from "@namegen/core";
 import { describe, expect, it } from "vitest";
 import { loadControls, saveControls } from "./controls";
 import { loadFavorites, saveFavorites, type Favorite } from "./favorites";
-import type { Store } from "./storage";
+import type { Store } from "./store";
 
 function storeWith(value: string | null): Store & { value: string | null } {
   return {

@@ -1,4 +1,4 @@
-import { LENGTHS, NAME_TYPES, SOUNDS, type Controls } from "../controls";
+import { LENGTHS, NAME_TYPES, SOUNDS, type Controls } from "../storage/controls";
 import { Choice } from "./Choice";
 import { MixFields } from "./MixFields";
 import { Slider } from "./Slider";

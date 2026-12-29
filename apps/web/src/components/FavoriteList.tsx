@@ -1,4 +1,4 @@
-import type { Favorite } from "../favorites";
+import type { Favorite } from "../storage/favorites";
 
 export function FavoriteList(props: {
   favorites: Favorite[];

@@ -1,6 +1,6 @@
 import type { GroupId, Length, NameType, Sound } from "@namegen/core";
-import { toPercents, type Percents } from "./sliders";
-import { isRecord, readRecord, writeRecord, type Store } from "./storage";
+import { toPercents, type Percents } from "../logic/sliders";
+import { isRecord, readRecord, writeRecord, type Store } from "./store";
 
 export const NAME_TYPES: readonly NameType[] = ["character", "clan", "place", "word"];
 export const LENGTHS: readonly Length[] = ["short", "medium", "long"];

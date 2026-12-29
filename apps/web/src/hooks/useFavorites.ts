@@ -1,8 +1,8 @@
 import type { Settings } from "@namegen/core";
 import { useState } from "react";
-import { loadFavorites, saveFavorites, type Favorite } from "./favorites";
-import { randomNumber } from "./random";
-import type { Store } from "./storage";
+import { loadFavorites, saveFavorites, type Favorite } from "../storage/favorites";
+import { randomNumber } from "../logic/random";
+import type { Store } from "../storage/store";
 
 /** The saved names, newest first. `onSaveFailed` runs when the browser refuses to save. */
 export function useFavorites(store: Store | undefined, onSaveFailed: () => void) {

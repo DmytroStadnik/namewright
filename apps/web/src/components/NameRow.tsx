@@ -1,5 +1,5 @@
 import type { GeneratedName, LockedPart } from "@namegen/core";
-import { isLocked } from "../locks";
+import { isLocked } from "../logic/locks";
 
 /** One name. Each part is a button that locks it. */
 export function NameRow(props: {
