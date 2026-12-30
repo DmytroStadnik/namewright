@@ -93,6 +93,19 @@ const TABLES: Record<GroupId, AffixTable> = {
     masculine: ["han", "jan", "alp", "er", "tekin"],
     feminine: ["nur", "gul", "ay", "su", "iye"],
   },
+  hebrew: {
+    clan: ["Ben ", "Bar ", "oni", "ani", "eli", "avi", "uri", "zion", "tov", "almi"],
+    place: ["Beit ", "Ramat ", "Kfar ", "Givat ", "Ein ", "Tel ", "iya", "ona", "ayim", "on"],
+    masculine: ["el", "yahu", "ram", "on", "adav"],
+    feminine: ["a", "it", "at", "iya", "ela"],
+  },
+  korean: {
+    // Two-syllable surnames such as Namgung and Hwangbo, then "ssi" and "ga" for a family.
+    clan: ["gung", "bo", "gal", "gong", "mun", "go", "bang", "jeon", "ssi", "ga"],
+    place: ["san", "ju", "won", "do", "gang", "chun", "po", "ri", "sung", "dong"],
+    masculine: ["ho", "jun", "seok", "hun", "sik"],
+    feminine: ["hi", "mi", "ja", "suk", "ran"],
+  },
   luganda: {
     clan: ["wanga", "kasa", "bula", "nja", "mba", "ggwa", "nyi", "zzi", "ga", "lwa"],
     place: ["pala", "saka", "yana", "tebbe", "kono", "yunga", "ddo", "rere", "gala", "nja"],

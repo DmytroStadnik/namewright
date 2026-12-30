@@ -19,6 +19,8 @@ export type BuildOptions = {
   minCount: number;
   /** Gives given names, surnames and places the same total weight. */
   balanceKinds: boolean;
+  /** For names that are nearly all of two syllables: each part may also be used in the middle. */
+  twoSyllables?: boolean;
 };
 
 const POSITIONS: Position[] = ["start", "mid", "end"];
@@ -71,9 +73,13 @@ function nameWeights(names: NameList, balanceKinds: boolean): Map<string, number
   );
 }
 
-function positionsOf(index: number, count: number): Position[] {
+function positionsOf(index: number, count: number, twoSyllables: boolean): Position[] {
   if (count === 1) {
-    return ["start", "end"];
+    return twoSyllables ? POSITIONS : ["start", "end"];
+  }
+
+  if (twoSyllables && count === 2) {
+    return [index === 0 ? "start" : "end", "mid"];
   }
 
   return [index === 0 ? "start" : index === count - 1 ? "end" : "mid"];
@@ -110,7 +116,7 @@ export function buildGroup(
         end: { count: 0, weight: 0 },
       };
 
-      for (const position of positionsOf(i, parts.length)) {
+      for (const position of positionsOf(i, parts.length, options.twoSyllables ?? false)) {
         entry[position].count++;
         entry[position].weight += weight;
       }

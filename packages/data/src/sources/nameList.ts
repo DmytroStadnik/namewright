@@ -21,17 +21,26 @@ export function parseCsv(text: string): RawName[] {
   });
 }
 
-const RUSSIAN_ENDINGS: Record<string, RegExp> = {
+const EUROPEAN_SURNAMES =
+  /(man|berg|feld|baum|te[iy]n|boim|blum|(?<!t)(son|o[vf])|sk[iy]|shvili|vi(ch|tz|ts)|[fp]?shitz|[bdkr]k?in|go?lin|kel|landau|gros|gotfrid|gilbert|lauber|petrosyan|rozental|sanders|sprinzak|trumpeldor|korfu|kalonimus|a[yi]zenkot|ra[pf]+oport|jugend|hilf|grad|singer|pirie|farkash|raichel|pevsner|hirsh|kushnir|marg[uo]lie?s)$/;
+
+const FOREIGN_SURNAMES: Record<string, RegExp> = {
   // Russian surnames in Ukrainian spelling. Native ones end in "ів" and "ин" instead.
   UA: /([оеє]ва?|[ії]на?)$/,
   // The feminine form, as in "Marešová". Without its accent it reads as Russian.
   CZ: /ov[aá]?$/,
   SK: /ov[aá]?$/,
+  // Yiddish, Slavic and Georgian surnames, which many Israelis have: "Goldberg".
+  IL: EUROPEAN_SURNAMES,
+  HE: EUROPEAN_SURNAMES,
 };
 
-/** Surnames that would make the Slavic group sound Russian. */
-export function soundsRussian({ name, kind, country }: RawName): boolean {
-  return kind === "surname" && (RUSSIAN_ENDINGS[country]?.test(name.normalize("NFC").toLowerCase()) ?? false);
+/** Surnames that would make the Slavic group sound Russian, or the Hebrew one European. */
+export function soundsForeign({ name, kind, country }: RawName): boolean {
+  // Without the mark for stress, as in "Bérman".
+  const text = name.normalize("NFD").replace(/\u0301/g, "").normalize("NFC").toLowerCase();
+
+  return kind === "surname" && (FOREIGN_SURNAMES[country]?.test(text) ?? false);
 }
 
 export function addName(list: NameList, text: string, kind: Kind): void {

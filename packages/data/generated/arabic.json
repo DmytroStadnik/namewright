@@ -4,2046 +4,2039 @@
   {
    "text": "ra",
    "weights": {
-    "start": 0.0336581,
-    "mid": 0.0694184,
-    "end": 0.0266667
+    "start": 0.031617,
+    "mid": 0.0760668,
+    "end": 0.0301035
    }
   },
   {
    "text": "ma",
    "weights": {
-    "start": 0.0301151,
-    "mid": 0.0637899,
-    "end": 0.0219048
+    "start": 0.034327,
+    "mid": 0.0667904,
+    "end": 0.0216369
    }
   },
   {
    "text": "ni",
    "weights": {
-    "start": 0.00354296,
-    "mid": 0.0243902,
-    "end": 0.0685714
+    "start": 0.00361337,
+    "mid": 0.0222635,
+    "end": 0.0677328
    }
   },
   {
    "text": "sa",
    "weights": {
-    "start": 0.0504872,
-    "mid": 0.0375235,
-    "end": 0.0104762
-   }
-  },
-  {
-   "text": "ri",
-   "weights": {
-    "start": 0.0044287,
-    "mid": 0.0356473,
-    "end": 0.0533333
-   }
-  },
-  {
-   "text": "na",
-   "weights": {
-    "start": 0.0354296,
-    "mid": 0.0225141,
-    "end": 0.0257143
-   }
-  },
-  {
-   "text": "ha",
-   "weights": {
-    "start": 0.0372011,
-    "mid": 0.0337711,
-    "end": 0.012381
-   }
-  },
-  {
-   "text": "la",
-   "weights": {
-    "start": 0.0168291,
-    "mid": 0.0487805,
-    "end": 0.0209524
+    "start": 0.0469738,
+    "mid": 0.0278293,
+    "end": 0.0103481
    }
   },
   {
    "text": "di",
    "weights": {
-    "start": 0.00620018,
-    "mid": 0.0300188,
-    "end": 0.0371429
+    "start": 0.0063234,
+    "mid": 0.0352505,
+    "end": 0.0442145
+   }
+  },
+  {
+   "text": "na",
+   "weights": {
+    "start": 0.037037,
+    "mid": 0.0185529,
+    "end": 0.0206961
+   }
+  },
+  {
+   "text": "ri",
+   "weights": {
+    "start": 0.00271003,
+    "mid": 0.0371058,
+    "end": 0.0442145
+   }
+  },
+  {
+   "text": "la",
+   "weights": {
+    "start": 0.0189702,
+    "mid": 0.0500928,
+    "end": 0.0188147
+   }
+  },
+  {
+   "text": "ha",
+   "weights": {
+    "start": 0.0352304,
+    "mid": 0.025974,
+    "end": 0.0122295
    }
   },
   {
    "text": "ba",
    "weights": {
-    "start": 0.0248007,
-    "mid": 0.0412758,
-    "end": 0.0104762
+    "start": 0.0234869,
+    "mid": 0.0408163,
+    "end": 0.0103481
    }
   },
   {
    "text": "li",
    "weights": {
-    "mid": 0.0337711,
-    "end": 0.0380952
-   }
-  },
-  {
-   "text": "sha",
-   "weights": {
-    "start": 0.0274579,
-    "mid": 0.0168856,
-    "end": 0.0047619
+    "mid": 0.0352505,
+    "end": 0.0348071
    }
   },
   {
    "text": "mi",
    "weights": {
-    "start": 0.00620018,
-    "mid": 0.0206379,
-    "end": 0.0219048
-   }
-  },
-  {
-   "text": "mu",
-   "weights": {
-    "start": 0.0274579,
-    "mid": 0.0187617
-   }
-  },
-  {
-   "text": "da",
-   "weights": {
-    "start": 0.00708592,
-    "mid": 0.0281426,
-    "end": 0.0161905
-   }
-  },
-  {
-   "text": "fa",
-   "weights": {
-    "start": 0.0212578,
-    "mid": 0.0131332,
-    "end": 0.00761905
+    "start": 0.00722674,
+    "mid": 0.0222635,
+    "end": 0.0225776
    }
   },
   {
    "text": "wa",
    "weights": {
-    "start": 0.020372,
-    "mid": 0.0187617,
-    "end": 0.00571429
-   }
-  },
-  {
-   "text": "bi",
-   "weights": {
-    "mid": 0.0168856,
-    "end": 0.027619
-   }
-  },
-  {
-   "text": "si",
-   "weights": {
-    "start": 0.00531444,
-    "mid": 0.0150094,
-    "end": 0.0209524
+    "start": 0.0234869,
+    "mid": 0.0185529,
+    "end": 0.00658514
    }
   },
   {
    "text": "ta",
    "weights": {
-    "start": 0.020372,
-    "mid": 0.0243902
+    "start": 0.0216802,
+    "mid": 0.0278293,
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "fa",
+   "weights": {
+    "start": 0.0225836,
+    "mid": 0.012987,
+    "end": 0.0084666
+   }
+  },
+  {
+   "text": "da",
+   "weights": {
+    "start": 0.00722674,
+    "mid": 0.0278293,
+    "end": 0.0159925
+   }
+  },
+  {
+   "text": "bi",
+   "weights": {
+    "start": 0.00271003,
+    "mid": 0.0204082,
+    "end": 0.0235183
+   }
+  },
+  {
+   "text": "sha",
+   "weights": {
+    "start": 0.0252936,
+    "mid": 0.0111317,
+    "end": 0.00470367
+   }
+  },
+  {
+   "text": "mu",
+   "weights": {
+    "start": 0.0261969,
+    "mid": 0.0166976
    }
   },
   {
    "text": "ka",
    "weights": {
-    "start": 0.0221435,
-    "mid": 0.011257,
-    "end": 0.00380952
+    "start": 0.0198735,
+    "mid": 0.0185529,
+    "end": 0.00470367
    }
   },
   {
-   "text": "ne",
+   "text": "si",
    "weights": {
-    "start": 0.00354296,
-    "mid": 0.00562852,
-    "end": 0.0247619
-   }
-  },
-  {
-   "text": "lah",
-   "weights": {
-    "end": 0.0304762
-   }
-  },
-  {
-   "text": "hi",
-   "weights": {
-    "start": 0.00620018,
-    "mid": 0.0281426,
-    "end": 0.00857143
-   }
-  },
-  {
-   "text": "ja",
-   "weights": {
-    "start": 0.020372,
-    "mid": 0.00938086,
-    "end": 0.00285714
+    "start": 0.00542005,
+    "mid": 0.0148423,
+    "end": 0.0197554
    }
   },
   {
    "text": "ya",
    "weights": {
-    "start": 0.00974314,
-    "mid": 0.011257,
-    "end": 0.0133333
+    "start": 0.00993677,
+    "mid": 0.0185529,
+    "end": 0.0131703
+   }
+  },
+  {
+   "text": "lah",
+   "weights": {
+    "end": 0.0301035
+   }
+  },
+  {
+   "text": "hi",
+   "weights": {
+    "start": 0.0063234,
+    "mid": 0.0278293,
+    "end": 0.0084666
+   }
+  },
+  {
+   "text": "ja",
+   "weights": {
+    "start": 0.0198735,
+    "mid": 0.00927644,
+    "end": 0.00376294
    }
   },
   {
    "text": "za",
    "weights": {
-    "start": 0.0141718,
-    "mid": 0.0187617,
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "ab",
-   "weights": {
-    "start": 0.0248007
+    "start": 0.0189702,
+    "mid": 0.0148423
    }
   },
   {
    "text": "fi",
    "weights": {
-    "start": 0.00265722,
-    "mid": 0.0150094,
-    "end": 0.0152381
+    "start": 0.00271003,
+    "mid": 0.0166976,
+    "end": 0.0150517
    }
   },
   {
-   "text": "kha",
+   "text": "ne",
    "weights": {
-    "start": 0.0168291,
-    "mid": 0.00562852,
-    "end": 0.00285714
+    "mid": 0.00556586,
+    "end": 0.0235183
    }
   },
   {
    "text": "wi",
    "weights": {
-    "end": 0.0238095
+    "end": 0.0263405
    }
   },
   {
-   "text": "ti",
+   "text": "ab",
    "weights": {
-    "mid": 0.0206379,
-    "end": 0.0114286
+    "start": 0.0243902
+   }
+  },
+  {
+   "text": "kha",
+   "weights": {
+    "start": 0.0162602,
+    "mid": 0.00556586,
+    "end": 0.0028222
    }
   },
   {
    "text": "bu",
    "weights": {
-    "start": 0.0150576,
-    "mid": 0.00562852
-   }
-  },
-  {
-   "text": "zi",
-   "weights": {
-    "start": 0.00354296,
-    "mid": 0.0131332,
-    "end": 0.00857143
-   }
-  },
-  {
-   "text": "qa",
-   "weights": {
-    "start": 0.00974314,
-    "mid": 0.0150094
-   }
-  },
-  {
-   "text": "su",
-   "weights": {
-    "start": 0.0124004,
-    "mid": 0.00750469
+    "start": 0.0171635,
+    "mid": 0.00556586
    }
   },
   {
    "text": "ki",
    "weights": {
-    "mid": 0.011257,
-    "end": 0.00952381
+    "start": 0.00361337,
+    "mid": 0.0111317,
+    "end": 0.00940734
+   }
+  },
+  {
+   "text": "zi",
+   "weights": {
+    "start": 0.00451671,
+    "mid": 0.0111317,
+    "end": 0.0084666
+   }
+  },
+  {
+   "text": "qa",
+   "weights": {
+    "start": 0.0108401,
+    "mid": 0.0111317
+   }
+  },
+  {
+   "text": "ti",
+   "weights": {
+    "mid": 0.0166976,
+    "end": 0.0084666
    }
   },
   {
    "text": "al",
    "weights": {
-    "start": 0.0132861
-   }
-  },
-  {
-   "text": "han",
-   "weights": {
-    "start": 0.00265722,
-    "mid": 0.00938086,
-    "end": 0.00571429
+    "start": 0.0153568
    }
   },
   {
    "text": "mah",
    "weights": {
-    "start": 0.0088574,
-    "end": 0.00380952
-   }
-  },
-  {
-   "text": "rah",
-   "weights": {
-    "start": 0.0044287,
-    "mid": 0.00562852,
-    "end": 0.00571429
-   }
-  },
-  {
-   "text": "ru",
-   "weights": {
-    "start": 0.00620018,
-    "mid": 0.0131332
-   }
-  },
-  {
-   "text": "as",
-   "weights": {
-    "start": 0.0115146
-   }
-  },
-  {
-   "text": "du",
-   "weights": {
-    "start": 0.00797166,
-    "mid": 0.00750469
-   }
-  },
-  {
-   "text": "far",
-   "weights": {
-    "start": 0.00531444,
-    "end": 0.00666667
-   }
-  },
-  {
-   "text": "gha",
-   "weights": {
-    "start": 0.0115146
-   }
-  },
-  {
-   "text": "ham",
-   "weights": {
-    "start": 0.00620018,
-    "mid": 0.011257
-   }
-  },
-  {
-   "text": "man",
-   "weights": {
-    "start": 0.00354296,
-    "end": 0.00857143
-   }
-  },
-  {
-   "text": "me",
-   "weights": {
-    "start": 0.00620018,
-    "mid": 0.00562852,
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "mo",
-   "weights": {
-    "start": 0.0115146
-   }
-  },
-  {
-   "text": "ben",
-   "weights": {
-    "start": 0.0106289
-   }
-  },
-  {
-   "text": "el",
-   "weights": {
-    "start": 0.00531444,
-    "end": 0.00571429
-   }
-  },
-  {
-   "text": "mar",
-   "weights": {
-    "start": 0.00620018,
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "be",
-   "weights": {
-    "start": 0.00974314
-   }
-  },
-  {
-   "text": "chi",
-   "weights": {
-    "end": 0.0104762
-   }
-  },
-  {
-   "text": "din",
-   "weights": {
-    "end": 0.0104762
-   }
-  },
-  {
-   "text": "ji",
-   "weights": {
-    "end": 0.0104762
-   }
-  },
-  {
-   "text": "re",
-   "weights": {
-    "start": 0.00354296,
-    "mid": 0.0131332
+    "start": 0.00993677,
+    "end": 0.00376294
    }
   },
   {
    "text": "zu",
    "weights": {
-    "start": 0.00974314
+    "start": 0.0135501
    }
   },
   {
-   "text": "hu",
+   "text": "far",
    "weights": {
-    "start": 0.00620018,
-    "mid": 0.00562852
+    "start": 0.00542005,
+    "end": 0.00752587
    }
   },
   {
-   "text": "nas",
+   "text": "gha",
    "weights": {
-    "start": 0.0088574
+    "start": 0.0126468
+   }
+  },
+  {
+   "text": "ru",
+   "weights": {
+    "start": 0.00722674,
+    "mid": 0.0111317
+   }
+  },
+  {
+   "text": "su",
+   "weights": {
+    "start": 0.00903342,
+    "mid": 0.00742115
    }
   },
   {
    "text": "an",
    "weights": {
-    "start": 0.00797166
+    "start": 0.00813008,
+    "end": 0.00376294
    }
   },
   {
-   "text": "bah",
+   "text": "ben",
    "weights": {
-    "end": 0.00857143
+    "start": 0.0117435
    }
   },
   {
-   "text": "has",
+   "text": "ham",
    "weights": {
-    "start": 0.00797166
+    "start": 0.00542005,
+    "mid": 0.012987
    }
   },
   {
-   "text": "ry",
+   "text": "mo",
    "weights": {
-    "end": 0.00857143
+    "start": 0.0117435
+   }
+  },
+  {
+   "text": "as",
+   "weights": {
+    "start": 0.0108401
+   }
+  },
+  {
+   "text": "rah",
+   "weights": {
+    "start": 0.00451671,
+    "end": 0.00658514
+   }
+  },
+  {
+   "text": "du",
+   "weights": {
+    "start": 0.0063234,
+    "mid": 0.00742115
+   }
+  },
+  {
+   "text": "han",
+   "weights": {
+    "start": 0.00271003,
+    "mid": 0.00556586,
+    "end": 0.00470367
+   }
+  },
+  {
+   "text": "man",
+   "weights": {
+    "start": 0.00361337,
+    "end": 0.00658514
+   }
+  },
+  {
+   "text": "mar",
+   "weights": {
+    "start": 0.00542005,
+    "end": 0.00470367
    }
   },
   {
    "text": "ah",
    "weights": {
-    "start": 0.00708592
+    "start": 0.0063234,
+    "end": 0.0028222
    }
   },
   {
-   "text": "az",
+   "text": "be",
    "weights": {
-    "start": 0.00708592
+    "start": 0.00903342
    }
   },
   {
-   "text": "cha",
+   "text": "chi",
    "weights": {
-    "start": 0.00708592
+    "end": 0.00940734
    }
   },
   {
-   "text": "dal",
+   "text": "hu",
    "weights": {
-    "mid": 0.00750469,
-    "end": 0.00380952
+    "start": 0.00542005,
+    "mid": 0.00742115
    }
   },
   {
-   "text": "ed",
+   "text": "ji",
    "weights": {
-    "mid": 0.00562852,
-    "end": 0.0047619
+    "end": 0.00940734
    }
   },
   {
    "text": "le",
    "weights": {
-    "mid": 0.00938086,
-    "end": 0.00285714
+    "mid": 0.012987,
+    "end": 0.0028222
    }
   },
   {
-   "text": "mad",
+   "text": "me",
    "weights": {
-    "end": 0.00761905
-   }
-  },
-  {
-   "text": "nu",
-   "weights": {
-    "start": 0.00265722,
-    "mid": 0.00938086
+    "start": 0.00451671,
+    "mid": 0.00927644
    }
   },
   {
    "text": "shu",
    "weights": {
-    "start": 0.00708592
-   }
-  },
-  {
-   "text": "am",
-   "weights": {
-    "start": 0.00620018
-   }
-  },
-  {
-   "text": "ga",
-   "weights": {
-    "start": 0.00620018
-   }
-  },
-  {
-   "text": "hai",
-   "weights": {
-    "start": 0.00265722,
-    "mid": 0.00750469
-   }
-  },
-  {
-   "text": "ram",
-   "weights": {
-    "end": 0.00666667
-   }
-  },
-  {
-   "text": "shi",
-   "weights": {
-    "mid": 0.00562852,
-    "end": 0.00380952
-   }
-  },
-  {
-   "text": "ash",
-   "weights": {
-    "start": 0.00531444
-   }
-  },
-  {
-   "text": "bur",
-   "weights": {
-    "start": 0.00265722,
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "dar",
-   "weights": {
-    "end": 0.00571429
-   }
-  },
-  {
-   "text": "del",
-   "weights": {
-    "mid": 0.011257
-   }
-  },
-  {
-   "text": "dul",
-   "weights": {
-    "mid": 0.011257
-   }
-  },
-  {
-   "text": "fe",
-   "weights": {
-    "mid": 0.00562852,
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "had",
-   "weights": {
-    "start": 0.00265722,
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "ju",
-   "weights": {
-    "start": 0.00531444
-   }
-  },
-  {
-   "text": "lu",
-   "weights": {
-    "mid": 0.011257
-   }
-  },
-  {
-   "text": "ly",
-   "weights": {
-    "end": 0.00571429
-   }
-  },
-  {
-   "text": "mal",
-   "weights": {
-    "start": 0.00265722,
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "mas",
-   "weights": {
-    "start": 0.00265722,
-    "mid": 0.00562852
-   }
-  },
-  {
-   "text": "may",
-   "weights": {
-    "start": 0.00531444
-   }
-  },
-  {
-   "text": "qu",
-   "weights": {
-    "start": 0.00531444
-   }
-  },
-  {
-   "text": "san",
-   "weights": {
-    "end": 0.00571429
-   }
-  },
-  {
-   "text": "sar",
-   "weights": {
-    "start": 0.00265722,
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "sem",
-   "weights": {
-    "end": 0.00571429
-   }
-  },
-  {
-   "text": "ser",
-   "weights": {
-    "end": 0.00571429
-   }
-  },
-  {
-   "text": "sim",
-   "weights": {
-    "end": 0.00571429
+    "start": 0.00903342
    }
   },
   {
    "text": "tu",
    "weights": {
-    "start": 0.00531444
+    "start": 0.0063234,
+    "mid": 0.00556586
    }
   },
   {
-   "text": "yah",
+   "text": "az",
    "weights": {
-    "end": 0.00571429
+    "start": 0.00813008
    }
   },
   {
-   "text": "abu",
+   "text": "cha",
    "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "ad",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "ama",
-   "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "ar",
-   "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "che",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "ci",
-   "weights": {
-    "mid": 0.00938086
-   }
-  },
-  {
-   "text": "dy",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "en",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "ho",
-   "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "hus",
-   "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "je",
-   "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "lal",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "lam",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "nia",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "qi",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "ris",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "sab",
-   "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "sam",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "wy",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "yas",
-   "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "yeh",
-   "weights": {
-    "end": 0.0047619
-   }
-  },
-  {
-   "text": "yus",
-   "weights": {
-    "start": 0.0044287
-   }
-  },
-  {
-   "text": "ala",
-   "weights": {
-    "start": 0.00354296
-   }
-  },
-  {
-   "text": "ati",
-   "weights": {
-    "start": 0.00354296
-   }
-  },
-  {
-   "text": "bar",
-   "weights": {
-    "start": 0.00354296
-   }
-  },
-  {
-   "text": "bil",
-   "weights": {
-    "end": 0.00380952
+    "start": 0.00813008
    }
   },
   {
    "text": "dah",
    "weights": {
-    "start": 0.00354296
+    "start": 0.00451671,
+    "end": 0.00376294
    }
   },
   {
-   "text": "dan",
+   "text": "din",
    "weights": {
-    "end": 0.00380952
+    "end": 0.0084666
    }
   },
   {
-   "text": "de",
+   "text": "el",
    "weights": {
-    "mid": 0.00750469
+    "start": 0.00451671,
+    "end": 0.00376294
    }
   },
   {
-   "text": "deh",
+   "text": "has",
    "weights": {
-    "end": 0.00380952
+    "start": 0.00813008
    }
   },
   {
-   "text": "em",
+   "text": "nas",
    "weights": {
-    "end": 0.00380952
+    "start": 0.00813008
    }
   },
   {
-   "text": "er",
+   "text": "re",
    "weights": {
-    "end": 0.00380952
+    "start": 0.00361337,
+    "mid": 0.00927644
    }
   },
   {
-   "text": "es",
+   "text": "am",
    "weights": {
-    "start": 0.00354296
+    "start": 0.00722674
    }
   },
   {
-   "text": "hab",
+   "text": "bah",
    "weights": {
-    "end": 0.00380952
+    "end": 0.00752587
    }
   },
   {
-   "text": "har",
+   "text": "ci",
    "weights": {
-    "start": 0.00354296
+    "mid": 0.00927644,
+    "end": 0.0028222
    }
   },
   {
-   "text": "he",
+   "text": "ed",
    "weights": {
-    "start": 0.00354296
+    "mid": 0.00556586,
+    "end": 0.00470367
    }
   },
   {
-   "text": "ib",
+   "text": "mad",
    "weights": {
-    "start": 0.00354296
+    "end": 0.00752587
    }
   },
   {
-   "text": "jid",
+   "text": "ram",
    "weights": {
-    "end": 0.00380952
+    "end": 0.00752587
    }
   },
   {
-   "text": "lat",
+   "text": "ry",
    "weights": {
-    "end": 0.00380952
+    "end": 0.00752587
    }
   },
   {
-   "text": "leh",
+   "text": "sar",
    "weights": {
-    "end": 0.00380952
+    "start": 0.00361337,
+    "end": 0.00376294
    }
   },
   {
-   "text": "med",
+   "text": "shi",
    "weights": {
-    "end": 0.00380952
+    "mid": 0.00927644,
+    "end": 0.0028222
    }
   },
   {
-   "text": "mer",
+   "text": "yah",
    "weights": {
-    "end": 0.00380952
+    "end": 0.00752587
    }
   },
   {
-   "text": "mon",
+   "text": "ash",
    "weights": {
-    "start": 0.00354296
+    "start": 0.0063234
    }
   },
   {
-   "text": "my",
+   "text": "dal",
    "weights": {
-    "end": 0.00380952
+    "mid": 0.00556586,
+    "end": 0.00376294
    }
   },
   {
-   "text": "nab",
+   "text": "dar",
    "weights": {
-    "end": 0.00380952
+    "end": 0.00658514
    }
   },
   {
-   "text": "ny",
+   "text": "del",
    "weights": {
-    "end": 0.00380952
+    "mid": 0.012987
    }
   },
   {
-   "text": "rar",
+   "text": "ga",
    "weights": {
-    "end": 0.00380952
+    "start": 0.0063234
    }
   },
   {
-   "text": "ria",
+   "text": "hai",
    "weights": {
-    "end": 0.00380952
+    "start": 0.00271003,
+    "mid": 0.00742115
    }
   },
   {
-   "text": "rim",
+   "text": "sam",
    "weights": {
-    "end": 0.00380952
+    "end": 0.00658514
    }
   },
   {
    "text": "se",
    "weights": {
-    "mid": 0.00750469
+    "start": 0.00271003,
+    "mid": 0.00742115
    }
   },
   {
-   "text": "sib",
+   "text": "sim",
    "weights": {
-    "end": 0.00380952
-   }
-  },
-  {
-   "text": "so",
-   "weights": {
-    "start": 0.00354296
-   }
-  },
-  {
-   "text": "tal",
-   "weights": {
-    "start": 0.00354296
-   }
-  },
-  {
-   "text": "tar",
-   "weights": {
-    "end": 0.00380952
-   }
-  },
-  {
-   "text": "taw",
-   "weights": {
-    "start": 0.00354296
-   }
-  },
-  {
-   "text": "tha",
-   "weights": {
-    "start": 0.00354296
-   }
-  },
-  {
-   "text": "tham",
-   "weights": {
-    "end": 0.00380952
+    "end": 0.00658514
    }
   },
   {
    "text": "wan",
    "weights": {
-    "end": 0.00380952
+    "end": 0.00658514
    }
   },
   {
-   "text": "yan",
+   "text": "abu",
    "weights": {
-    "end": 0.00380952
+    "start": 0.00542005
    }
   },
   {
-   "text": "yu",
+   "text": "en",
    "weights": {
-    "start": 0.00354296
+    "end": 0.0056444
    }
   },
   {
-   "text": "zah",
+   "text": "fe",
    "weights": {
-    "start": 0.00354296
+    "mid": 0.00556586,
+    "end": 0.0028222
    }
   },
   {
-   "text": "zam",
+   "text": "had",
    "weights": {
-    "end": 0.00380952
+    "start": 0.00271003,
+    "end": 0.0028222
    }
   },
   {
-   "text": "aba",
+   "text": "ib",
    "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "ag",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "ak",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "ali",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "ami",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "are",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "at",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "awa",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "bab",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "baq",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "bas",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "bel",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "bib",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "by",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "ca",
-   "weights": {
-    "mid": 0.00562852
-   }
-  },
-  {
-   "text": "cem",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "dad",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "dai",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "dam",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "dia",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "do",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "ei",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "ez",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "fah",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "fer",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "fia",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "fik",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "fu",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "fur",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "ghaz",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "ghi",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "hal",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "hos",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "iz",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "jah",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "jar",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "jas",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "kah",
-   "weights": {
-    "start": 0.00265722
+    "start": 0.00542005
    }
   },
   {
    "text": "kar",
    "weights": {
-    "start": 0.00265722
+    "start": 0.00271003,
+    "mid": 0.00556586
    }
   },
   {
-   "text": "khe",
+   "text": "ly",
    "weights": {
-    "start": 0.00265722
+    "end": 0.0056444
    }
   },
   {
-   "text": "khu",
+   "text": "may",
    "weights": {
-    "start": 0.00265722
+    "start": 0.00542005
    }
   },
   {
-   "text": "leb",
+   "text": "qi",
    "weights": {
-    "end": 0.00285714
+    "end": 0.0056444
    }
   },
   {
-   "text": "lem",
+   "text": "san",
    "weights": {
-    "end": 0.00285714
+    "end": 0.0056444
    }
   },
   {
-   "text": "maa",
+   "text": "sem",
    "weights": {
-    "start": 0.00265722
+    "end": 0.0056444
+   }
+  },
+  {
+   "text": "yus",
+   "weights": {
+    "start": 0.00542005
+   }
+  },
+  {
+   "text": "ama",
+   "weights": {
+    "start": 0.00451671
+   }
+  },
+  {
+   "text": "ami",
+   "weights": {
+    "start": 0.00451671
+   }
+  },
+  {
+   "text": "ar",
+   "weights": {
+    "start": 0.00451671
+   }
+  },
+  {
+   "text": "bel",
+   "weights": {
+    "start": 0.00451671
+   }
+  },
+  {
+   "text": "dan",
+   "weights": {
+    "end": 0.00470367
+   }
+  },
+  {
+   "text": "dul",
+   "weights": {
+    "mid": 0.00927644
+   }
+  },
+  {
+   "text": "hus",
+   "weights": {
+    "start": 0.00451671
+   }
+  },
+  {
+   "text": "is",
+   "weights": {
+    "start": 0.00451671
+   }
+  },
+  {
+   "text": "je",
+   "weights": {
+    "start": 0.00451671
+   }
+  },
+  {
+   "text": "lal",
+   "weights": {
+    "end": 0.00470367
+   }
+  },
+  {
+   "text": "lat",
+   "weights": {
+    "end": 0.00470367
+   }
+  },
+  {
+   "text": "lu",
+   "weights": {
+    "mid": 0.00927644
    }
   },
   {
    "text": "mat",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00470367
    }
   },
   {
-   "text": "mil",
+   "text": "nia",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00470367
    }
   },
   {
-   "text": "mus",
+   "text": "nu",
    "weights": {
-    "start": 0.00265722
+    "mid": 0.00927644
    }
   },
   {
-   "text": "naa",
+   "text": "ny",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00470367
    }
   },
   {
-   "text": "nah",
+   "text": "rar",
    "weights": {
-    "start": 0.00265722
+    "end": 0.00470367
    }
   },
   {
-   "text": "naj",
+   "text": "sab",
    "weights": {
-    "start": 0.00265722
+    "start": 0.00451671
    }
   },
   {
-   "text": "nus",
+   "text": "ser",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00470367
    }
   },
   {
-   "text": "on",
+   "text": "yan",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00470367
    }
   },
   {
-   "text": "or",
+   "text": "ad",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00376294
    }
   },
   {
-   "text": "qas",
+   "text": "ala",
    "weights": {
-    "start": 0.00265722
+    "start": 0.00361337
    }
   },
   {
-   "text": "rad",
+   "text": "awa",
    "weights": {
-    "end": 0.00285714
+    "start": 0.00361337
    }
   },
   {
-   "text": "rai",
+   "text": "bib",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00376294
    }
   },
   {
-   "text": "ral",
+   "text": "bil",
    "weights": {
-    "mid": 0.00562852
+    "end": 0.00376294
    }
   },
   {
-   "text": "rif",
+   "text": "by",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "che",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "dia",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "dy",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "em",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "er",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "fai",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "fia",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "ghaz",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "hed",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "ho",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "jid",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "ju",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "khu",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "lam",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "leh",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "mal",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "mas",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "mon",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "my",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "qu",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "ria",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "rim",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "ris",
+   "weights": {
+    "end": 0.00376294
    }
   },
   {
    "text": "ro",
    "weights": {
-    "start": 0.00265722
+    "start": 0.00361337
    }
   },
   {
    "text": "saa",
    "weights": {
-    "start": 0.00265722
+    "start": 0.00361337
    }
   },
   {
-   "text": "sal",
+   "text": "sib",
    "weights": {
-    "start": 0.00265722
+    "end": 0.00376294
    }
   },
   {
-   "text": "sham",
+   "text": "taw",
    "weights": {
-    "start": 0.00265722
+    "start": 0.00361337
    }
   },
   {
-   "text": "shar",
+   "text": "tha",
    "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "shay",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "sin",
-   "weights": {
-    "start": 0.00265722
-   }
-  },
-  {
-   "text": "sir",
-   "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "te",
-   "weights": {
-    "mid": 0.00562852
-   }
-  },
-  {
-   "text": "tib",
-   "weights": {
-    "end": 0.00285714
+    "start": 0.00361337
    }
   },
   {
    "text": "vi",
    "weights": {
-    "end": 0.00285714
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "yeh",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "yu",
+   "weights": {
+    "start": 0.00361337
+   }
+  },
+  {
+   "text": "zan",
+   "weights": {
+    "end": 0.00376294
+   }
+  },
+  {
+   "text": "abi",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "ak",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "are",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "ati",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "bai",
+   "weights": {
+    "mid": 0.00556586
+   }
+  },
+  {
+   "text": "bas",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "bay",
+   "weights": {
+    "mid": 0.00556586
+   }
+  },
+  {
+   "text": "ber",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "bur",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "cem",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "dad",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "de",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "do",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "ei",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "es",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "ez",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "fah",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "fik",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "fiq",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "ge",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "ghi",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "ghir",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "gi",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "hab",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "hal",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "har",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "hei",
+   "weights": {
+    "mid": 0.00556586
+   }
+  },
+  {
+   "text": "hem",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "hid",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "hir",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "hos",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "iz",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "jad",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "jah",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "kad",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "kah",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "kat",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "khe",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "leb",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "mai",
+   "weights": {
+    "mid": 0.00556586
+   }
+  },
+  {
+   "text": "med",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "mid",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "mil",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "mir",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "moa",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "mun",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "mus",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "naa",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "nab",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "naj",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "nasr",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "nis",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "qas",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "ral",
+   "weights": {
+    "mid": 0.00556586
+   }
+  },
+  {
+   "text": "ran",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "saf",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "shah",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "shar",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "shay",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "shid",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "shuk",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "sir",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "so",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "sud",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "tar",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "te",
+   "weights": {
+    "mid": 0.00556586
+   }
+  },
+  {
+   "text": "tham",
+   "weights": {
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "tib",
+   "weights": {
+    "end": 0.0028222
    }
   },
   {
    "text": "waf",
    "weights": {
-    "end": 0.00285714
+    "end": 0.0028222
    }
   },
   {
-   "text": "yad",
+   "text": "was",
    "weights": {
-    "end": 0.00285714
+    "start": 0.00271003
    }
   },
   {
-   "text": "zai",
+   "text": "wy",
    "weights": {
-    "start": 0.00265722
+    "end": 0.0028222
+   }
+  },
+  {
+   "text": "yas",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "zah",
+   "weights": {
+    "start": 0.00271003
+   }
+  },
+  {
+   "text": "zam",
+   "weights": {
+    "end": 0.0028222
    }
   },
   {
    "text": "zat",
    "weights": {
-    "end": 0.00285714
-   }
-  },
-  {
-   "text": "ze",
-   "weights": {
-    "mid": 0.00562852
-   }
-  },
-  {
-   "text": "zia",
-   "weights": {
-    "start": 0.00265722
+    "end": 0.0028222
    }
   }
  ],
  "triples": {
   "^aa": 3,
-  "^ab": 47,
+  "^ab": 45,
   "^ac": 1,
   "^ad": 3,
-  "^af": 4,
-  "^ag": 5,
-  "^ah": 9,
+  "^af": 3,
+  "^ag": 4,
+  "^ah": 8,
   "^ai": 1,
   "^aj": 3,
-  "^ak": 5,
-  "^al": 27,
-  "^am": 21,
+  "^ak": 4,
+  "^al": 30,
+  "^am": 20,
   "^an": 17,
-  "^aq": 3,
-  "^ar": 13,
-  "^as": 24,
-  "^at": 9,
-  "^au": 2,
+  "^aq": 2,
+  "^ar": 12,
+  "^as": 26,
+  "^at": 8,
+  "^au": 3,
   "^aw": 7,
-  "^ay": 8,
+  "^ay": 6,
   "^az": 11,
-  "^ba": 49,
+  "^ba": 45,
   "^be": 33,
-  "^bi": 4,
-  "^bo": 2,
-  "^br": 1,
+  "^bi": 6,
+  "^bo": 3,
+  "^br": 2,
   "^bs": 1,
-  "^bu": 29,
-  "^ch": 25,
+  "^bu": 28,
+  "^ch": 23,
   "^cy": 1,
-  "^da": 24,
-  "^de": 4,
+  "^da": 23,
+  "^de": 5,
   "^dh": 3,
-  "^di": 9,
+  "^di": 8,
   "^dj": 3,
-  "^do": 5,
+  "^do": 4,
   "^dr": 2,
-  "^du": 10,
+  "^du": 8,
+  "^dw": 1,
   "^dz": 1,
   "^ea": 1,
   "^eb": 1,
-  "^ei": 1,
   "^el": 8,
   "^em": 1,
-  "^en": 3,
-  "^er": 1,
-  "^es": 4,
+  "^en": 1,
+  "^er": 3,
+  "^es": 3,
   "^et": 1,
   "^fa": 45,
-  "^fe": 5,
+  "^fe": 2,
   "^fi": 3,
   "^fl": 1,
   "^fo": 2,
   "^fr": 2,
-  "^fu": 5,
-  "^ga": 7,
-  "^ge": 2,
-  "^gh": 29,
-  "^gi": 1,
+  "^fu": 4,
+  "^ga": 8,
+  "^ge": 3,
+  "^gh": 31,
+  "^gi": 2,
   "^gw": 1,
-  "^ha": 86,
-  "^he": 7,
-  "^hi": 9,
-  "^ho": 10,
+  "^ha": 80,
+  "^he": 4,
+  "^hi": 11,
+  "^ho": 9,
   "^hr": 2,
   "^hu": 16,
   "^hy": 1,
-  "^ib": 4,
-  "^id": 2,
-  "^ih": 1,
-  "^ik": 1,
-  "^im": 6,
+  "^ib": 6,
+  "^id": 1,
+  "^ik": 2,
+  "^im": 4,
   "^in": 2,
   "^iq": 1,
-  "^is": 3,
+  "^is": 6,
   "^it": 2,
-  "^iy": 1,
   "^iz": 4,
-  "^ja": 35,
+  "^ja": 36,
   "^je": 5,
-  "^ji": 2,
+  "^ji": 1,
   "^jn": 1,
-  "^jo": 2,
-  "^jr": 1,
-  "^ju": 10,
-  "^ka": 42,
+  "^jo": 3,
+  "^ju": 8,
+  "^ka": 43,
   "^ke": 1,
-  "^kh": 39,
-  "^ki": 5,
+  "^kh": 40,
+  "^ki": 7,
   "^ko": 2,
   "^ku": 4,
   "^la": 29,
   "^le": 3,
-  "^li": 1,
   "^lo": 1,
-  "^lu": 2,
-  "^ly": 2,
-  "^ma": 86,
-  "^me": 12,
+  "^lu": 4,
+  "^ly": 1,
+  "^ma": 88,
+  "^mb": 1,
+  "^me": 13,
   "^mh": 1,
-  "^mi": 9,
-  "^mo": 26,
+  "^mi": 12,
+  "^mo": 28,
   "^mr": 1,
-  "^mu": 45,
+  "^mu": 44,
   "^mw": 1,
   "^mz": 1,
-  "^na": 67,
-  "^ne": 8,
+  "^na": 65,
+  "^ne": 6,
   "^ni": 4,
   "^no": 2,
-  "^nu": 4,
-  "^nw": 1,
+  "^nu": 2,
   "^ob": 1,
-  "^om": 3,
+  "^ok": 1,
+  "^om": 2,
   "^on": 1,
-  "^or": 2,
-  "^os": 1,
-  "^ot": 1,
+  "^or": 3,
+  "^os": 3,
+  "^ot": 2,
   "^pa": 1,
   "^pi": 1,
-  "^qa": 19,
-  "^qe": 1,
+  "^qa": 20,
   "^qi": 1,
-  "^qu": 8,
-  "^ra": 51,
-  "^re": 8,
+  "^qu": 7,
+  "^ra": 48,
+  "^re": 9,
   "^ri": 6,
   "^rk": 1,
-  "^ro": 3,
-  "^ru": 8,
-  "^sa": 86,
+  "^ro": 4,
+  "^ru": 9,
+  "^sa": 87,
   "^se": 6,
   "^sf": 1,
   "^sh": 73,
   "^si": 11,
-  "^sk": 1,
-  "^so": 6,
+  "^sl": 1,
+  "^sm": 1,
+  "^so": 5,
   "^sr": 1,
-  "^su": 18,
+  "^su": 13,
   "^sw": 2,
+  "^sy": 1,
   "^ta": 42,
-  "^te": 2,
+  "^te": 1,
   "^th": 7,
-  "^ti": 3,
-  "^tl": 1,
-  "^to": 1,
+  "^ti": 5,
+  "^tl": 2,
   "^tr": 1,
-  "^tu": 10,
+  "^tu": 9,
   "^tw": 1,
   "^ua": 3,
   "^ub": 1,
-  "^ud": 1,
   "^ue": 1,
   "^uh": 1,
   "^um": 1,
-  "^un": 3,
+  "^un": 2,
   "^uq": 1,
   "^us": 3,
   "^ut": 1,
   "^uz": 1,
-  "^wa": 29,
-  "^we": 2,
+  "^wa": 35,
+  "^we": 1,
   "^wi": 3,
-  "^ya": 18,
+  "^ya": 15,
   "^ye": 1,
   "^yu": 10,
-  "^za": 31,
-  "^ze": 4,
+  "^za": 32,
+  "^ze": 3,
   "^zi": 8,
   "^zo": 3,
-  "^zu": 11,
+  "^zu": 15,
+  "^zy": 1,
   "aa$": 12,
   "aab": 1,
-  "aad": 4,
-  "aal": 3,
+  "aad": 5,
+  "aah": 1,
+  "aal": 1,
   "aam": 2,
-  "aan": 1,
   "aaq": 1,
-  "aar": 4,
+  "aar": 3,
   "aas": 2,
-  "aat": 2,
+  "aat": 3,
   "aau": 1,
   "aaz": 1,
-  "ab$": 24,
-  "aba": 16,
+  "ab$": 20,
+  "aba": 14,
   "abb": 11,
-  "abd": 22,
-  "abe": 8,
-  "abh": 2,
-  "abi": 40,
-  "abl": 1,
+  "abd": 21,
+  "abe": 11,
+  "abh": 1,
+  "abi": 37,
+  "abk": 1,
+  "abl": 2,
   "abn": 1,
   "abo": 1,
   "abr": 7,
   "abt": 1,
   "abu": 11,
-  "aby": 2,
-  "acc": 3,
+  "aby": 3,
+  "acc": 2,
   "ace": 6,
-  "ach": 13,
+  "ach": 14,
   "aci": 3,
-  "ad$": 40,
-  "ada": 19,
-  "add": 11,
-  "ade": 9,
-  "adh": 7,
-  "adi": 27,
-  "adj": 2,
+  "ad$": 37,
+  "ada": 18,
+  "add": 13,
+  "ade": 8,
+  "adh": 8,
+  "adi": 33,
+  "adj": 1,
   "adl": 2,
   "ado": 1,
-  "adr": 6,
+  "adr": 7,
   "adt": 1,
   "adv": 1,
   "adw": 1,
   "ady": 1,
-  "aeb": 2,
-  "aed": 4,
-  "aee": 2,
-  "aei": 4,
+  "aeb": 1,
+  "aed": 3,
+  "aee": 4,
+  "aei": 3,
   "ael": 1,
   "aez": 1,
-  "af$": 11,
-  "afa": 12,
-  "afe": 6,
-  "aff": 2,
-  "afi": 22,
+  "af$": 12,
+  "afa": 13,
+  "afe": 5,
+  "aff": 3,
+  "afi": 23,
   "afl": 2,
   "afo": 1,
   "afr": 1,
   "afs": 2,
-  "afu": 5,
+  "aft": 1,
+  "afu": 4,
+  "afw": 1,
   "afy": 1,
-  "ag$": 3,
+  "ag$": 2,
   "aga": 1,
   "agb": 1,
+  "agd": 1,
   "agg": 1,
-  "agh": 17,
-  "agi": 2,
-  "agn": 1,
+  "agh": 15,
+  "agi": 3,
   "agr": 3,
+  "agu": 1,
   "agw": 1,
-  "ah$": 73,
-  "aha": 18,
+  "ah$": 78,
+  "aha": 19,
   "ahb": 6,
-  "ahd": 4,
-  "ahe": 7,
+  "ahd": 6,
+  "ahe": 8,
   "ahf": 2,
-  "ahh": 6,
-  "ahi": 22,
+  "ahh": 5,
+  "ahi": 26,
   "ahj": 1,
   "ahk": 1,
-  "ahl": 10,
+  "ahl": 8,
   "ahm": 19,
-  "ahn": 1,
-  "ahr": 5,
+  "ahr": 6,
   "ahs": 1,
   "aht": 2,
-  "ahu": 1,
+  "ahu": 2,
   "ahv": 1,
-  "ai$": 8,
+  "ai$": 9,
   "aib": 6,
-  "aic": 2,
-  "aid": 9,
+  "aic": 1,
+  "aid": 10,
   "aie": 2,
-  "aif": 4,
+  "aif": 7,
   "aih": 1,
   "aij": 4,
-  "aik": 1,
-  "ail": 7,
-  "aim": 3,
-  "ain": 4,
-  "air": 11,
-  "ais": 4,
-  "ait": 5,
-  "aiv": 1,
-  "aiz": 2,
-  "aj$": 3,
-  "aja": 8,
-  "ajd": 2,
+  "aik": 2,
+  "ail": 8,
+  "aim": 4,
+  "ain": 3,
+  "air": 12,
+  "ais": 8,
+  "ait": 4,
+  "aiz": 3,
+  "aj$": 1,
+  "aja": 7,
+  "ajd": 3,
   "aje": 3,
   "aji": 9,
-  "ajj": 3,
-  "ajr": 5,
-  "aju": 2,
+  "ajj": 1,
+  "ajl": 2,
+  "ajm": 1,
+  "ajr": 4,
+  "aju": 1,
   "ajw": 1,
-  "ajz": 1,
-  "ak$": 9,
-  "aka": 5,
+  "ak$": 11,
+  "aka": 7,
   "akd": 1,
   "ake": 3,
-  "akh": 12,
+  "akh": 8,
   "aki": 11,
-  "akk": 5,
+  "akk": 7,
   "akl": 1,
   "ako": 1,
   "akr": 3,
   "akt": 1,
-  "aku": 1,
-  "akz": 1,
-  "al$": 31,
+  "aku": 2,
+  "al$": 25,
   "ala": 31,
-  "ald": 3,
+  "ald": 5,
   "ale": 12,
-  "alf": 1,
   "alg": 1,
-  "alh": 5,
+  "alh": 4,
   "ali": 40,
   "alj": 1,
-  "all": 27,
-  "alm": 4,
+  "alk": 1,
+  "all": 24,
+  "alm": 3,
   "aln": 1,
   "alo": 1,
   "alq": 2,
-  "als": 1,
+  "als": 2,
   "alt": 1,
-  "alu": 8,
-  "alw": 2,
+  "alu": 5,
+  "alw": 3,
   "aly": 4,
   "alz": 1,
   "am$": 40,
-  "ama": 31,
+  "ama": 27,
+  "amb": 1,
   "amc": 1,
-  "amd": 7,
+  "amd": 6,
   "ame": 12,
   "amh": 2,
   "ami": 29,
-  "amj": 1,
+  "amj": 3,
   "aml": 3,
-  "amm": 12,
+  "amm": 11,
   "amo": 1,
-  "amr": 9,
-  "ams": 1,
-  "amu": 8,
+  "amr": 10,
+  "ams": 2,
+  "amu": 6,
   "amy": 2,
   "amz": 2,
-  "an$": 50,
-  "ana": 12,
+  "an$": 56,
+  "ana": 11,
   "anb": 2,
-  "and": 11,
+  "and": 10,
   "ane": 13,
   "anf": 2,
   "anh": 1,
-  "ani": 64,
+  "ani": 62,
   "anj": 1,
   "anm": 1,
-  "ann": 12,
+  "ann": 9,
   "ano": 2,
-  "anp": 1,
-  "ans": 6,
-  "ant": 2,
+  "ans": 5,
+  "ant": 1,
   "anu": 7,
-  "anv": 1,
   "anw": 1,
   "any": 3,
-  "anz": 3,
+  "anz": 1,
+  "aof": 1,
   "aoo": 1,
   "aos": 1,
   "aq$": 3,
-  "aqa": 3,
+  "aqa": 2,
   "aqb": 1,
-  "aqd": 1,
-  "aqe": 2,
-  "aqi": 4,
+  "aqe": 1,
+  "aqi": 5,
   "aql": 1,
-  "aqq": 4,
+  "aqq": 2,
+  "aqr": 1,
   "aqs": 2,
-  "aqu": 3,
-  "ar$": 43,
-  "ara": 32,
-  "arb": 8,
+  "aqu": 2,
+  "ar$": 46,
+  "ara": 33,
+  "arb": 5,
   "arc": 1,
   "ard": 5,
   "are": 11,
-  "arf": 3,
+  "arf": 2,
   "arg": 2,
-  "arh": 2,
-  "ari": 47,
-  "arj": 1,
-  "ark": 3,
-  "arm": 2,
+  "arh": 3,
+  "ari": 40,
+  "ark": 4,
+  "arm": 3,
   "arn": 2,
   "aro": 4,
   "arq": 1,
   "arr": 14,
   "ars": 2,
   "art": 3,
-  "aru": 7,
+  "aru": 6,
   "arw": 4,
   "ary": 3,
-  "arz": 2,
-  "as$": 12,
+  "arz": 1,
+  "as$": 8,
   "asa": 6,
   "asb": 1,
-  "ase": 7,
-  "ash": 30,
-  "asi": 18,
-  "asl": 3,
-  "asm": 10,
+  "ase": 6,
+  "asg": 1,
+  "ash": 36,
+  "asi": 20,
+  "ask": 1,
+  "asl": 2,
+  "asm": 8,
   "asn": 3,
   "asr": 10,
-  "ass": 38,
-  "ast": 4,
-  "asu": 4,
+  "ass": 36,
+  "ast": 5,
+  "asu": 2,
   "asw": 1,
   "asy": 1,
-  "at$": 23,
+  "at$": 35,
   "ata": 3,
-  "ate": 6,
-  "ath": 13,
-  "ati": 19,
-  "ato": 2,
+  "ate": 7,
+  "ath": 9,
+  "ati": 15,
+  "atm": 1,
+  "ato": 1,
   "ats": 1,
   "att": 8,
-  "atu": 3,
-  "atw": 2,
+  "atu": 4,
+  "atw": 1,
   "atz": 1,
-  "au$": 3,
+  "au$": 2,
   "aua": 1,
-  "aud": 2,
+  "aud": 6,
   "auf": 1,
-  "aui": 8,
+  "aui": 7,
   "auj": 1,
-  "aul": 1,
   "aus": 2,
-  "ava": 4,
-  "avi": 2,
-  "awa": 19,
+  "aut": 1,
+  "ava": 3,
+  "avi": 3,
+  "avu": 1,
+  "awa": 21,
+  "awd": 1,
   "awf": 4,
   "awh": 2,
-  "awi": 25,
-  "awk": 2,
-  "awl": 4,
+  "awi": 30,
+  "awl": 3,
   "awn": 1,
-  "awq": 1,
   "awr": 1,
   "aws": 2,
+  "awt": 1,
   "awu": 1,
   "aww": 1,
-  "awy": 5,
+  "awy": 3,
   "awz": 1,
-  "ay$": 3,
-  "aya": 20,
-  "ayb": 3,
+  "ay$": 2,
+  "aya": 17,
+  "ayb": 2,
   "ayc": 1,
-  "ayd": 6,
-  "aye": 17,
-  "ayf": 3,
+  "ayd": 5,
+  "aye": 12,
+  "ayf": 1,
   "ayh": 2,
   "ayk": 2,
-  "ayl": 4,
+  "ayl": 2,
   "aym": 7,
   "ayn": 1,
   "ayr": 5,
-  "ays": 8,
+  "ays": 9,
   "ayt": 2,
   "ayu": 1,
-  "ayy": 7,
-  "az$": 5,
-  "aza": 9,
-  "aze": 4,
-  "azh": 2,
-  "azi": 14,
+  "ayy": 10,
+  "az$": 2,
+  "aza": 8,
+  "azd": 1,
+  "aze": 6,
+  "azh": 1,
+  "azi": 13,
   "azl": 1,
-  "azm": 5,
+  "azm": 8,
   "azn": 1,
   "azo": 1,
-  "azr": 2,
+  "azr": 3,
   "azu": 1,
-  "azw": 2,
+  "azw": 3,
+  "azy": 1,
   "azz": 5,
   "ba$": 11,
-  "baa": 4,
-  "bab": 5,
+  "baa": 3,
+  "bab": 3,
   "bac": 2,
-  "bad": 8,
+  "bad": 10,
   "bag": 3,
   "bah": 16,
-  "bai": 3,
-  "bak": 3,
-  "bal": 6,
-  "ban": 12,
+  "bai": 5,
+  "bak": 2,
+  "bal": 7,
+  "ban": 10,
   "baq": 3,
-  "bar": 16,
+  "bar": 15,
   "bas": 13,
   "bat": 4,
-  "baw": 3,
-  "bay": 5,
-  "baz": 3,
-  "bba": 11,
+  "baw": 2,
+  "bay": 7,
+  "bba": 9,
   "bbu": 3,
   "bd$": 1,
   "bda": 1,
   "bde": 8,
-  "bdo": 2,
+  "bdo": 1,
   "bdu": 10,
   "bec": 1,
-  "bed": 2,
-  "bee": 2,
-  "beh": 2,
-  "bei": 4,
+  "bed": 1,
+  "bee": 3,
+  "bei": 2,
   "bej": 1,
-  "bel": 6,
-  "ben": 19,
-  "ber": 3,
-  "bes": 4,
-  "bet": 1,
+  "bel": 7,
+  "ben": 21,
+  "ber": 5,
+  "bes": 2,
+  "bet": 2,
   "beu": 1,
   "bey": 2,
-  "bha": 1,
   "bhi": 3,
-  "bi$": 29,
+  "bi$": 25,
   "bia": 2,
-  "bib": 5,
-  "bid": 3,
+  "bib": 7,
+  "bid": 4,
   "bie": 1,
-  "bih": 4,
+  "bih": 3,
   "bil": 8,
-  "bin": 2,
-  "bir": 2,
-  "bis": 2,
+  "bin": 3,
+  "bir": 1,
+  "bis": 4,
   "bit": 3,
   "biu": 1,
-  "bla": 1,
-  "bli": 2,
+  "bka": 1,
+  "bla": 2,
+  "bli": 1,
   "bly": 1,
   "bna": 1,
   "bnu": 1,
   "boi": 1,
-  "bol": 2,
+  "bol": 1,
   "boo": 2,
+  "bor": 1,
   "br$": 1,
-  "bra": 5,
+  "bra": 9,
   "bre": 1,
   "bri": 1,
   "bro": 1,
@@ -2052,73 +2045,75 @@
   "bse": 1,
   "bta": 1,
   "bti": 3,
-  "bua": 4,
+  "bua": 3,
   "bub": 2,
-  "bud": 6,
+  "bud": 5,
   "bug": 1,
   "buh": 4,
   "buj": 1,
-  "buk": 4,
-  "bul": 5,
-  "bum": 2,
-  "bun": 4,
-  "bur": 6,
-  "bus": 3,
+  "buk": 3,
+  "bul": 4,
+  "bum": 4,
+  "bun": 5,
+  "bur": 5,
+  "bus": 4,
   "but": 3,
   "buz": 3,
-  "by$": 3,
+  "by$": 4,
   "byl": 1,
-  "cac": 2,
+  "cac": 1,
   "cal": 2,
   "can": 1,
-  "cca": 2,
+  "cca": 1,
   "ccu": 1,
   "cef": 2,
   "cel": 1,
   "cem": 4,
   "cer": 2,
-  "ch$": 2,
-  "cha": 20,
-  "che": 14,
-  "chi": 15,
+  "ch$": 1,
+  "cha": 18,
+  "che": 11,
+  "chi": 16,
+  "chn": 1,
   "chr": 2,
-  "chu": 3,
-  "ci$": 2,
+  "chu": 2,
+  "ci$": 3,
   "cim": 1,
   "cin": 3,
   "cir": 1,
+  "ck$": 1,
   "cuc": 1,
   "cyn": 1,
   "da$": 17,
-  "daa": 1,
-  "dab": 4,
+  "dab": 3,
   "dac": 2,
   "dad": 3,
   "dae": 1,
   "daf": 2,
   "dag": 1,
-  "dah": 6,
-  "dai": 4,
+  "dah": 10,
+  "dai": 3,
   "dak": 2,
-  "dal": 12,
-  "dam": 6,
+  "dal": 11,
+  "dam": 4,
   "dan": 14,
-  "dar": 8,
+  "dar": 10,
   "das": 1,
-  "dat": 1,
-  "dau": 2,
-  "daw": 3,
-  "day": 2,
+  "dat": 2,
+  "dau": 3,
+  "dav": 1,
+  "daw": 4,
+  "day": 1,
   "dba": 1,
-  "dch": 1,
   "dda": 7,
+  "dde": 1,
   "ddi": 14,
-  "ddu": 3,
-  "de$": 2,
-  "deb": 1,
+  "ddu": 4,
+  "de$": 1,
+  "deb": 2,
   "dee": 2,
   "deg": 1,
-  "deh": 4,
+  "deh": 2,
   "dek": 1,
   "del": 9,
   "dem": 1,
@@ -2126,175 +2121,183 @@
   "des": 1,
   "dew": 1,
   "dh$": 1,
-  "dha": 9,
-  "dhi": 5,
+  "dha": 7,
+  "dhi": 6,
   "dhl": 1,
-  "di$": 39,
-  "dia": 6,
-  "die": 3,
+  "dho": 1,
+  "dhu": 1,
+  "di$": 47,
+  "dia": 7,
+  "dib": 1,
+  "die": 2,
+  "dig": 1,
+  "dih": 1,
   "dij": 1,
   "dik": 2,
-  "dil": 1,
-  "dim": 4,
+  "dil": 2,
+  "dim": 5,
   "din": 18,
   "diq": 1,
-  "dir": 7,
+  "dir": 6,
   "dis": 1,
   "dit": 1,
-  "diy": 2,
-  "dja": 7,
-  "dje": 2,
-  "dji": 2,
+  "diy": 3,
+  "dj$": 1,
+  "dja": 6,
+  "dje": 3,
+  "dji": 3,
   "dky": 1,
   "dli": 3,
+  "dod": 1,
   "dog": 1,
   "doh": 1,
-  "dol": 3,
+  "dol": 2,
   "don": 1,
-  "dos": 2,
+  "dos": 1,
+  "dqi": 1,
   "dr$": 3,
-  "dra": 2,
+  "dra": 3,
   "dri": 5,
   "dro": 1,
   "dsi": 1,
   "dta": 1,
-  "du$": 1,
-  "dua": 4,
+  "du$": 2,
+  "dua": 5,
   "dub": 1,
-  "duc": 1,
   "dud": 2,
-  "duh": 1,
-  "dui": 1,
-  "dul": 8,
+  "duh": 2,
+  "dul": 6,
   "dum": 1,
   "dun": 3,
-  "duq": 1,
   "dur": 4,
   "dus": 4,
   "duw": 1,
   "dvi": 1,
-  "dwa": 1,
+  "dwa": 2,
+  "dwe": 1,
   "dwn": 1,
-  "dy$": 5,
+  "dy$": 4,
+  "dya": 1,
   "dzi": 1,
   "ead": 1,
-  "eb$": 10,
-  "eba": 4,
-  "ebb": 3,
-  "ebe": 2,
+  "eb$": 11,
+  "eba": 5,
+  "ebb": 1,
+  "ebe": 1,
   "ebi": 2,
-  "ebl": 1,
   "ebu": 2,
   "eby": 1,
-  "ech": 1,
+  "ech": 2,
   "eci": 1,
-  "ed$": 20,
+  "eck": 1,
+  "ed$": 21,
   "eda": 3,
-  "edc": 1,
-  "edd": 5,
-  "ede": 2,
-  "edi": 6,
-  "edj": 2,
+  "edd": 7,
+  "ede": 1,
+  "edi": 8,
+  "edj": 4,
   "edk": 1,
   "edl": 1,
-  "edu": 3,
-  "edy": 1,
+  "edr": 1,
+  "edu": 1,
   "ee$": 1,
-  "eeb": 1,
+  "eeb": 2,
   "eed": 3,
+  "eei": 1,
   "eej": 1,
-  "eek": 1,
-  "eel": 5,
-  "eem": 4,
-  "een": 6,
+  "eek": 2,
+  "eel": 3,
+  "eem": 5,
+  "een": 7,
   "eer": 3,
-  "ees": 2,
+  "ees": 1,
   "eez": 1,
-  "ef$": 7,
+  "ef$": 5,
+  "efe": 1,
+  "efl": 1,
   "efr": 1,
   "eg$": 1,
-  "ega": 2,
   "egg": 1,
   "egh": 3,
-  "eh$": 26,
+  "eh$": 23,
   "eha": 5,
   "ehd": 1,
   "ehi": 1,
-  "ehm": 2,
-  "ehn": 1,
+  "ehm": 1,
   "ehr": 1,
   "eht": 1,
   "ei$": 4,
-  "eib": 2,
+  "eib": 1,
   "eid": 5,
   "eif": 1,
   "eik": 4,
   "eil": 3,
-  "eim": 3,
-  "ein": 6,
-  "eir": 6,
-  "eis": 2,
+  "eim": 2,
+  "ein": 7,
+  "eir": 5,
+  "eis": 1,
   "ej$": 2,
   "eji": 2,
   "ejm": 1,
+  "ejr": 1,
   "ek$": 4,
   "ekh": 3,
   "eki": 1,
   "ekk": 1,
-  "ekr": 2,
+  "ekr": 1,
   "el$": 14,
-  "ela": 2,
-  "elb": 4,
+  "ela": 3,
+  "elb": 2,
   "elc": 1,
-  "ele": 2,
+  "ele": 1,
   "elf": 1,
   "elg": 2,
   "elh": 2,
-  "eli": 6,
-  "elk": 5,
-  "ell": 3,
+  "eli": 3,
+  "elk": 6,
+  "ell": 5,
   "elm": 3,
   "elr": 2,
   "els": 2,
+  "elt": 1,
   "elw": 1,
-  "em$": 28,
+  "em$": 24,
   "ema": 5,
   "emc": 1,
-  "eme": 2,
-  "emi": 4,
-  "eml": 1,
-  "en$": 10,
-  "ena": 6,
-  "enc": 3,
+  "eme": 1,
+  "emi": 5,
+  "en$": 12,
+  "ena": 7,
+  "enc": 2,
   "end": 3,
-  "ene": 6,
+  "ene": 5,
   "eng": 1,
-  "eni": 3,
+  "eni": 4,
   "enk": 1,
   "enn": 7,
-  "ens": 2,
+  "ens": 3,
   "ent": 2,
   "enz": 1,
+  "eor": 1,
   "eq$": 1,
-  "er$": 22,
-  "era": 3,
+  "er$": 24,
+  "era": 2,
+  "erb": 1,
   "erc": 1,
-  "erf": 2,
+  "erf": 1,
   "erg": 2,
-  "eri": 9,
-  "erj": 1,
+  "eri": 6,
   "ern": 1,
   "err": 1,
-  "ers": 1,
   "eru": 1,
-  "erw": 1,
-  "erz": 2,
-  "es$": 3,
-  "esh": 7,
-  "esm": 1,
-  "esr": 1,
+  "ery": 1,
+  "erz": 1,
+  "es$": 2,
+  "esh": 6,
+  "esi": 1,
+  "esr": 2,
   "ess": 7,
-  "et$": 1,
+  "et$": 2,
   "eth": 2,
   "eti": 1,
   "etl": 1,
@@ -2306,53 +2309,55 @@
   "eyh": 1,
   "eyy": 1,
   "ez$": 4,
-  "eza": 3,
+  "eza": 2,
+  "eze": 1,
+  "ezg": 1,
   "ezh": 1,
   "ezk": 1,
-  "fa$": 8,
-  "faa": 1,
+  "fa$": 9,
+  "faa": 2,
   "fad": 6,
   "fae": 1,
-  "fah": 10,
-  "fai": 4,
+  "fah": 8,
+  "fai": 7,
   "faj": 2,
-  "fak": 5,
-  "fal": 7,
+  "fak": 4,
+  "fal": 5,
   "fan": 2,
   "faq": 1,
   "far": 21,
-  "fas": 3,
-  "fat": 4,
+  "fas": 2,
+  "fat": 8,
   "fau": 1,
-  "faw": 1,
   "fay": 2,
   "faz": 1,
   "fe$": 3,
   "fed": 2,
   "fee": 2,
-  "fei": 2,
+  "feh": 1,
+  "fei": 1,
   "fek": 1,
   "fel": 1,
   "fen": 1,
-  "fer": 4,
+  "fer": 1,
   "fes": 1,
-  "ffa": 5,
+  "ffa": 6,
   "fi$": 16,
-  "fia": 4,
+  "fia": 5,
   "fid": 2,
-  "fie": 1,
   "fif": 1,
   "fik": 3,
   "fil": 1,
   "fim": 1,
-  "fiq": 2,
+  "fiq": 3,
   "fir": 1,
-  "fis": 4,
+  "fis": 5,
   "fit": 1,
-  "fiu": 2,
+  "fiu": 1,
   "fiz": 1,
   "fla": 2,
   "fle": 1,
+  "fli": 2,
   "fon": 1,
   "fos": 1,
   "foz": 1,
@@ -2360,405 +2365,404 @@
   "fri": 2,
   "fs$": 1,
   "fsa": 1,
+  "fta": 1,
   "fua": 2,
   "fuc": 1,
   "fud": 1,
-  "ful": 2,
+  "ful": 1,
   "fuq": 1,
-  "fur": 5,
+  "fur": 3,
   "fus": 1,
   "fut": 1,
   "fuz": 2,
+  "fwa": 1,
   "fyu": 1,
   "ga$": 2,
   "gac": 2,
-  "gaf": 1,
   "gag": 2,
-  "gam": 2,
+  "gam": 3,
   "gan": 1,
-  "gar": 2,
   "gat": 1,
-  "gaz": 3,
+  "gaz": 4,
   "gba": 2,
+  "gdy": 1,
+  "ge$": 1,
   "gel": 1,
   "gem": 1,
+  "geo": 1,
   "gez": 1,
   "gga": 2,
+  "ggi": 1,
   "gh$": 3,
-  "gha": 32,
+  "gha": 36,
   "ghb": 1,
-  "ghe": 1,
+  "ghe": 2,
   "ghf": 1,
-  "ghi": 8,
+  "ghi": 9,
   "ghl": 3,
-  "ghm": 2,
-  "ghr": 3,
-  "ghu": 3,
-  "gi$": 1,
-  "gia": 1,
+  "ghm": 1,
+  "ghr": 2,
+  "ghu": 1,
+  "gi$": 3,
+  "gib": 1,
   "gid": 1,
   "gig": 1,
   "gil": 2,
-  "gna": 1,
   "gra": 2,
   "gre": 2,
-  "gui": 2,
+  "gui": 4,
   "gwa": 2,
-  "ha$": 25,
-  "haa": 5,
-  "hab": 20,
+  "ha$": 23,
+  "haa": 4,
+  "hab": 19,
   "hac": 1,
-  "had": 27,
-  "haf": 14,
+  "had": 25,
+  "haf": 16,
   "hag": 4,
-  "hah": 10,
-  "hai": 15,
-  "haj": 1,
-  "hak": 12,
-  "hal": 27,
-  "ham": 48,
-  "han": 34,
-  "haq": 2,
-  "har": 45,
-  "has": 21,
-  "hat": 11,
+  "hah": 11,
+  "hai": 16,
+  "hak": 10,
+  "hal": 25,
+  "ham": 45,
+  "han": 28,
+  "haq": 1,
+  "har": 42,
+  "has": 22,
+  "hat": 8,
   "hau": 2,
   "haw": 11,
-  "hay": 13,
+  "hay": 11,
   "haz": 10,
   "hb$": 1,
-  "hba": 3,
-  "hbi": 2,
+  "hba": 2,
+  "hbi": 4,
   "hbu": 2,
   "hby": 1,
   "hci": 1,
-  "hd$": 3,
-  "hda": 1,
-  "hdi": 4,
-  "he$": 5,
-  "heb": 3,
-  "hed": 6,
+  "hd$": 1,
+  "hda": 3,
+  "hdi": 3,
+  "he$": 4,
+  "heb": 4,
+  "hed": 8,
   "hee": 1,
-  "heg": 1,
-  "heh": 3,
+  "heh": 4,
   "hei": 10,
-  "hek": 1,
-  "hel": 6,
+  "hel": 3,
   "hem": 6,
   "hen": 3,
-  "her": 8,
+  "her": 6,
   "hes": 1,
   "hfu": 3,
   "hga": 1,
-  "hha": 8,
+  "hha": 7,
   "hhu": 1,
-  "hi$": 29,
+  "hi$": 26,
   "hia": 3,
   "hib": 5,
-  "hic": 2,
-  "hid": 5,
+  "hic": 1,
+  "hid": 12,
   "hie": 1,
   "hif": 2,
   "hig": 1,
-  "hih": 1,
-  "hij": 1,
-  "hil": 5,
-  "him": 8,
+  "hij": 2,
+  "hil": 3,
+  "him": 12,
   "hin": 2,
-  "hir": 13,
+  "hir": 16,
   "his": 5,
   "hiy": 3,
-  "hja": 1,
-  "hju": 1,
+  "hja": 2,
   "hka": 1,
-  "hla": 7,
+  "hla": 6,
   "hle": 2,
-  "hli": 2,
-  "hlu": 6,
+  "hli": 3,
+  "hlu": 4,
   "hma": 17,
-  "hme": 4,
-  "hmi": 1,
+  "hme": 1,
+  "hmi": 2,
   "hmm": 1,
   "hmu": 5,
   "hmy": 1,
-  "hna": 2,
-  "hnu": 1,
+  "hna": 1,
+  "hni": 1,
   "hoa": 2,
-  "hob": 2,
+  "hob": 1,
   "hod": 1,
-  "hog": 1,
-  "hoh": 1,
+  "hog": 2,
   "hoi": 1,
   "hol": 2,
   "hom": 1,
   "hoo": 1,
-  "hos": 3,
-  "how": 1,
+  "hor": 1,
+  "hos": 5,
   "hqi": 2,
   "hr$": 2,
   "hra": 11,
+  "hre": 1,
   "hrh": 1,
   "hri": 4,
   "hrt": 1,
-  "hru": 3,
+  "hru": 2,
   "hsa": 1,
   "hse": 1,
   "hsh": 1,
-  "hta": 8,
+  "hta": 5,
   "hte": 1,
   "hti": 3,
-  "hua": 2,
-  "hub": 4,
+  "hua": 4,
+  "hub": 3,
   "huc": 2,
-  "hud": 3,
-  "hue": 1,
+  "hud": 2,
   "huf": 2,
   "huj": 1,
-  "huk": 3,
+  "huk": 5,
   "hul": 2,
-  "hum": 3,
-  "hun": 4,
-  "huq": 2,
-  "hur": 11,
+  "hum": 7,
+  "hun": 3,
+  "huq": 1,
+  "hur": 12,
   "hus": 7,
-  "hut": 2,
-  "huw": 1,
+  "hut": 1,
+  "huw": 2,
   "huz": 1,
   "hve": 1,
-  "hwa": 1,
+  "hwa": 2,
   "hy$": 2,
   "hyd": 1,
-  "ia$": 24,
+  "ia$": 27,
   "iab": 1,
-  "iad": 4,
+  "iad": 3,
   "iaf": 1,
   "iah": 2,
   "iak": 1,
   "iam": 1,
-  "ian": 4,
+  "ian": 3,
   "iat": 1,
   "iay": 1,
-  "iaz": 2,
-  "ib$": 20,
-  "iba": 9,
+  "ib$": 22,
+  "iba": 10,
   "ibe": 1,
-  "ibi": 8,
+  "ibi": 7,
   "ibl": 1,
-  "ibr": 1,
+  "ibr": 4,
   "ibt": 3,
   "ic$": 1,
   "ica": 1,
-  "ich": 3,
-  "id$": 27,
-  "ida": 13,
+  "ich": 1,
+  "id$": 32,
+  "ida": 15,
   "idd": 1,
-  "ide": 1,
   "idh": 1,
-  "idi": 6,
-  "idr": 2,
-  "idu": 2,
-  "idy": 1,
-  "ie$": 7,
+  "idi": 9,
+  "idq": 1,
+  "idr": 1,
+  "idu": 3,
+  "idy": 2,
+  "ie$": 6,
   "ieb": 1,
   "ied": 3,
-  "iee": 1,
   "ieh": 2,
-  "iel": 1,
   "iem": 1,
   "ien": 1,
   "ier": 2,
   "if$": 7,
-  "ifa": 7,
+  "ifa": 8,
   "ife": 4,
   "iff": 1,
-  "ifi": 4,
+  "ifi": 3,
+  "ifl": 1,
   "ifu": 1,
   "iga": 2,
-  "igh": 1,
+  "igh": 2,
   "igu": 1,
-  "ih$": 3,
-  "iha": 12,
-  "ihe": 1,
+  "ih$": 2,
+  "iha": 8,
+  "ihe": 2,
   "iho": 1,
   "ihy": 1,
   "ij$": 3,
   "ija": 1,
   "iji": 3,
+  "ijj": 1,
   "ijr": 1,
-  "ik$": 6,
-  "ika": 5,
+  "ik$": 7,
+  "ika": 6,
+  "ikc": 1,
   "ikh": 4,
-  "iki": 2,
-  "ikr": 1,
-  "il$": 16,
-  "ila": 14,
+  "iki": 3,
+  "ikr": 3,
+  "il$": 15,
+  "ila": 18,
   "ile": 1,
   "ili": 9,
   "ill": 1,
-  "ilo": 2,
+  "ilo": 1,
   "ilu": 1,
-  "im$": 19,
-  "ima": 21,
-  "ime": 2,
-  "imi": 5,
+  "im$": 23,
+  "ima": 20,
+  "ime": 1,
+  "imi": 6,
   "imo": 1,
   "imr": 1,
   "ims": 1,
-  "imt": 1,
-  "imu": 2,
-  "in$": 21,
+  "imu": 3,
+  "imy": 1,
+  "in$": 20,
   "ina": 14,
   "ind": 1,
-  "ine": 14,
+  "ine": 18,
   "ini": 10,
   "inj": 1,
   "inn": 3,
   "inq": 1,
   "inu": 1,
-  "inw": 1,
-  "iny": 1,
+  "iny": 3,
   "inz": 1,
-  "iq$": 5,
+  "iq$": 6,
   "iqb": 1,
   "iqi": 1,
-  "ir$": 26,
+  "ir$": 27,
   "ira": 17,
   "irb": 1,
   "ire": 1,
-  "iri": 14,
-  "irj": 2,
-  "irm": 2,
+  "iri": 15,
+  "irm": 3,
   "irn": 1,
-  "iru": 2,
-  "iry": 3,
-  "is$": 14,
-  "isa": 5,
+  "iro": 1,
+  "iru": 1,
+  "iry": 2,
+  "is$": 17,
+  "isa": 7,
   "isc": 1,
   "ise": 1,
-  "ish": 14,
-  "isi": 5,
-  "ism": 1,
+  "ish": 12,
+  "isi": 4,
+  "isk": 2,
+  "ism": 2,
   "iso": 1,
-  "iss": 10,
+  "iss": 9,
   "ist": 4,
+  "isu": 1,
   "it$": 5,
-  "ita": 1,
-  "itb": 1,
+  "ita": 2,
   "ite": 1,
   "ith": 6,
-  "iti": 1,
-  "ito": 1,
+  "iti": 2,
   "itr": 2,
   "itu": 1,
   "ity": 1,
   "iu$": 1,
-  "iua": 2,
+  "iua": 1,
+  "iud": 1,
   "iui": 2,
   "iul": 2,
-  "iun": 1,
-  "iva": 1,
   "iy$": 1,
-  "iya": 15,
-  "iye": 2,
+  "iya": 16,
+  "iye": 3,
+  "iyu": 1,
   "iyy": 3,
   "iz$": 2,
-  "iza": 3,
+  "iza": 4,
   "izi": 1,
   "izk": 1,
-  "izu": 2,
+  "izq": 1,
+  "izu": 3,
+  "izv": 1,
   "izz": 4,
-  "ja$": 3,
-  "jab": 5,
-  "jad": 3,
+  "ja$": 4,
+  "jab": 6,
+  "jad": 4,
   "jaf": 2,
-  "jah": 4,
+  "jah": 6,
   "jai": 4,
   "jal": 5,
-  "jam": 9,
-  "jan": 2,
-  "jar": 7,
-  "jas": 6,
+  "jam": 7,
+  "jan": 1,
+  "jar": 4,
+  "jas": 4,
   "jat": 1,
-  "jav": 1,
-  "jaw": 3,
-  "jaz": 2,
+  "jaw": 5,
+  "jay": 1,
+  "jaz": 3,
   "jd$": 1,
-  "jdi": 1,
+  "jdi": 2,
   "jeb": 2,
-  "jed": 2,
-  "jeh": 3,
-  "jel": 2,
+  "jed": 3,
+  "jeh": 2,
+  "jel": 3,
   "jem": 1,
   "jen": 1,
-  "ji$": 11,
+  "ji$": 10,
+  "jia": 1,
   "jib": 2,
-  "jid": 4,
-  "jih": 2,
-  "jir": 4,
-  "jis": 2,
+  "jid": 5,
+  "jih": 1,
+  "jir": 2,
+  "jis": 1,
   "jja": 2,
-  "jji": 1,
+  "jla": 2,
+  "jm$": 1,
   "jma": 1,
   "jni": 1,
-  "joe": 1,
+  "joe": 2,
   "joh": 1,
   "jr$": 1,
-  "jra": 3,
+  "jra": 2,
   "jri": 2,
   "jrr": 1,
   "jta": 1,
-  "jua": 1,
-  "jub": 4,
+  "jub": 3,
   "juf": 1,
   "juk": 1,
-  "jum": 3,
+  "jum": 2,
   "jun": 2,
-  "jur": 1,
   "jus": 1,
   "jwa": 1,
-  "jzu": 1,
-  "ka$": 4,
-  "kab": 3,
+  "ka$": 5,
+  "kab": 2,
   "kac": 3,
-  "kad": 4,
-  "kae": 1,
-  "kaf": 1,
+  "kad": 6,
   "kah": 4,
+  "kai": 2,
+  "kaj": 1,
   "kak": 1,
   "kal": 1,
-  "kam": 5,
-  "kan": 4,
-  "kar": 17,
+  "kam": 2,
+  "kan": 7,
+  "kar": 18,
   "kas": 7,
-  "kat": 7,
-  "kaw": 2,
-  "kay": 1,
-  "kaz": 2,
+  "kat": 8,
+  "kau": 1,
+  "kaw": 3,
+  "kay": 2,
+  "kaz": 3,
+  "kci": 1,
   "kda": 1,
-  "keb": 1,
+  "kec": 1,
   "ked": 1,
   "kee": 1,
   "ker": 1,
-  "kh$": 4,
-  "kha": 42,
-  "khe": 8,
+  "kh$": 6,
+  "kha": 40,
+  "khe": 6,
   "khi": 1,
   "khl": 2,
-  "khr": 4,
-  "kht": 4,
-  "khu": 6,
+  "khr": 2,
+  "kht": 3,
+  "khu": 7,
   "ki$": 10,
   "kia": 1,
   "kib": 1,
   "kie": 2,
   "kik": 1,
-  "kil": 1,
+  "kil": 2,
   "kim": 2,
-  "kin": 3,
-  "kir": 1,
+  "kin": 4,
+  "kir": 2,
   "kis": 1,
   "kit": 1,
-  "kka": 2,
+  "kka": 4,
   "kki": 1,
   "kko": 2,
   "kku": 1,
@@ -2768,9 +2772,9 @@
   "kol": 2,
   "koo": 2,
   "koz": 1,
-  "kra": 2,
-  "kri": 3,
-  "kru": 3,
+  "kra": 5,
+  "kri": 6,
+  "kru": 1,
   "ksi": 1,
   "kth": 1,
   "kti": 1,
@@ -2779,130 +2783,130 @@
   "kul": 2,
   "kur": 3,
   "kus": 1,
+  "kuz": 1,
   "ky$": 1,
-  "kzu": 1,
-  "la$": 22,
+  "la$": 20,
   "laa": 3,
-  "lab": 6,
-  "lad": 3,
-  "lae": 1,
+  "lab": 7,
+  "lad": 4,
+  "lae": 2,
   "laf": 2,
-  "lag": 3,
-  "lah": 35,
+  "lag": 1,
+  "lah": 36,
   "lai": 3,
   "laj": 2,
-  "lak": 2,
+  "lak": 3,
   "lal": 11,
-  "lam": 12,
+  "lam": 13,
   "lan": 6,
   "laq": 1,
-  "lar": 5,
-  "las": 2,
-  "lat": 9,
+  "lar": 6,
+  "las": 1,
+  "lat": 8,
   "lau": 1,
   "lav": 1,
-  "law": 6,
-  "lay": 9,
-  "laz": 2,
-  "lba": 5,
+  "law": 8,
+  "lay": 6,
+  "laz": 3,
+  "lba": 3,
   "lbu": 1,
   "lci": 1,
   "lda": 2,
+  "ldi": 1,
+  "ldj": 1,
   "ldu": 1,
   "le$": 3,
-  "leb": 3,
+  "leb": 4,
   "led": 1,
-  "lee": 2,
+  "lee": 3,
   "lef": 1,
   "leh": 5,
-  "lei": 4,
+  "lei": 3,
   "lek": 2,
   "lel": 1,
-  "lem": 6,
+  "lem": 4,
   "lfa": 1,
-  "lfi": 1,
   "lga": 1,
   "lgh": 1,
   "lgr": 1,
   "lh$": 1,
-  "lha": 3,
-  "lhi": 2,
-  "lhu": 3,
-  "li$": 40,
+  "lha": 4,
+  "lhi": 1,
+  "lhu": 2,
+  "li$": 37,
   "lia": 2,
   "lib": 4,
   "lid": 2,
   "lie": 2,
   "lif": 2,
   "lih": 2,
-  "lik": 1,
+  "lik": 2,
   "lil": 5,
-  "lim": 4,
+  "lim": 5,
   "lin": 1,
   "lis": 2,
   "liu": 4,
   "lji": 1,
-  "lka": 2,
+  "lka": 4,
   "lkh": 2,
   "lki": 1,
   "lkr": 1,
-  "lla": 41,
+  "lla": 40,
   "lle": 1,
-  "lli": 1,
+  "llo": 1,
   "llu": 4,
-  "lma": 6,
-  "lmi": 1,
+  "lma": 5,
+  "lmh": 1,
   "lmu": 1,
   "lna": 1,
   "lo$": 1,
   "lol": 1,
   "lom": 1,
   "lor": 1,
-  "los": 1,
-  "low": 1,
+  "los": 2,
   "lqa": 2,
   "lqi": 1,
-  "lra": 3,
-  "lre": 1,
-  "lsa": 2,
+  "lra": 2,
+  "lsa": 3,
   "lsi": 1,
-  "lta": 1,
+  "lta": 2,
   "lu$": 1,
+  "lua": 1,
   "lub": 1,
-  "lud": 4,
-  "luf": 3,
+  "lud": 2,
+  "luf": 2,
   "luh": 3,
-  "lul": 3,
-  "lum": 2,
-  "lun": 1,
+  "lul": 2,
+  "lum": 1,
   "lus": 4,
   "lut": 2,
   "lwa": 4,
   "ly$": 6,
   "lya": 1,
-  "lyn": 2,
+  "lyn": 1,
   "lza": 1,
   "ma$": 23,
-  "maa": 5,
-  "mab": 1,
+  "maa": 4,
+  "mab": 2,
   "mac": 1,
-  "mad": 20,
-  "mae": 1,
-  "mag": 4,
-  "mah": 20,
-  "mai": 4,
-  "maj": 9,
+  "mad": 22,
+  "mag": 2,
+  "mah": 23,
+  "mai": 5,
+  "maj": 8,
   "mak": 3,
-  "mal": 16,
-  "mam": 4,
-  "man": 28,
+  "mal": 14,
+  "mam": 5,
+  "man": 27,
   "maq": 2,
-  "mar": 21,
-  "mas": 17,
-  "mat": 7,
-  "maw": 4,
-  "may": 10,
-  "maz": 3,
+  "mar": 23,
+  "mas": 16,
+  "mat": 9,
+  "maw": 3,
+  "may": 9,
+  "maz": 4,
+  "mba": 1,
+  "mbe": 1,
   "mbl": 1,
   "mca": 1,
   "mch": 1,
@@ -2910,128 +2914,126 @@
   "mdh": 1,
   "mdi": 1,
   "mdu": 1,
-  "mdy": 1,
-  "me$": 3,
-  "meb": 1,
-  "med": 8,
-  "mee": 1,
+  "me$": 1,
+  "med": 9,
+  "mee": 2,
   "meh": 6,
+  "mej": 1,
   "mek": 1,
-  "mel": 2,
-  "men": 5,
-  "mer": 7,
+  "mel": 3,
+  "men": 4,
+  "mer": 4,
+  "mes": 1,
   "met": 1,
-  "mez": 1,
   "mha": 1,
+  "mhe": 1,
   "mhi": 2,
-  "mi$": 23,
+  "mi$": 24,
   "mia": 1,
-  "mid": 6,
+  "mid": 7,
   "mie": 1,
   "mik": 1,
-  "mil": 7,
-  "mim": 3,
-  "min": 5,
-  "mir": 6,
-  "mis": 5,
+  "mil": 8,
+  "mim": 4,
+  "min": 6,
+  "mir": 7,
+  "mis": 3,
   "mit": 1,
-  "miy": 1,
+  "miy": 2,
+  "miz": 1,
+  "mja": 1,
   "mji": 1,
-  "mla": 2,
-  "mli": 1,
-  "mlu": 1,
-  "mma": 9,
+  "mju": 1,
+  "mli": 3,
+  "mma": 10,
   "mme": 1,
-  "mmi": 1,
   "mmu": 2,
-  "mna": 1,
   "mni": 1,
-  "moa": 2,
+  "moa": 3,
+  "mod": 1,
   "moe": 1,
   "moh": 10,
-  "mok": 1,
-  "mon": 6,
+  "mok": 3,
+  "mon": 5,
   "moo": 2,
   "mor": 1,
   "mos": 5,
   "mr$": 1,
-  "mra": 6,
-  "mri": 2,
+  "mra": 8,
+  "mri": 1,
   "mru": 2,
-  "ms$": 1,
+  "ms$": 2,
   "msi": 2,
-  "mti": 1,
   "mu$": 2,
-  "mua": 4,
+  "mua": 5,
   "mub": 1,
   "muc": 1,
-  "mud": 11,
+  "mud": 10,
   "muf": 3,
   "mug": 1,
-  "muh": 5,
+  "muh": 6,
   "mui": 1,
   "muj": 1,
-  "muk": 5,
-  "mul": 3,
+  "muk": 4,
+  "mul": 2,
   "mum": 1,
-  "mun": 6,
-  "muq": 1,
-  "mur": 6,
-  "mus": 8,
+  "mun": 9,
+  "mur": 4,
+  "mus": 7,
   "mut": 3,
   "muw": 1,
   "muy": 1,
   "muz": 1,
   "mwa": 1,
   "my$": 4,
+  "mya": 1,
   "mza": 2,
   "mzi": 1,
-  "na$": 27,
+  "na$": 22,
   "naa": 4,
-  "nab": 10,
-  "nac": 5,
-  "nad": 7,
+  "nab": 7,
+  "nac": 4,
+  "nad": 9,
+  "nae": 1,
   "naf": 6,
-  "nag": 1,
+  "nag": 2,
   "nah": 7,
-  "nai": 4,
-  "naj": 9,
-  "nak": 2,
+  "nai": 5,
+  "naj": 8,
+  "nak": 3,
   "nal": 5,
-  "nam": 1,
+  "nam": 2,
   "nan": 3,
   "nao": 1,
-  "naq": 1,
   "nar": 1,
-  "nas": 19,
-  "nat": 3,
-  "nau": 4,
-  "nav": 1,
-  "naw": 6,
-  "nay": 8,
+  "nas": 17,
+  "nat": 5,
+  "nau": 1,
+  "nav": 2,
+  "naw": 5,
+  "nay": 6,
   "naz": 5,
   "nba": 2,
-  "nbe": 1,
   "nce": 1,
-  "nch": 3,
-  "nd$": 1,
-  "nda": 8,
-  "ndi": 4,
+  "nch": 2,
+  "nda": 9,
+  "ndh": 1,
+  "ndi": 3,
   "ndj": 2,
   "ndr": 1,
   "ndu": 1,
   "ndw": 1,
-  "ne$": 26,
-  "ned": 3,
+  "ne$": 25,
+  "ned": 1,
   "nee": 1,
-  "neh": 4,
-  "nei": 2,
+  "neh": 3,
+  "nei": 4,
   "nej": 2,
-  "nem": 3,
-  "nes": 3,
+  "nem": 2,
+  "nes": 4,
   "net": 1,
   "ney": 1,
-  "nez": 1,
+  "nez": 3,
   "nfa": 2,
   "ngi": 1,
   "ngu": 1,
@@ -3040,93 +3042,90 @@
   "nia": 5,
   "nib": 1,
   "nid": 1,
-  "nie": 1,
   "nif": 3,
   "nih": 1,
   "nim": 2,
-  "nin": 4,
+  "nin": 5,
   "nir": 1,
   "nis": 8,
-  "niy": 3,
+  "niy": 4,
   "niz": 1,
   "nje": 1,
   "nji": 1,
   "nkh": 1,
   "nma": 1,
-  "nna": 12,
-  "nne": 3,
-  "nni": 3,
+  "nna": 10,
+  "nne": 2,
+  "nni": 2,
   "nno": 1,
   "nnu": 5,
   "no$": 2,
-  "noo": 3,
-  "npu": 1,
+  "nom": 1,
+  "noo": 2,
   "nqa": 1,
-  "nsa": 2,
+  "nsa": 3,
   "nse": 1,
-  "nsh": 1,
-  "nsi": 2,
+  "nsi": 1,
   "nso": 2,
   "nsu": 2,
-  "nta": 4,
+  "nta": 5,
   "nte": 1,
   "nth": 1,
-  "nti": 1,
   "nu$": 1,
   "nua": 2,
   "nuc": 1,
   "nud": 2,
   "nuf": 2,
   "nul": 1,
-  "nun": 4,
-  "nur": 3,
-  "nus": 4,
-  "nva": 1,
-  "nwa": 2,
-  "nwy": 1,
-  "ny$": 4,
+  "nun": 3,
+  "nur": 1,
+  "nus": 3,
+  "nwa": 1,
+  "ny$": 5,
+  "nya": 1,
   "nys": 1,
-  "nza": 2,
-  "nzi": 2,
+  "nza": 1,
+  "nzi": 1,
   "nzo": 1,
   "oab": 1,
   "oad": 1,
   "oai": 1,
+  "oam": 1,
   "oay": 2,
   "oba": 1,
-  "obe": 1,
   "obh": 1,
   "obi": 1,
-  "od$": 1,
-  "oda": 2,
+  "oda": 3,
+  "odi": 1,
   "oe$": 1,
+  "oel": 1,
   "oez": 1,
+  "ofa": 1,
   "ofi": 2,
   "ogb": 1,
+  "ogg": 1,
   "ogh": 2,
   "oh$": 1,
-  "oha": 10,
-  "ohd": 1,
+  "oha": 8,
   "ohe": 1,
-  "ohm": 2,
+  "ohm": 1,
+  "oho": 1,
   "ohr": 1,
   "ohs": 1,
   "oi$": 1,
   "ois": 1,
-  "oka": 1,
+  "oka": 3,
   "okh": 1,
-  "ol$": 5,
+  "okr": 1,
+  "ol$": 4,
   "ola": 2,
-  "ole": 1,
   "olh": 1,
   "oli": 2,
   "olk": 1,
-  "oll": 4,
-  "olr": 1,
+  "oll": 5,
   "om$": 1,
   "oma": 4,
-  "on$": 5,
-  "ona": 1,
+  "on$": 3,
   "onc": 1,
   "one": 1,
   "ong": 1,
@@ -3135,96 +3134,95 @@
   "ont": 2,
   "oo$": 1,
   "ool": 3,
-  "oon": 3,
+  "oon": 1,
   "ooq": 1,
-  "oor": 5,
+  "oor": 4,
   "oos": 3,
   "oot": 1,
   "oqi": 1,
   "or$": 3,
-  "ora": 2,
+  "ora": 3,
   "ord": 1,
-  "ori": 3,
+  "org": 1,
+  "ori": 2,
   "ors": 1,
+  "oru": 1,
+  "orw": 1,
   "os$": 5,
-  "osa": 4,
-  "ose": 1,
+  "osa": 5,
+  "ose": 2,
   "osh": 1,
   "osi": 1,
   "osl": 1,
-  "osn": 3,
-  "oss": 3,
+  "osm": 1,
+  "osn": 2,
+  "oss": 4,
   "ot$": 2,
   "ota": 1,
-  "ow$": 1,
+  "oth": 1,
   "owa": 2,
   "oz$": 1,
   "oza": 1,
   "pac": 1,
   "pie": 1,
-  "pur": 1,
-  "qab": 4,
+  "qab": 5,
   "qad": 3,
   "qah": 1,
   "qai": 2,
-  "qal": 5,
+  "qal": 4,
   "qam": 2,
   "qan": 3,
-  "qas": 5,
-  "qat": 4,
+  "qas": 4,
+  "qat": 2,
   "qaw": 3,
-  "qay": 3,
+  "qay": 2,
+  "qaz": 1,
   "qba": 1,
   "qbo": 1,
-  "qdi": 1,
-  "qee": 1,
   "qel": 1,
-  "qem": 1,
-  "qi$": 5,
+  "qi$": 6,
   "qil": 2,
-  "qir": 1,
+  "qir": 2,
   "qis": 1,
-  "qiy": 2,
+  "qiy": 1,
   "qla": 1,
-  "qq$": 1,
-  "qqa": 3,
+  "qqa": 2,
   "qr$": 1,
   "qsa": 1,
-  "qsh": 1,
+  "qsu": 1,
   "qua": 1,
-  "qub": 4,
-  "qud": 1,
+  "qub": 3,
+  "qud": 2,
   "qum": 1,
-  "qur": 2,
-  "qut": 2,
-  "ra$": 28,
+  "qur": 1,
+  "qut": 1,
+  "ra$": 32,
   "raa": 2,
-  "rab": 15,
-  "rac": 1,
-  "rad": 3,
-  "rae": 3,
-  "raf": 12,
+  "rab": 13,
+  "rac": 3,
+  "rad": 1,
+  "rae": 1,
+  "raf": 13,
   "rag": 3,
   "rah": 18,
   "rai": 6,
-  "raj": 5,
-  "rak": 6,
+  "raj": 2,
+  "rak": 7,
   "ral": 3,
-  "ram": 15,
+  "ram": 14,
   "ran": 17,
-  "rao": 1,
+  "rao": 2,
   "raq": 2,
   "rar": 8,
-  "ras": 9,
+  "ras": 10,
   "rat": 3,
   "rau": 2,
-  "raw": 4,
+  "raw": 5,
   "ray": 4,
-  "raz": 2,
+  "raz": 4,
   "rb$": 1,
   "rba": 4,
-  "rbe": 1,
-  "rbi": 3,
+  "rbi": 2,
   "rce": 1,
   "rch": 1,
   "rd$": 1,
@@ -3233,263 +3231,258 @@
   "rdu": 1,
   "re$": 1,
   "reb": 2,
-  "red": 4,
-  "ree": 8,
+  "rec": 1,
+  "red": 6,
+  "ree": 7,
   "reg": 1,
   "reh": 2,
-  "rek": 3,
-  "rem": 1,
+  "rek": 2,
   "req": 1,
-  "res": 2,
+  "res": 3,
   "ret": 3,
   "rez": 2,
-  "rfa": 2,
+  "rfa": 1,
   "rfi": 2,
-  "rfu": 2,
-  "rge": 1,
+  "rfu": 1,
+  "rge": 2,
   "rgh": 2,
   "rgi": 1,
-  "rha": 1,
+  "rha": 3,
   "rhb": 1,
   "rhu": 1,
-  "ri$": 56,
-  "ria": 8,
+  "ri$": 47,
+  "ria": 7,
   "rib": 2,
-  "rid": 3,
+  "rid": 2,
   "rie": 3,
-  "rif": 7,
-  "rih": 2,
+  "rif": 4,
+  "rih": 1,
   "rij": 1,
-  "rim": 8,
-  "rin": 5,
+  "rik": 1,
+  "rim": 7,
+  "rin": 6,
   "riq": 2,
-  "rir": 1,
-  "ris": 9,
+  "rir": 2,
+  "ris": 7,
   "rit": 3,
   "riu": 1,
-  "riy": 5,
-  "riz": 1,
-  "rja": 1,
-  "rji": 2,
-  "rju": 1,
+  "riy": 6,
+  "riz": 3,
   "rk$": 1,
   "rka": 2,
-  "rkh": 2,
+  "rkh": 1,
   "rki": 1,
   "rku": 1,
-  "rma": 4,
+  "rma": 6,
   "rna": 3,
-  "rnu": 1,
-  "ro$": 1,
-  "rod": 2,
+  "rne": 1,
+  "ro$": 2,
+  "rod": 1,
   "rof": 1,
   "roh": 1,
-  "rol": 1,
+  "rol": 2,
   "roo": 1,
-  "ror": 1,
-  "ros": 2,
+  "ros": 1,
   "rot": 1,
-  "row": 1,
+  "row": 2,
   "rqa": 2,
-  "rr$": 1,
-  "rra": 10,
-  "rre": 1,
+  "rra": 9,
+  "rre": 2,
   "rri": 2,
   "rru": 3,
-  "rs$": 1,
-  "rsa": 1,
   "rsh": 2,
   "rsi": 1,
+  "rsu": 1,
   "rta": 2,
   "rth": 2,
   "rtu": 1,
   "ru$": 1,
-  "rua": 2,
+  "rua": 3,
   "rub": 3,
-  "rud": 4,
+  "rud": 3,
   "ruf": 2,
-  "rug": 1,
   "ruh": 1,
   "rui": 2,
-  "ruk": 2,
+  "ruk": 3,
   "rul": 1,
   "rum": 3,
-  "run": 4,
+  "run": 1,
   "ruq": 1,
   "rur": 2,
-  "rus": 2,
+  "rus": 1,
+  "ruz": 1,
   "rwa": 4,
-  "rwi": 1,
-  "ry$": 9,
-  "rya": 1,
+  "rwe": 1,
+  "ry$": 8,
+  "rya": 2,
   "rze": 1,
   "rzi": 1,
-  "rzu": 2,
   "sa$": 11,
-  "saa": 4,
-  "sab": 11,
-  "sad": 9,
-  "sae": 4,
+  "saa": 6,
+  "sab": 12,
+  "sad": 8,
+  "sae": 5,
   "saf": 8,
-  "sah": 6,
-  "sai": 4,
-  "saj": 3,
-  "sak": 2,
-  "sal": 15,
-  "sam": 19,
-  "san": 14,
-  "saq": 3,
-  "sar": 13,
+  "sag": 1,
+  "sah": 4,
+  "sai": 5,
+  "saj": 2,
+  "sak": 3,
+  "sal": 13,
+  "sam": 22,
+  "san": 11,
+  "saq": 4,
+  "sar": 14,
   "sas": 1,
   "sat": 1,
-  "sau": 4,
+  "sau": 6,
   "sav": 1,
-  "saw": 7,
+  "saw": 6,
   "say": 7,
   "sba": 1,
+  "sbi": 1,
   "sch": 1,
   "se$": 1,
-  "seb": 1,
-  "sed": 2,
+  "sed": 3,
   "see": 1,
-  "sef": 3,
+  "sef": 2,
   "seg": 2,
-  "seh": 1,
-  "sei": 3,
+  "sei": 4,
   "sel": 1,
   "sem": 6,
-  "sen": 3,
-  "ser": 8,
+  "sen": 5,
+  "ser": 7,
   "sfe": 1,
+  "sfi": 1,
+  "sgh": 1,
   "sh$": 12,
-  "sha": 72,
-  "shb": 1,
-  "shd": 1,
-  "she": 9,
+  "sha": 64,
+  "shb": 2,
+  "she": 8,
   "shg": 1,
   "shh": 3,
-  "shi": 11,
+  "shi": 14,
   "shj": 1,
+  "shl": 1,
   "shm": 2,
   "shn": 1,
   "sho": 4,
   "shq": 2,
-  "shr": 4,
+  "shr": 6,
   "shs": 1,
-  "sht": 5,
-  "shu": 11,
-  "shw": 1,
-  "si$": 22,
+  "sht": 3,
+  "shu": 15,
+  "shw": 2,
+  "si$": 21,
   "sia": 2,
   "sib": 6,
-  "sid": 5,
-  "sif": 1,
+  "sid": 6,
+  "sif": 2,
   "sih": 1,
   "sij": 1,
-  "sik": 1,
+  "sik": 2,
   "sil": 1,
-  "sim": 6,
-  "sin": 6,
-  "sir": 8,
-  "sis": 1,
-  "sit": 2,
+  "sim": 7,
+  "sin": 5,
+  "sir": 5,
+  "sis": 2,
+  "sit": 3,
   "siy": 2,
-  "ska": 1,
+  "ska": 2,
+  "ski": 1,
   "sla": 2,
   "sle": 1,
   "sli": 1,
-  "sm$": 1,
-  "sma": 7,
+  "sma": 8,
   "smi": 3,
   "smu": 1,
-  "sna": 4,
+  "sna": 3,
   "sni": 4,
   "so$": 2,
   "sob": 1,
   "sof": 1,
-  "soh": 1,
-  "sol": 3,
-  "soo": 2,
-  "sr$": 2,
+  "sol": 2,
+  "soo": 1,
+  "sor": 1,
+  "sr$": 3,
   "sra": 6,
   "sre": 1,
-  "sri": 4,
+  "sri": 5,
   "sro": 1,
   "sru": 1,
   "ss$": 7,
-  "ssa": 29,
-  "sse": 13,
+  "ssa": 27,
+  "sse": 14,
   "ssh": 1,
   "ssi": 17,
+  "ssr": 1,
   "ssu": 7,
   "st$": 1,
   "sta": 5,
   "stc": 1,
   "sti": 3,
-  "su$": 1,
-  "sua": 1,
+  "stu": 1,
+  "su$": 2,
   "sub": 2,
   "sud": 5,
   "sue": 1,
   "suf": 2,
-  "suh": 5,
-  "suk": 1,
+  "suh": 3,
   "sul": 4,
-  "sum": 2,
-  "sun": 6,
+  "sum": 1,
+  "sun": 5,
   "sur": 1,
+  "sus": 1,
   "suw": 1,
   "swa": 1,
   "swe": 2,
   "sy$": 1,
+  "sya": 1,
   "syi": 1,
-  "ta$": 2,
-  "tab": 5,
+  "ta$": 3,
+  "tab": 7,
   "tad": 1,
-  "taf": 2,
-  "tag": 1,
-  "tah": 4,
-  "tai": 5,
+  "taf": 3,
+  "tag": 2,
+  "tah": 5,
+  "tai": 6,
+  "taj": 1,
   "tak": 3,
-  "tal": 11,
-  "tam": 3,
+  "tal": 10,
+  "tam": 4,
   "tan": 9,
-  "taq": 2,
-  "tar": 9,
+  "taq": 1,
+  "tar": 8,
   "tas": 5,
   "tav": 2,
   "taw": 6,
-  "tay": 7,
-  "taz": 1,
-  "tbo": 1,
+  "tay": 3,
   "tch": 1,
   "teb": 3,
   "tee": 1,
-  "tef": 1,
+  "tef": 3,
   "teh": 1,
   "tej": 1,
-  "tel": 1,
   "tem": 1,
   "ter": 1,
   "tez": 1,
+  "tfi": 1,
   "th$": 8,
-  "tha": 17,
-  "the": 2,
-  "thi": 5,
-  "thl": 1,
-  "thm": 1,
+  "tha": 16,
+  "the": 3,
+  "thi": 2,
+  "thm": 2,
   "thu": 3,
   "thy": 1,
-  "ti$": 12,
-  "tia": 2,
-  "tib": 5,
+  "ti$": 9,
+  "tia": 1,
+  "tib": 4,
   "tic": 1,
   "tie": 1,
   "tif": 3,
   "tig": 1,
   "tih": 2,
-  "tik": 2,
-  "til": 1,
+  "tik": 3,
   "tim": 1,
   "tin": 3,
   "tiq": 1,
@@ -3497,67 +3490,69 @@
   "tis": 2,
   "tiy": 2,
   "tle": 1,
+  "tli": 1,
   "tly": 1,
-  "to$": 1,
-  "toh": 1,
-  "too": 2,
+  "tma": 1,
+  "too": 1,
   "tra": 2,
   "tre": 1,
   "tri": 1,
-  "tro": 1,
   "tsh": 1,
   "tt$": 1,
   "tta": 5,
-  "tti": 2,
-  "ttu": 1,
+  "tti": 1,
+  "ttu": 2,
   "tue": 1,
   "tuf": 2,
-  "tuh": 1,
+  "tuh": 2,
   "tuk": 1,
-  "tul": 2,
+  "tul": 4,
   "tum": 1,
   "tun": 2,
   "tur": 3,
   "tus": 1,
   "tuw": 1,
-  "tuz": 1,
   "twa": 3,
-  "twi": 1,
   "tya": 1,
   "tzi": 1,
-  "ua$": 4,
+  "ua$": 3,
   "uac": 1,
   "uad": 3,
   "uah": 1,
-  "uai": 3,
-  "ual": 4,
+  "uai": 4,
+  "uak": 1,
+  "ual": 2,
   "uam": 1,
   "uan": 4,
-  "uar": 3,
+  "uar": 2,
+  "uas": 1,
   "uat": 3,
-  "uay": 1,
-  "uaz": 2,
-  "ub$": 11,
-  "uba": 9,
+  "uaw": 1,
+  "uay": 2,
+  "uaz": 3,
+  "ub$": 7,
+  "uba": 13,
   "ube": 1,
   "ubh": 1,
   "ubi": 2,
   "ubn": 1,
   "ubr": 2,
   "uce": 1,
-  "uch": 6,
+  "uch": 5,
   "uci": 1,
-  "ud$": 13,
-  "uda": 4,
+  "ud$": 15,
+  "uda": 2,
   "udb": 1,
-  "udd": 7,
-  "ude": 2,
-  "udh": 4,
-  "udi": 8,
+  "udd": 5,
+  "ude": 1,
+  "udh": 3,
+  "udi": 10,
   "udj": 2,
+  "udo": 1,
   "uds": 1,
+  "udw": 1,
   "udy": 1,
-  "uei": 2,
+  "uei": 1,
   "uen": 1,
   "uer": 1,
   "uf$": 8,
@@ -3565,267 +3560,251 @@
   "uff": 2,
   "ufi": 4,
   "ugh": 2,
-  "ugi": 1,
-  "uh$": 3,
-  "uha": 15,
+  "uh$": 4,
+  "uha": 14,
   "uhc": 1,
   "uhe": 4,
   "uhi": 2,
   "uhm": 1,
   "uho": 1,
-  "uhu": 1,
-  "ui$": 14,
+  "uhu": 2,
+  "ui$": 13,
+  "uib": 1,
   "uig": 1,
   "uiz": 1,
   "uja": 2,
   "uji": 1,
   "ujt": 1,
-  "uk$": 4,
-  "uka": 3,
-  "ukh": 6,
-  "uki": 1,
+  "uk$": 2,
+  "uka": 2,
+  "ukh": 5,
   "ukn": 1,
   "uko": 1,
-  "ukr": 1,
+  "ukr": 3,
   "uks": 1,
   "ukt": 1,
   "uku": 1,
-  "ul$": 8,
-  "ula": 7,
+  "ul$": 7,
+  "ula": 5,
   "ulb": 2,
-  "ule": 3,
+  "ule": 4,
   "ulh": 1,
-  "uli": 2,
-  "ull": 12,
+  "uli": 1,
+  "ull": 11,
   "ulm": 1,
   "ulo": 1,
   "ulq": 1,
-  "ulr": 1,
   "ulu": 1,
-  "ulw": 1,
-  "um$": 4,
-  "uma": 7,
+  "um$": 5,
+  "uma": 6,
   "umb": 1,
-  "ume": 2,
+  "ume": 3,
   "umi": 4,
-  "umn": 2,
+  "umm": 1,
+  "umn": 1,
+  "umo": 1,
   "ums": 1,
-  "un$": 11,
+  "un$": 8,
   "una": 12,
-  "unb": 1,
-  "und": 3,
-  "une": 2,
-  "uni": 10,
-  "unn": 2,
-  "uns": 1,
+  "und": 4,
+  "une": 1,
+  "uni": 12,
+  "unn": 1,
+  "unt": 1,
   "uq$": 1,
-  "uqa": 5,
-  "uqr": 1,
-  "ur$": 16,
-  "ura": 11,
+  "uqa": 3,
+  "ur$": 17,
+  "ura": 8,
   "urd": 1,
-  "ure": 2,
+  "ure": 1,
   "urf": 1,
-  "uri": 8,
-  "urk": 3,
-  "uro": 1,
+  "urh": 1,
+  "uri": 4,
+  "urk": 1,
   "urq": 1,
-  "urr": 1,
   "urs": 1,
   "urt": 1,
   "ury": 3,
   "us$": 6,
   "usa": 5,
-  "use": 1,
-  "ush": 9,
+  "usb": 1,
+  "usf": 1,
+  "ush": 7,
   "usi": 3,
   "usn": 2,
   "usr": 3,
-  "uss": 15,
+  "uss": 17,
   "ust": 2,
   "usy": 1,
   "ut$": 4,
   "uta": 3,
-  "uth": 4,
-  "uti": 2,
-  "utr": 1,
+  "ute": 1,
+  "utf": 1,
+  "uth": 3,
+  "uti": 1,
   "utt": 1,
-  "uwa": 5,
+  "uwa": 6,
   "uya": 1,
-  "uz$": 1,
+  "uz$": 2,
   "uza": 4,
   "uze": 1,
-  "uzi": 2,
-  "uzr": 1,
+  "uzi": 3,
   "vab": 1,
-  "vad": 1,
   "vak": 2,
-  "van": 1,
-  "var": 1,
   "vec": 1,
-  "vi$": 3,
-  "wa$": 6,
+  "vi$": 4,
+  "vil": 1,
+  "vud": 1,
+  "wa$": 7,
   "wab": 1,
   "wac": 1,
-  "wad": 6,
+  "wad": 8,
   "wae": 2,
-  "waf": 7,
-  "wah": 11,
+  "waf": 8,
+  "wag": 1,
+  "wah": 10,
   "wai": 4,
-  "waj": 3,
+  "waj": 4,
   "wak": 1,
-  "wal": 9,
+  "wal": 11,
   "wam": 1,
-  "wan": 9,
-  "waq": 1,
-  "war": 3,
-  "was": 5,
-  "wat": 3,
-  "waw": 1,
-  "way": 3,
+  "wan": 10,
+  "war": 2,
+  "was": 10,
+  "wat": 4,
+  "way": 4,
   "waz": 1,
+  "wda": 1,
   "wed": 1,
-  "wei": 1,
+  "weh": 1,
+  "wei": 2,
   "wel": 1,
-  "wer": 1,
   "wfa": 1,
   "wfe": 1,
   "wfi": 2,
   "wha": 1,
   "whu": 1,
-  "wi$": 25,
+  "wi$": 28,
   "wid": 1,
   "wir": 1,
-  "wis": 3,
+  "wis": 2,
   "wit": 1,
-  "wka": 2,
+  "wiy": 1,
   "wla": 2,
-  "wlu": 1,
   "wly": 1,
   "wni": 1,
   "wny": 1,
-  "wqi": 1,
   "wra": 1,
   "wsa": 2,
+  "wth": 1,
   "wud": 1,
   "wwa": 1,
-  "wy$": 5,
-  "wyh": 1,
+  "wy$": 3,
   "wzi": 1,
-  "ya$": 15,
+  "ya$": 14,
   "yab": 4,
   "yac": 2,
-  "yad": 8,
-  "yaf": 1,
+  "yad": 6,
+  "yaf": 3,
   "yag": 2,
-  "yah": 6,
+  "yah": 8,
   "yal": 2,
   "yam": 4,
-  "yan": 5,
+  "yan": 7,
   "yaq": 1,
-  "yar": 3,
-  "yas": 8,
+  "yar": 4,
+  "yas": 5,
   "yat": 4,
+  "yaw": 1,
   "yaz": 1,
-  "yb$": 1,
   "yba": 2,
   "yca": 1,
-  "yd$": 3,
+  "yd$": 2,
   "yda": 2,
   "ydi": 2,
   "ydu": 1,
   "ye$": 1,
-  "yeb": 3,
+  "yeb": 1,
   "yed": 2,
   "yee": 2,
-  "yef": 1,
   "yeg": 1,
-  "yeh": 5,
+  "yeh": 4,
   "yek": 1,
   "yel": 1,
-  "yem": 1,
   "yen": 1,
   "yer": 1,
   "yes": 1,
-  "yf$": 2,
-  "yfa": 1,
-  "yh$": 1,
-  "yha": 1,
-  "yhd": 1,
+  "yf$": 1,
+  "yh$": 2,
   "yhu": 1,
   "yi$": 1,
-  "yin": 1,
-  "yk$": 1,
-  "ykh": 1,
+  "yid": 1,
+  "yis": 1,
+  "ykh": 2,
   "yl$": 1,
-  "yla": 3,
+  "yla": 2,
   "yli": 1,
-  "ym$": 1,
-  "yma": 2,
+  "yma": 3,
   "yme": 1,
   "ymi": 2,
   "ymu": 1,
-  "yn$": 1,
   "yna": 2,
   "ynt": 1,
   "yr$": 2,
   "yra": 1,
   "yri": 2,
   "ys$": 1,
-  "ysa": 2,
-  "ysh": 1,
+  "ysa": 3,
+  "ysh": 2,
   "ysi": 2,
-  "yso": 1,
   "yss": 1,
   "ysu": 1,
   "yth": 2,
-  "yub": 1,
   "yuc": 1,
-  "yuh": 1,
-  "yum": 1,
-  "yun": 2,
-  "yus": 6,
-  "yya": 9,
-  "yye": 1,
-  "yyi": 1,
-  "za$": 5,
+  "yuf": 1,
+  "yun": 3,
+  "yus": 8,
+  "yy$": 1,
+  "yya": 11,
+  "yyi": 2,
+  "za$": 1,
   "zaa": 2,
   "zab": 2,
   "zaf": 2,
   "zag": 1,
-  "zah": 10,
-  "zai": 7,
-  "zak": 4,
-  "zal": 6,
+  "zah": 12,
+  "zai": 5,
+  "zak": 6,
+  "zal": 5,
   "zam": 5,
-  "zan": 4,
+  "zan": 7,
   "zaq": 1,
   "zar": 2,
   "zat": 3,
   "zaw": 2,
-  "zay": 6,
+  "zay": 5,
+  "zdi": 1,
   "zed": 1,
-  "zeg": 1,
-  "zei": 3,
-  "zel": 1,
+  "zei": 2,
+  "zel": 3,
   "zem": 3,
-  "zen": 1,
-  "zer": 1,
-  "zha": 3,
+  "zen": 2,
+  "zer": 2,
+  "zgu": 1,
+  "zha": 2,
   "zi$": 9,
-  "zia": 5,
+  "zia": 4,
   "zid": 5,
   "zih": 1,
   "zik": 1,
-  "zim": 1,
-  "zin": 4,
+  "zin": 5,
   "zir": 4,
   "ziz": 3,
   "zka": 1,
   "zki": 1,
   "zlo": 1,
-  "zma": 2,
-  "zmi": 1,
+  "zma": 3,
+  "zmi": 3,
   "zmu": 1,
   "zmy": 1,
   "zna": 1,
@@ -3834,16 +3813,20 @@
   "zoh": 1,
   "zon": 1,
   "zoo": 1,
+  "zq$": 1,
+  "zra": 1,
   "zre": 1,
-  "zri": 2,
-  "zub": 3,
-  "zuh": 5,
-  "zuk": 3,
-  "zul": 5,
-  "zur": 1,
+  "zri": 1,
+  "zub": 7,
+  "zuh": 6,
+  "zul": 4,
+  "zun": 1,
   "zut": 1,
-  "zwa": 1,
+  "zvi": 1,
+  "zwa": 2,
   "zwi": 1,
+  "zy$": 1,
+  "zyl": 1,
   "zz$": 1,
   "zza": 6,
   "zze": 1,

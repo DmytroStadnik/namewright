@@ -65,6 +65,36 @@ const CELTIC: Record<string, Replacer> = {
   CY: (name) => name.replace(/(?<![aeiouyâêîôûŵŷ])w(?![aeiouyâêîôûŵŷ])/g, "u"),
 };
 
+/** The sources spell differently: "Yitzhak" and "yitskhák", "Jonathan" and "yonatán". */
+const hebrew = table({
+  ch: "ch", kh: "ch", ck: "k", c: "k", q: "k", ts: "tz", j: "y", ph: "f", th: "t", w: "v",
+});
+
+const ONSETS = "g kk n d tt r m b pp s ss  j jj ch k t p h".split(" ");
+const VOWELS = "a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i".split(" ");
+/** As pronounced at the end of a syllable, where only seven consonants are left. */
+const CODAS = " k k k n n n t l k m l l l p l m p p t t ng t t k t p t".split(" ");
+
+/**
+ * Hangul letters are stacked in blocks, one per syllable, that can be taken apart by number.
+ * The spelling is the official one, with "eo" shortened to "u" where names often have it:
+ * "Jeong" -> "Jung", "Hyeon" -> "Hyun". Otherwise many syllables are too long for a part.
+ */
+function korean(name: string): string {
+  return name.replace(/[가-힣]/g, (block) => {
+    const index = block.charCodeAt(0) - 0xac00;
+    const onset = ONSETS[Math.floor(index / 588)]!;
+    const vowel = VOWELS[Math.floor((index % 588) / 28)]!;
+    const syllable = onset + vowel + CODAS[index % 28]!;
+
+    return syllable
+      .replace(/(?<=[^aeiou]y|ch)eo/, "u")
+      .replace(/eo(?=ng)/, "u")
+      // As in "Hee", which is said "hi".
+      .replace(/(?<=[^aeiou])ui/, "i");
+  });
+}
+
 const letters = (from: string, to: string) =>
   new Map([...from].map((letter, i) => [letter, to.split(" ")[i]!]));
 
@@ -142,6 +172,17 @@ export function convertName(name: string, group: GroupId, country: string): stri
 
   if (group === "turkish") {
     text = turkish(text);
+  }
+
+  if (group === "hebrew") {
+    // Doubled letters and a silent h at the end come and go: "Yossef", "Navah".
+    text = hebrew(text)
+      .replace(/([bdfgklmnprstvz])\1/g, "$1")
+      .replace(/(?<=a)h$/, "");
+  }
+
+  if (group === "korean") {
+    text = korean(text);
   }
 
   if (group === "yoruba") {

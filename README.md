@@ -23,7 +23,7 @@ It runs entirely in your browser. There are no accounts, and your settings and f
 
 Clearing your browser data deletes your favorites. "Copy all" on the Favorites tab gives you a backup.
 
-**Language groups:** Slavic, Norse, Anglo-Saxon, Celtic, Finnish, Latin, Greek, Spanish, Basque, Turkish, Arabic, Luganda, Yoruba and Japanese.
+**Language groups:** Slavic, Norse, Anglo-Saxon, Celtic, Finnish, Latin, Greek, Spanish, Basque, Turkish, Arabic, Hebrew, Luganda, Yoruba, Japanese and Korean.
 
 ## How it works
 
@@ -92,7 +92,7 @@ JMnedict is updated often, so a newer copy can change the Japanese data slightly
 
 **Name data:** not covered by the MIT license. The names come from Wikidata, Wiktionary, JMnedict and popular-names-by-country-dataset.
 
-- Data derived from JMnedict or Wiktionary is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): credit the sources and share your changes under the same license. This covers the Japanese, Norse, Anglo-Saxon, Celtic, Latin, Greek, Basque and Yoruba data.
+- Data derived from JMnedict or Wiktionary is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): credit the sources and share your changes under the same license. This covers the Japanese, Norse, Anglo-Saxon, Celtic, Latin, Greek, Basque, Hebrew and Yoruba data.
 - The other data comes from [CC0](https://creativecommons.org/publicdomain/zero/1.0/) sources, which have no conditions.
 
 [SOURCES.md](packages/data/SOURCES.md) lists every source and the files it covers.
