@@ -5,6 +5,8 @@ export type GroupRules = Pick<Group, "rules" | "maxCluster" | "allowedFinals">;
 /** One consonant, with letter pairs such as "kh" counted as one. */
 const ARABIC_CONSONANT = "(sh|ch|kh|th|gh|dh|[cdgkstz](?!h)|[bfhjlmnpqrvwx])";
 const CONSONANT = "[bcdfghjklmnpqrstvwxz]";
+/** Consonants that can't close a Korean syllable. */
+const KOREAN_OPEN = "ch|kk|tt|pp|ss|jj|(?<!n)g|[bcdhjs]";
 /** What may follow a consonant in Japanese: a vowel, y plus a vowel, or the same consonant. */
 const BREAKS = `(?=y?${CONSONANT}|y$)(?!\\1)`;
 
@@ -128,6 +130,46 @@ export const groupRules: Record<GroupId, GroupRules> = {
       { pattern: `^${ARABIC_CONSONANT}(?=${CONSONANT})`, fix: "$1i", severity: "hard" },
       { pattern: "b$", fix: "p", severity: "soft" },
       { pattern: "d$", fix: "t", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: "any",
+  },
+  hebrew: {
+    rules: [
+      { pattern: "ph", fix: "f", severity: "hard" },
+      { pattern: "th", fix: "t", severity: "hard" },
+      { pattern: "zh", fix: "z", severity: "hard" },
+      { pattern: "w", fix: "v", severity: "hard" },
+      { pattern: "kh", fix: "ch", severity: "soft" },
+      { pattern: "ts(?!h)", fix: "tz", severity: "soft" },
+      { pattern: "c(?!h)", fix: "k", severity: "soft" },
+      { pattern: "j", fix: "y", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: "any",
+  },
+  korean: {
+    rules: [
+      { pattern: "ph|f", fix: "p", severity: "hard" },
+      { pattern: "v", fix: "b", severity: "hard" },
+      { pattern: "zh|z", fix: "j", severity: "hard" },
+      { pattern: "sh", fix: "s", severity: "hard" },
+      { pattern: "th", fix: "t", severity: "hard" },
+      { pattern: "kh|(?<!n)gh", fix: "k", severity: "hard" },
+      { pattern: "dh", fix: "d", severity: "hard" },
+      { pattern: "x", fix: "ks", severity: "hard" },
+      { pattern: "c(?!h)|q", fix: "k", severity: "hard" },
+      // One letter stands for l and r: r before a vowel, l elsewhere.
+      { pattern: "r(?![aeiouwy])", fix: "l", severity: "hard" },
+      { pattern: "^l", fix: "r", severity: "hard" },
+      { pattern: "y(?![aeiou])", fix: "i", severity: "hard" },
+      // These sound like k, t and p at the end of a name.
+      { pattern: "(?<!n)g$", fix: "k", severity: "hard" },
+      { pattern: "d$", fix: "t", severity: "hard" },
+      { pattern: "b$", fix: "p", severity: "hard" },
+      { pattern: "(ch|[hjs])$", fix: "$1i", severity: "hard" },
+      { pattern: `(${KOREAN_OPEN})(?=${CONSONANT})(?!w|\\1)`, fix: "$1eu", severity: "hard" },
+      { pattern: `^([kptmnr])(?=${CONSONANT})(?!w|\\1)`, fix: "$1eu", severity: "hard" },
     ],
     maxCluster: 3,
     allowedFinals: "any",

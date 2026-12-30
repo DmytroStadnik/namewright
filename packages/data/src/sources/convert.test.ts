@@ -183,6 +183,29 @@ describe("convertName", () => {
     ]);
   });
 
+  describe("Hebrew", () => {
+    check("hebrew", ["IL", "HE"], [
+      ["Yitzhak", "yitzhak"],
+      ["yitskhák", "yitzchak"],
+      ["Jonathan", "yonatan"],
+      ["Yossef", "yosef"],
+      ["Navah", "nava"],
+      ["d'rór", "dror"],
+    ]);
+  });
+
+  describe("Korean", () => {
+    check("korean", ["KR"], [
+      ["정훈", "junghun"],
+      ["현희", "hyunhi"],
+      ["서연", "seoyeon"],
+      ["석진", "seokjin"],
+      ["철수", "chulsu"],
+      ["은", "eun"],
+      ["남궁", "namgung"],
+    ]);
+  });
+
   describe("Yoruba", () => {
     check("yoruba", ["YO"], [
       ["Ọṣuntokun", "oshuntokun"],

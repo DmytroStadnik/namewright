@@ -9,7 +9,9 @@ import turkish from "../../generated/holdout/turkish.json";
 import luganda from "../../generated/holdout/luganda.json";
 import yoruba from "../../generated/holdout/yoruba.json";
 import greek from "../../generated/holdout/greek.json";
+import hebrew from "../../generated/holdout/hebrew.json";
 import japanese from "../../generated/holdout/japanese.json";
+import korean from "../../generated/holdout/korean.json";
 import latin from "../../generated/holdout/latin.json";
 import norse from "../../generated/holdout/norse.json";
 import slavic from "../../generated/holdout/slavic.json";
@@ -30,4 +32,6 @@ export const heldBack: Record<GroupId, string[]> = {
   turkish,
   luganda,
   yoruba,
+  hebrew,
+  korean,
 };

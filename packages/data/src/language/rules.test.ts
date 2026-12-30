@@ -43,6 +43,9 @@ it.each([
   ["bjorn", "turkish", "bijorn"],
   ["mirslav", "luganda", "mirusulava"],
   ["borstka", "yoruba", "borisitika"],
+  ["thorwaph", "hebrew", "torvaf"],
+  ["vladimir", "korean", "beuladimil"],
+  ["stefan", "korean", "seutepan"],
 ] as const)("change %s to fit %s", (name, group, expected) => {
   expect(applyHard(name, group)).toBe(expected);
 });
@@ -55,6 +58,12 @@ it.each([
   ["ogunbiyi", "yoruba"],
   ["adegboye", "yoruba"],
   ["olushola", "yoruba"],
+  ["yitzchak", "hebrew"],
+  ["shlomo", "hebrew"],
+  ["seokjin", "korean"],
+  ["hwangbo", "korean"],
+  ["gwangho", "korean"],
+  ["kkotnim", "korean"],
 ] as const)("leave %s alone in %s", (name, group) => {
   expect(applyHard(name, group)).toBe(name);
 });

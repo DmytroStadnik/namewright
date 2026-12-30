@@ -10,9 +10,11 @@ export const GROUP_IDS = [
   "basque",
   "turkish",
   "arabic",
+  "hebrew",
   "luganda",
   "yoruba",
   "japanese",
+  "korean",
 ] as const;
 export type GroupId = (typeof GROUP_IDS)[number];
 

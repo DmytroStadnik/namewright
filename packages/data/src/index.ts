@@ -13,6 +13,8 @@ import japanese from "../generated/japanese.json";
 import latin from "../generated/latin.json";
 import norse from "../generated/norse.json";
 import slavic from "../generated/slavic.json";
+import hebrew from "../generated/hebrew.json";
+import korean from "../generated/korean.json";
 import { affixes } from "./language/affixes";
 import type { GroupData } from "./parts/group";
 import { groupRules } from "./language/rules";
@@ -56,4 +58,6 @@ export const dataset: Dataset = mergeGroups([
   turkish,
   luganda,
   yoruba,
+  hebrew,
+  korean,
 ] as GroupData[]);

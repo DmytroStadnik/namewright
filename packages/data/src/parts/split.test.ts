@@ -64,6 +64,12 @@ it.each([
   ["ssekandi", "luganda", "sse-ka-ndi"],
   ["namboga", "luganda", "na-mbo-ga"],
   ["adegboye", "yoruba", "ade-gbo-ye"],
+  ["avraham", "hebrew", "av-ra-ham"],
+  ["yitzchak", "hebrew", "yitz-chak"],
+  ["seoyeon", "korean", "seo-yeon"],
+  ["junghun", "korean", "jung-hun"],
+  ["yungae", "korean", "yung-ae"],
+  ["ingwan", "korean", "ing-wan"],
 ] as const)("splits %s (%s) into %s", (name, group, expected) => {
   expect(splitName(name, group).join("-")).toBe(expected);
 });

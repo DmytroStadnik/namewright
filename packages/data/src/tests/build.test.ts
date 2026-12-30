@@ -11,13 +11,15 @@ import luganda from "../../generated/luganda.json";
 import yoruba from "../../generated/yoruba.json";
 import greek from "../../generated/greek.json";
 import latin from "../../generated/latin.json";
+import hebrew from "../../generated/hebrew.json";
+import korean from "../../generated/korean.json";
 import norse from "../../generated/norse.json";
 import slavic from "../../generated/slavic.json";
 import { buildGroup, holdBack } from "../parts/group";
 import { heldBack } from "../scoring/heldBack";
 import { dataset, mergeGroups } from "../index";
 import { loadNames } from "../sources/load";
-import { soundsRussian, type Kind, type NameList } from "../sources/nameList";
+import { soundsForeign, type Kind, type NameList } from "../sources/nameList";
 
 // Only the Japanese data needs JMnedict, which isn't in the repository.
 const loaded = (await loadNames({ jmnedict: false })).filter(({ id }) => id !== "japanese");
@@ -26,7 +28,7 @@ describe("generated data", () => {
   it.each(loaded)("matches a fresh build of $id", ({ id, names, options }) => {
     const files = {
       slavic, norse, anglosaxon, latin, greek, arabic, japanese: undefined,
-      celtic, finnish, spanish, basque, turkish, luganda, yoruba,
+      celtic, finnish, spanish, basque, turkish, luganda, yoruba, hebrew, korean,
     };
     const fresh = holdBack(names);
 
@@ -72,8 +74,12 @@ it.each([
   ["Волошин", "surname", "UA", false],
   ["Антін", "given", "UA", false],
   ["Kowalski", "surname", "PL", false],
-] as const)("spots Russian-sounding surnames: %s", (name, kind, country, expected) => {
-  expect(soundsRussian({ name, kind, country })).toBe(expected);
+  ["Goldberg", "surname", "IL", true],
+  ["bérman", "surname", "HE", true],
+  ["Simantov", "surname", "IL", false],
+  ["Ratson", "surname", "IL", false],
+] as const)("spots foreign surnames: %s", (name, kind, country, expected) => {
+  expect(soundsForeign({ name, kind, country })).toBe(expected);
 });
 
 describe("holdBack", () => {
@@ -113,6 +119,16 @@ describe("buildGroup", () => {
 
     expect(triples["^ko"]).toBeCloseTo(triples["^mi"]!);
   });
+});
+
+it("lets every part of a two-syllable name stand in the middle", () => {
+  const names: NameList = new Map([["minho", new Set<Kind>(["given"])]]);
+  const { parts } = buildGroup("korean", names, { minCount: 1, balanceKinds: false, twoSyllables: true });
+
+  expect(parts).toEqual([
+    { text: "ho", weights: { mid: 0.5, end: 1 } },
+    { text: "min", weights: { start: 1, mid: 0.5 } },
+  ]);
 });
 
 it("mergeGroups joins a part that two groups share", () => {

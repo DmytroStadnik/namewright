@@ -12,6 +12,7 @@ const HEADERS = { "User-Agent": "name-list-fetch/1.0" };
 const KINDS: Record<string, { kind: string; gender: string }> = {
   Q12308941: { kind: "given", gender: "M" },
   Q11879590: { kind: "given", gender: "F" },
+  Q3409032: { kind: "given", gender: "" },
   Q101352: { kind: "surname", gender: "" },
 };
 
@@ -21,10 +22,22 @@ const LATIN_WORD = /^\p{Script=Latin}[\p{Script=Latin}\p{M}'’`ʻʼʾʿ-]*$/u;
 /** One word in Cyrillic, as in "Дем'яненко". */
 const CYRILLIC_WORD = /^\p{Script=Cyrillic}[\p{Script=Cyrillic}'’ʼ-]*$/u;
 
-type Language = { id: string; country: string; labels: string[]; types: string[]; word?: RegExp };
+const HANGUL_WORD = /^\p{Script=Hangul}+$/u;
+
+type Language = {
+  id: string;
+  country: string;
+  labels: string[];
+  types: string[];
+  word?: RegExp;
+  /** Kinds of places to add, in a country where they are named in this language. */
+  places?: { types: string[]; country: string };
+};
 
 const GIVEN = ["Q12308941", "Q11879590"];
 const ALL = [...GIVEN, "Q101352"];
+/** Also the names that both men and women have. */
+const ALL_AND_UNISEX = [...ALL, "Q3409032"];
 
 const WIKIDATA: Record<string, Language[]> = {
   slavic: [
@@ -48,6 +61,15 @@ const WIKIDATA: Record<string, Language[]> = {
   turkish: [{ id: "Q256", country: "TR", labels: ["mul", "tr"], types: ALL }],
   luganda: [{ id: "Q33368", country: "UG", labels: ["mul", "en", "lg"], types: ALL }],
   yoruba: [{ id: "Q34311", country: "YO", labels: ["mul", "yo", "en"], types: ALL }],
+  // Hebrew writing leaves out most vowels, so these are the Latin labels.
+  hebrew: [
+    {
+      id: "Q9288", country: "IL", labels: ["mul", "en"], types: ALL_AND_UNISEX,
+      // Kibbutzim, moshavim, community settlements and moshavot in Israel.
+      places: { types: ["Q161387", "Q917146", "Q1501046", "Q1928746"], country: "Q801" },
+    },
+  ],
+  korean: [{ id: "Q9176", country: "KR", labels: ["ko"], types: ALL_AND_UNISEX, word: HANGUL_WORD }],
 };
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -77,13 +99,12 @@ function save(file: string, rows: Iterable<string>): void {
   console.log(`${file}: ${sorted.length} rows`);
 }
 
-async function fetchWikidata(
-  { id, country, labels, word = LATIN_WORD }: Language,
-  type: string,
-): Promise<string[]> {
-  const { kind, gender } = KINDS[type]!;
+async function fetchWikidata(language: Language, type: string): Promise<string[]> {
+  const { id, country, labels, word = LATIN_WORD, places } = language;
+  const { kind, gender } = KINDS[type] ?? { kind: "place", gender: "" };
+  const where = kind === "place" ? `wdt:P17 wd:${places!.country}` : `wdt:P407 wd:${id}`;
   const query = `SELECT DISTINCT ?label WHERE {
-    ?name wdt:P407 wd:${id}. ?name wdt:P31 wd:${type}.
+    ?name ${where}. ?name wdt:P31 wd:${type}.
     ?name rdfs:label ?label. FILTER(LANG(?label) IN (${labels.map((l) => `"${l}"`).join(", ")}))
   }`;
   const url = `https://query.wikidata.org/sparql?query=${encodeURIComponent(query)}`;
@@ -114,7 +135,13 @@ const ROMAN_NAMES: Category[] = ["nomina gentilia", "praenomina", "cognomina"].m
   gender: "",
 }));
 
-type WiktionaryLanguage = { language: string; country: string; categories: Category[] };
+type WiktionaryLanguage = {
+  language: string;
+  country: string;
+  categories: Category[];
+  /** Prefix of the language's templates. Its names are read from their Latin spelling there. */
+  romanized?: string;
+};
 
 const WIKTIONARY: Record<string, WiktionaryLanguage[]> = {
   norse: [{ language: "Old Norse", country: "NON", categories: GIVEN_NAMES }],
@@ -135,6 +162,14 @@ const WIKTIONARY: Record<string, WiktionaryLanguage[]> = {
   ],
   basque: [{ language: "Basque", country: "EU", categories: ALL_NAMES }],
   yoruba: [{ language: "Yoruba", country: "YO", categories: ALL_NAMES }],
+  hebrew: [
+    {
+      language: "Hebrew",
+      country: "HE",
+      categories: [...ALL_NAMES, { name: "unisex given names", kind: "given", gender: "" }],
+      romanized: "he",
+    },
+  ],
 };
 
 /** One word in the script of its language. */
@@ -165,11 +200,67 @@ async function fetchCategory(title: string): Promise<string[]> {
   return titles;
 }
 
+/** Signs of the scholarly spelling, which writes "Avraham" as "ʾaḇrāhām". */
+const SCHOLARLY = /[\u0304\u0306\u0331\u0323əʾʿ]/;
+
+/** The Latin spelling in an entry's templates. The one of a proper noun comes first. */
+function findRomanized(entry: string, language: string, prefix: string): string | undefined {
+  const section = entry.split(`==${language}==`)[1]?.split(/^==[^=]/m)[0] ?? "";
+  const spellings = [...section.matchAll(new RegExp(`\\{\\{(${prefix}-[^|}]*|head)\\|[^}]*`, "g"))]
+    .filter(([, template]) => !/verb|prep|form/.test(template!))
+    .sort(([, a], [, b]) => Number(b!.includes("proper")) - Number(a!.includes("proper")))
+    .flatMap(([template]) => /\|tr=([^|,/]+)/.exec(template)?.[1] ?? [])
+    .map((spelling) => spelling.trim().replace(/^['’]/, "").normalize("NFC"));
+
+  return spellings.find(
+    (spelling) => LATIN_WORD.test(spelling) && !SCHOLARLY.test(spelling.normalize("NFD")),
+  );
+}
+
+/** Like `fetchCategory`, but reads each entry for the Latin spelling of its name. */
+async function fetchRomanized(title: string, language: string, prefix: string): Promise<string[]> {
+  const names: string[] = [];
+  let next: Record<string, string> = {};
+
+  do {
+    const query = new URLSearchParams({
+      action: "query", format: "json", generator: "categorymembers", gcmtype: "page", gcmlimit: "50",
+      gcmtitle: `Category:${title}`, prop: "revisions", rvprop: "content", rvslots: "main", ...next,
+    });
+    const answer = JSON.parse(
+      await get(`https://en.wiktionary.org/w/api.php?${query.toString()}`, "application/json"),
+    ) as {
+      query?: { pages: Record<string, { revisions?: { slots: { main: { "*": string } } }[] }> };
+      continue?: Record<string, string>;
+    };
+
+    for (const { revisions } of Object.values(answer.query?.pages ?? {})) {
+      const name = findRomanized(revisions?.[0]?.slots.main["*"] ?? "", language, prefix);
+
+      if (name) {
+        names.push(name);
+      }
+    }
+
+    next = answer.continue ?? {};
+    await wait(6000);
+  } while (Object.keys(next).length > 0);
+
+  return names;
+}
+
 async function fetchWiktionary(group: string): Promise<string[]> {
   const rows: string[] = [];
 
-  for (const { language, country, categories } of WIKTIONARY[group]!) {
+  for (const { language, country, categories, romanized } of WIKTIONARY[group]!) {
     for (const { name, kind, gender } of categories) {
+      if (romanized) {
+        const names = await fetchRomanized(`${language} ${name}`, language, romanized);
+
+        rows.push(...names.map((word) => `${word},${kind},${gender},${country}`));
+        continue;
+      }
+
       for (const title of await fetchCategory(`${language} ${name}`)) {
         // Names known only by reconstruction: "Reconstruction:Gothic/...".
         const word = title.split("/").at(-1)!.normalize("NFC");
@@ -198,7 +289,7 @@ for (const group of asked.length > 0 ? asked : known) {
 
     for (const language of WIKIDATA[group]) {
       // One type at a time, because the service gives up on large answers.
-      for (const type of language.types) {
+      for (const type of [...language.types, ...(language.places?.types ?? [])]) {
         rows.push(...(await fetchWikidata(language, type)));
         await wait(2000);
       }

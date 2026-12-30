@@ -16,6 +16,8 @@ const UNITS: Record<GroupId, RegExp> = {
   turkish: /sh|ch|./g,
   luganda: /./g,
   yoruba: /gb|sh|./g,
+  hebrew: /sh|ch|tz|./g,
+  korean: /ng|ch|kk|tt|pp|ss|jj|./g,
 };
 
 /** Consonant groups that may open a syllable. A single consonant always may. */
@@ -62,14 +64,17 @@ const ONSETS: Record<GroupId, ReadonlySet<string>> = {
     ).split(" "),
   ),
   yoruba: new Set(),
+  hebrew: new Set(),
+  korean: new Set("gw kw hw dw sw jw tw rw mw bw nw chw".split(" ")),
 };
 
 /** Groups where y before a vowel belongs to the consonant in front of it, as in "nya". */
-const GLIDES: readonly GroupId[] = ["slavic", "japanese", "luganda"];
+const GLIDES: readonly GroupId[] = ["slavic", "japanese", "luganda", "korean"];
 
 /** In the other groups y is always a vowel. */
 const Y_AS_CONSONANT: readonly GroupId[] = [
   "slavic", "japanese", "arabic", "spanish", "basque", "turkish", "luganda", "yoruba",
+  "hebrew", "korean",
 ];
 
 /** Vowel pairs that form one syllable. */
@@ -85,10 +90,17 @@ const DIPHTHONGS: Partial<Record<GroupId, readonly string[]>> = {
   ],
   spanish: ["ia", "ie", "io", "iu", "ua", "ue", "uo", "ui", "ai", "ei", "oi", "au", "eu"],
   basque: ["ai", "ei", "oi", "au", "eu"],
+  hebrew: ["ai", "ei"],
+  korean: ["ae", "eo", "eu", "oe"],
   luganda: ["aa", "ee", "ii", "oo", "uu", "ai"],
 };
 
 function mayOpenSyllable(units: string[], group: GroupId): boolean {
+  // As in "jung-a". Names with n and g side by side, as in "in-gyu", are less common.
+  if (group === "korean" && units[0] === "ng") {
+    return false;
+  }
+
   if (units.length <= 1) {
     return true;
   }

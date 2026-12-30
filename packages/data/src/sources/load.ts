@@ -7,7 +7,7 @@ import { findJmnedict, readJmnedict } from "./jmnedict";
 import {
   addName,
   parseCsv,
-  soundsRussian,
+  soundsForeign,
   toNameList,
   withoutShared,
   type Kind,
@@ -133,7 +133,7 @@ function readLists(id: GroupId): NameList {
     }
 
     for (const row of parseCsv(readFileSync(`${RAW}/${file}`, "utf8"))) {
-      if (soundsRussian(row)) {
+      if (soundsForeign(row)) {
         continue;
       }
 
@@ -192,7 +192,12 @@ export async function loadNames({ jmnedict = true } = {}): Promise<LoadedGroup[]
     const small = names.size < DATA_CONFIG.smallGroupSize;
     const minCount = small ? DATA_CONFIG.minPartCountSmall : DATA_CONFIG.minPartCount;
 
-    loaded.push({ id, names, shared, options: { minCount, balanceKinds: id === "japanese" } });
+    loaded.push({
+      id,
+      names,
+      shared,
+      options: { minCount, balanceKinds: id === "japanese", twoSyllables: id === "korean" },
+    });
   }
 
   return loaded;
