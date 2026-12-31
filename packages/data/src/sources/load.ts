@@ -104,6 +104,17 @@ function separateClassical(latin: NameList, greek: NameList): void {
 const NOT_SPANISH =
   /[kw]|t[xzs]|eche|echa|iturr|mendi|zabal|goi[tc]|goye|egui|uru|ibar|elorr|[aiu]rr[ei]|b[ae]rri|(eta|aga|zu|zarra)$/;
 
+/** Spellings that mark a French name in the Spanish list: "Garreaud", "Jolette". */
+const FRENCH_SPELLING = /eau|(ou|au)x$|au(l?t|d)$|(?<!av)iers?$|tte$|elle$|(oi|ai)s$/;
+
+function removeFrench(spanish: NameList): void {
+  for (const name of spanish.keys()) {
+    if (FRENCH_SPELLING.test(name)) {
+      spanish.delete(name);
+    }
+  }
+}
+
 /** Basque surnames are common in Spain, often in Spanish spelling: "Echeverria". */
 function removeBasque(spanish: NameList, basque: NameList): void {
   for (const name of spanish.keys()) {
@@ -176,6 +187,8 @@ export async function loadNames({ jmnedict = true } = {}): Promise<LoadedGroup[]
 
   separateClassical(lists.get("latin")!, lists.get("greek")!);
   removeBasque(lists.get("spanish")!, lists.get("basque")!);
+
+  removeFrench(lists.get("spanish")!);
 
   const loaded: LoadedGroup[] = [];
 

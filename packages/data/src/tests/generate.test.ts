@@ -60,6 +60,8 @@ describe("generated names", () => {
     ["Turkish", { turkish: 1 }],
     ["Luganda", { luganda: 1 }],
     ["Yoruba", { yoruba: 1 }],
+    ["French", { french: 1 }],
+    ["French and Norse", { french: 0.6, norse: 0.4 }],
     ["Hebrew", { hebrew: 1 }],
     ["Korean", { korean: 1 }],
     ["Korean and Japanese", { korean: 0.6, japanese: 0.4 }],

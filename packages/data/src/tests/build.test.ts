@@ -6,6 +6,7 @@ import celtic from "../../generated/celtic.json";
 import finnish from "../../generated/finnish.json";
 import spanish from "../../generated/spanish.json";
 import basque from "../../generated/basque.json";
+import french from "../../generated/french.json";
 import turkish from "../../generated/turkish.json";
 import luganda from "../../generated/luganda.json";
 import yoruba from "../../generated/yoruba.json";
@@ -28,7 +29,7 @@ describe("generated data", () => {
   it.each(loaded)("matches a fresh build of $id", ({ id, names, options }) => {
     const files = {
       slavic, norse, anglosaxon, latin, greek, arabic, japanese: undefined,
-      celtic, finnish, spanish, basque, turkish, luganda, yoruba, hebrew, korean,
+      celtic, finnish, spanish, french, basque, turkish, luganda, yoruba, hebrew, korean,
     };
     const fresh = holdBack(names);
 
@@ -77,6 +78,11 @@ it.each([
   ["Goldberg", "surname", "IL", true],
   ["bérman", "surname", "HE", true],
   ["Simantov", "surname", "IL", false],
+  ["Fehrenbach", "surname", "FR", true],
+  ["Corvellec", "surname", "FR", true],
+  ["Bessières", "surname", "FR", false],
+  ["Desprez", "surname", "FR", false],
+  ["Franck", "given", "FR", false],
   ["Ratson", "surname", "IL", false],
 ] as const)("spots foreign surnames: %s", (name, kind, country, expected) => {
   expect(soundsForeign({ name, kind, country })).toBe(expected);

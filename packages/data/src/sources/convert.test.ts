@@ -183,6 +183,15 @@ describe("convertName", () => {
     ]);
   });
 
+  describe("French", () => {
+    check("french", ["FR"], [
+      ["Éloïse", "eloise"],
+      ["François", "fransois"],
+      ["Lebœuf", "leboeuf"],
+      ["Moreau", "moreau"],
+    ]);
+  });
+
   describe("Hebrew", () => {
     check("hebrew", ["IL", "HE"], [
       ["Yitzhak", "yitzhak"],

@@ -22,6 +22,9 @@ const LATIN_WORD = /^\p{Script=Latin}[\p{Script=Latin}\p{M}'’`ʻʼʾʿ-]*$/u;
 /** One word in Cyrillic, as in "Дем'яненко". */
 const CYRILLIC_WORD = /^\p{Script=Cyrillic}[\p{Script=Cyrillic}'’ʼ-]*$/u;
 
+/** Without a hyphen, which leaves out the many compounds such as "Jean-Pierre". */
+const SIMPLE_WORD = /^[\p{Script=Latin}'’]+$/u;
+
 const HANGUL_WORD = /^\p{Script=Hangul}+$/u;
 
 type Language = {
@@ -57,6 +60,9 @@ const WIKIDATA: Record<string, Language[]> = {
     { id: "Q9314", country: "GD", labels: ["mul", "gd"], types: ALL },
   ],
   spanish: [{ id: "Q1321", country: "ES", labels: ["mul", "es"], types: ALL }],
+  french: [
+    { id: "Q150", country: "FR", labels: ["mul", "fr"], types: ALL_AND_UNISEX, word: SIMPLE_WORD },
+  ],
   basque: [{ id: "Q8752", country: "EU", labels: ["mul", "eu"], types: ALL }],
   turkish: [{ id: "Q256", country: "TR", labels: ["mul", "tr"], types: ALL }],
   luganda: [{ id: "Q33368", country: "UG", labels: ["mul", "en", "lg"], types: ALL }],

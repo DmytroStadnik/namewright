@@ -3,6 +3,7 @@ import anglosaxon from "../../generated/holdout/anglosaxon.json";
 import arabic from "../../generated/holdout/arabic.json";
 import celtic from "../../generated/holdout/celtic.json";
 import finnish from "../../generated/holdout/finnish.json";
+import french from "../../generated/holdout/french.json";
 import spanish from "../../generated/holdout/spanish.json";
 import basque from "../../generated/holdout/basque.json";
 import turkish from "../../generated/holdout/turkish.json";
@@ -28,6 +29,7 @@ export const heldBack: Record<GroupId, string[]> = {
   celtic,
   finnish,
   spanish,
+  french,
   basque,
   turkish,
   luganda,

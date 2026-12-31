@@ -3,6 +3,7 @@ import anglosaxon from "../generated/anglosaxon.json";
 import arabic from "../generated/arabic.json";
 import celtic from "../generated/celtic.json";
 import finnish from "../generated/finnish.json";
+import french from "../generated/french.json";
 import spanish from "../generated/spanish.json";
 import basque from "../generated/basque.json";
 import turkish from "../generated/turkish.json";
@@ -54,6 +55,7 @@ export const dataset: Dataset = mergeGroups([
   celtic,
   finnish,
   spanish,
+  french,
   basque,
   turkish,
   luganda,

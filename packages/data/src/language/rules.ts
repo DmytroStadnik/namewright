@@ -107,6 +107,18 @@ export const groupRules: Record<GroupId, GroupRules> = {
     maxCluster: 3,
     allowedFinals: "any",
   },
+  french: {
+    rules: [
+      { pattern: "sh", fix: "ch", severity: "hard" },
+      { pattern: "zh", fix: "j", severity: "hard" },
+      { pattern: "kh", fix: "c", severity: "hard" },
+      { pattern: "w", fix: "v", severity: "hard" },
+      { pattern: "k(?=[eiy])", fix: "qu", severity: "soft" },
+      { pattern: "k(?!h)", fix: "c", severity: "soft" },
+    ],
+    maxCluster: 3,
+    allowedFinals: "any",
+  },
   basque: {
     rules: [
       { pattern: "ph", fix: "f", severity: "hard" },

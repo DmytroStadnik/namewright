@@ -7,6 +7,7 @@ export const GROUP_IDS = [
   "latin",
   "greek",
   "spanish",
+  "french",
   "basque",
   "turkish",
   "arabic",

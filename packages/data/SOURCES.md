@@ -1,6 +1,6 @@
 # Name sources
 
-Checked on 23 December 2026, and the Slavic lists on 28 December 2026. Hebrew and Korean on 29 December 2026.
+Checked on 23 December 2026, and the Slavic lists on 28 December 2026. Hebrew and Korean on 29 December 2026, and French on 31 December 2026.
 
 ## Included in `raw/`
 
@@ -13,7 +13,7 @@ Checked on 23 December 2026, and the Slavic lists on 28 December 2026. Hebrew an
 | arabic.csv | 165, first names only |
 | norse.csv | 131, modern Nordic |
 
-These were downloaded with `pnpm data:fetch` on 23 December 2026, and the Ukrainian names and the lists from Finnish down on 28 December 2026, and the Hebrew and Korean ones on 29 December 2026:
+These were downloaded with `pnpm data:fetch` on 23 December 2026, and the Ukrainian names and the lists from Finnish down on 28 December 2026, and the Hebrew and Korean ones on 29 December 2026, and the French ones on 31 December 2026:
 
 | File | Source | License | Rows |
 | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ These were downloaded with `pnpm data:fetch` on 23 December 2026, and the Ukrain
 | wiktionary-yoruba.csv | Wiktionary: Yoruba names | CC BY-SA 4.0 | 402 |
 | wikidata-hebrew.csv | Wikidata: Hebrew names, and kibbutzim, moshavim and other small places in Israel | CC0 | 983 |
 | wiktionary-hebrew.csv | Wiktionary: Hebrew names, in the Latin spelling given in each entry | CC BY-SA 4.0 | 513 |
+| wikidata-french.csv | Wikidata: French names, without compounds | CC0 | 6,296 |
 | wikidata-korean.csv | Wikidata: Korean names, in Hangul | CC0 | 5,038 |
 
 ## Not in the repository

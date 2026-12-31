@@ -47,6 +47,8 @@ const latin = table({ æ: "ae", œ: "oe", j: "i" });
 
 const finnish = table({ å: "o" });
 const spanish = table({ ñ: "ny" });
+// Silent letters stay: they are what makes a name look French.
+const french = table({ œ: "oe", æ: "ae", ç: "s" });
 // Many Basque names are written the Spanish way: "Echeverria", "Torrontegui".
 const basque = table({
   ch: "tx", ç: "z", v: "b", que: "ke", qui: "ki", gue: "ge", gui: "gi", ce: "ze", ci: "zi", c: "k", ñ: "n",
@@ -164,6 +166,10 @@ export function convertName(name: string, group: GroupId, country: string): stri
 
   if (group === "spanish") {
     text = spanish(text);
+  }
+
+  if (group === "french") {
+    text = french(text);
   }
 
   if (group === "basque") {

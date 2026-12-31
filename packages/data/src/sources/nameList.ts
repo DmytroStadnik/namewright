@@ -24,6 +24,10 @@ export function parseCsv(text: string): RawName[] {
 const EUROPEAN_SURNAMES =
   /(man|berg|feld|baum|te[iy]n|boim|blum|(?<!t)(son|o[vf])|sk[iy]|shvili|vi(ch|tz|ts)|[fp]?shitz|[bdkr]k?in|go?lin|kel|landau|gros|gotfrid|gilbert|lauber|petrosyan|rozental|sanders|sprinzak|trumpeldor|korfu|kalonimus|a[yi]zenkot|ra[pf]+oport|jugend|hilf|grad|singer|pirie|farkash|raichel|pevsner|hirsh|kushnir|marg[uo]lie?s)$/;
 
+/** German, Dutch, Breton, Basque, Italian, Spanish and Slavic surnames in the French list. */
+const NOT_FRENCH =
+  /[kw]|sch|aa|oo|uu|hh|^van|uy[gst]|etche|garay|berry$|mann|berg|bach|heim|stein|feld|tz$|nn$|ff$|ing(er)?$|[eo]c$|uen$|(?<!pr)ez$|ev$|sky$|vi(ch|c)$|[^aeiouy]i$|[ao]$/;
+
 const FOREIGN_SURNAMES: Record<string, RegExp> = {
   // Russian surnames in Ukrainian spelling. Native ones end in "ів" and "ин" instead.
   UA: /([оеє]ва?|[ії]на?)$/,
@@ -31,11 +35,12 @@ const FOREIGN_SURNAMES: Record<string, RegExp> = {
   CZ: /ov[aá]?$/,
   SK: /ov[aá]?$/,
   // Yiddish, Slavic and Georgian surnames, which many Israelis have: "Goldberg".
+  FR: NOT_FRENCH,
   IL: EUROPEAN_SURNAMES,
   HE: EUROPEAN_SURNAMES,
 };
 
-/** Surnames that would make the Slavic group sound Russian, or the Hebrew one European. */
+/** Such as those that would make the Slavic group sound Russian, or the Hebrew one European. */
 export function soundsForeign({ name, kind, country }: RawName): boolean {
   // Without the mark for stress, as in "Bérman".
   const text = name.normalize("NFD").replace(/\u0301/g, "").normalize("NFC").toLowerCase();

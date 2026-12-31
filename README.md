@@ -23,7 +23,7 @@ It runs entirely in your browser. There are no accounts, and your settings and f
 
 Clearing your browser data deletes your favorites. "Copy all" on the Favorites tab gives you a backup.
 
-**Language groups:** Slavic, Norse, Anglo-Saxon, Celtic, Finnish, Latin, Greek, Spanish, Basque, Turkish, Arabic, Hebrew, Luganda, Yoruba, Japanese and Korean.
+**Language groups:** Slavic, Norse, Anglo-Saxon, Celtic, Finnish, Latin, Greek, Spanish, French, Basque, Turkish, Arabic, Hebrew, Luganda, Yoruba, Japanese and Korean.
 
 ## How it works
 

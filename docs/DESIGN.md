@@ -1,10 +1,10 @@
 # Design
 
-A browser tool that builds fantasy names from 2-4 letter parts, blends up to four of sixteen language groups in the proportions the user sets, and repairs combinations that don't fit.
+A browser tool that builds fantasy names from 2-4 letter parts, blends up to four of seventeen language groups in the proportions the user sets, and repairs combinations that don't fit.
 
 ## Scope
 
-- Groups: Slavic (Polish, Czech, Slovak and Ukrainian), Norse (`norse`), Anglo-Saxon with Old High German, Old Saxon and Gothic (`anglosaxon`), Celtic (Welsh, Irish, Breton and Scottish Gaelic), Finnish, Latin, Ancient Greek (`greek`), Spanish, Basque, Turkish, Arabic, Luganda, Yoruba, Japanese
+- Groups: Slavic (Polish, Czech, Slovak and Ukrainian), Norse (`norse`), Anglo-Saxon with Old High German, Old Saxon and Gothic (`anglosaxon`), Celtic (Welsh, Irish, Breton and Scottish Gaelic), Finnish, Latin, Ancient Greek (`greek`), Spanish, French, Basque, Turkish, Arabic, Hebrew, Luganda, Yoruba, Japanese, Korean
 - Name types: first name, second name, location, generic. The code and the `--type` option call them character, clan, place and word, and so does the rest of this document
 - Mix: every name blends the chosen groups; the percentages don't split the list
 - Output: Latin letters only, no accents or apostrophes, first letter capitalized
@@ -66,7 +66,7 @@ Measures the mix a name actually has.
 4. Compare only the groups in the chosen mix. A single group is compared with each other group in turn, and the result with its closest rival counts, so adding groups doesn't lower the scores. Turn the sums into shares: `share(g|t) = exp(k * e(t|g)) / sum over groups of exp(k * e(t|g))`.
 5. Average the shares over the name's triples. The result is its measured mix.
 
-`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 72% for its own group. Without this, a name can't reach a 100% share. The targets hold for each pair of groups: 82% of held-back names score highest for their own group, with an average own share of 72%. Among all sixteen groups at once, 48% must score highest. With seven groups these three were 85%, 80% and 70%; close pairs such as Latin and Spanish, or Hebrew and Arabic, can't reach that. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
+`k` sharpens the shares; calibration gave 1.5. Calibrate it on real names so that a typical name scores at least 71% for its own group. Without this, a name can't reach a 100% share. The targets hold for each pair of groups: 81% of held-back names score highest for their own group, with an average own share of 71%. Among all seventeen groups at once, 47% must score highest. With seven groups these three were 85%, 80% and 70%; close pairs such as Latin and Spanish, French and Spanish, or Hebrew and Arabic, can't reach that. `pnpm calibrate` compares values by cross-validation and never uses the held-back names; `pnpm eval` scores those. Don't score the whole name with one softmax: that measures how sure we are of one group, not how blended the name is.
 
 `drift` is the largest gap between any group's measured and chosen share, in points.
 
@@ -86,6 +86,7 @@ Hard rules cover impossible combinations, soft rules untypical ones. Starting se
 | Celtic | sh and zh -> s, ph -> f, at most 4 consonants in a row | z -> s, k -> c |
 | Finnish | sh and zh -> s, w -> v, a final consonant other than n, s, t, r or l gets -i | b -> p, g -> k, f -> v |
 | Spanish | sh -> ch, th and zh -> t, ph -> f, w -> v, s and a consonant at the start get e- | k -> c, or qu before e and i |
+| French | sh -> ch, zh -> j, kh -> c, w -> v | k -> c, or qu before e, i and y |
 | Basque | ph -> f, th -> t, sh and zh -> x, ch -> tx, v and w -> b | c -> k, r at the start -> err |
 | Turkish | th -> t, ph -> f, zh -> j, w -> v, no cluster at the start | A final b -> p, a final d -> t |
 | Hebrew | ph -> f, th -> t, zh -> z, w -> v, at most 3 consonants in a row | kh -> ch, ts -> tz, c -> k, j -> y |
@@ -142,6 +143,8 @@ Nearly all Korean given names have two syllables, so no part would ever stand in
 
 Spanish surnames of Basque origin leave the Spanish list: those that match a Basque name once spelled the Basque way, and those with typical Basque word parts such as "iturr" or "mendi".
 
+French names keep their silent letters, as in Moreau, because that is what makes them look French. Compounds such as Jean-Pierre are left out, and so are German, Dutch, Breton, Basque, Italian and Slavic surnames, found by their spelling. Names with a French spelling, such as Garreaud, leave the Spanish list.
+
 JMnedict is far larger than the other lists and includes foreign names. Skip entries with two or more katakana in a row, which are mostly foreign, entries of several words, and names over 10 letters. Given names, surnames and places get equal total weight, so the many places don't dominate. If a remaining JMnedict name matches another group's list, drop it from the Japanese side only, so JMnedict never removes a name from another group.
 
 Many Greek names also have a Latin form, such as Hippolytus. Latin given names leave the list if the Greek list has the same name with a Greek ending, or if they contain y, z, ph, th, ch or rh, which Latin used for borrowed words. Roman family names and bynames, such as Claudius, stay in Latin and leave the Greek list.
@@ -168,6 +171,7 @@ Apply the country row first, then the general row. The `country` column is in th
 | Celtic | Mc at the start -> mac, Breton c'h -> ch |
 | Finnish | Accents removed, a with ring -> o |
 | Spanish | n with tilde -> ny |
+| French | oe ligature -> oe, c with cedilla -> s |
 | Basque | Spanish spelling -> Basque: ch -> tx, v -> b, qu -> k, gu before e or i -> g, c -> k, or z before e and i, c with cedilla -> z |
 | Turkish | s with cedilla -> sh, c with cedilla -> ch, c -> j, dotless i -> i |
 | Hebrew | kh -> ch, ts -> tz, j -> y, ph -> f, th -> t, w -> v, c and q -> k; doubled consonants become single, and a final h after a is dropped |
@@ -191,6 +195,7 @@ Accented letters such as c with caron must not be hit by the plain `c` rule.
 | Celtic | Mac, Ap, Ui, Clan, -agan, -igan, -ennan, -ellan, -och, -ach | Caer, Dun, Loch, Glen, Inis, Llan, -more, -wyn, -gorm, -dare | -an, -wyn, -or, -ach, -gal | -wen, -aith, -een, -lys, -na |
 | Finnish | -nen, -inen, -onen, -lainen, -ranta, -virta, -niemi, -koski, -maki, -salo | -la, -lahti, -jarvi, -joki, -saari, -vaara, -kyla, -vesi, -lampi, -linna | -mo, -kka, -po, -ni, -vo | -kki, -na, -ja, -vi, -tta |
 | Spanish | -ez, -oz, -ero, -al, -edo, -ales, -ado, De, -ano, -illo | San, Santa, Villa, Rio, -ada, -illa, -ares, -osa, -ejo, -uela | -o, -ando, -on, -aro, -cio | -a, -ita, -ela, -inda, -encia |
+| French | -eau, -ard, -in, -ier, -ot, -et, -aud, De, Du, Le | Mont, Saint, Val, -ville, -court, -ac, -igny, -ieres, -elle, -on | -ien, -aud, -ain, -ier, -ric | -ette, -ine, -elle, -anne, -ise |
 | Basque | -aga, -eta, -etxea, -iturri, -barren, -garai, -zabal, -goitia, -berri, -ena | -mendi, -ibar, -herri, -ondo, -aran, -alde, -uri, -zelai, -tegi, -oste | -eko, -on, -ar, -ix, -ander | -ne, -txa, -are, -ane, -ixe |
 | Turkish | -oglu, -er, -soy, -turk, -kan, -han, -kaya, -tash, -gil, -ji | -hisar, -kale, -koy, -pinar, -tepe, -su, -shehir, -ova, -bahche, -kent | -han, -jan, -alp, -er, -tekin | -nur, -gul, -ay, -su, -iye |
 | Hebrew | Ben, Bar, -oni, -ani, -eli, -avi, -uri, -zion, -tov, -almi | Beit, Ramat, Kfar, Givat, Ein, Tel, -iya, -ona, -ayim, -on | -el, -yahu, -ram, -on, -adav | -a, -it, -at, -iya, -ela |

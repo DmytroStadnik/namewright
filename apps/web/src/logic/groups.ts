@@ -13,6 +13,7 @@ export const LABELS: Record<GroupId, string> = {
   latin: "Latin",
   greek: "Greek",
   spanish: "Spanish",
+  french: "French",
   basque: "Basque",
   turkish: "Turkish",
   arabic: "Arabic",

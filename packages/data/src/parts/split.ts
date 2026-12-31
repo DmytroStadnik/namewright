@@ -12,6 +12,8 @@ const UNITS: Record<GroupId, RegExp> = {
   celtic: /ch|th|dd|ll|rh|ff|./g,
   finnish: /./g,
   spanish: /ch|ll|rr|qu|ny|./g,
+  // Vowels written together are one sound, as in "eau".
+  french: /eau|oeu|ai|au|ei|eu|ie|oi|ou|ue|ui|ch|gn|ph|qu|th|./g,
   basque: /tx|tz|ts|rr|./g,
   turkish: /sh|ch|./g,
   luganda: /./g,
@@ -52,6 +54,9 @@ const ONSETS: Record<GroupId, ReadonlySet<string>> = {
   celtic: new Set(
     "bl br cl cn cr dr fl fr gl gn gr gw kl kn kr pl pr sc sg sl sm sn sp st str tr chr gwl gwr thr".split(" "),
   ),
+  french: new Set(
+    "bl br cl cr dr fl fr gl gr pl pr tr vr sc sp st str chr phl phr thr".split(" "),
+  ),
   finnish: new Set("kr pr tr".split(" ")),
   spanish: new Set("bl br cl cr dr fl fr gl gr pl pr tr".split(" ")),
   basque: new Set("bl br dr fl fr gl gr kl kr pl pr tr".split(" ")),
@@ -73,8 +78,8 @@ const GLIDES: readonly GroupId[] = ["slavic", "japanese", "luganda", "korean"];
 
 /** In the other groups y is always a vowel. */
 const Y_AS_CONSONANT: readonly GroupId[] = [
-  "slavic", "japanese", "arabic", "spanish", "basque", "turkish", "luganda", "yoruba",
-  "hebrew", "korean",
+  "slavic", "japanese", "arabic", "spanish", "french", "basque", "turkish", "luganda",
+  "yoruba", "hebrew", "korean",
 ];
 
 /** Vowel pairs that form one syllable. */
@@ -114,7 +119,7 @@ function mayOpenSyllable(units: string[], group: GroupId): boolean {
 
 function findVowels(units: string[], group: GroupId): boolean[] {
   return units.map((unit, i) => {
-    if (/^[aeiou]$/.test(unit)) {
+    if (/^[aeiou]+$/.test(unit)) {
       return true;
     }
 
@@ -127,7 +132,7 @@ function findVowels(units: string[], group: GroupId): boolean[] {
     }
 
     // Here it is a vowel only between consonants.
-    const isVowel = (other: string | undefined) => /^[aeiou]$/.test(other ?? "");
+    const isVowel = (other: string | undefined) => /^[aeiou]+$/.test(other ?? "");
 
     return !isVowel(units[i - 1]) && !isVowel(units[i + 1]);
   });

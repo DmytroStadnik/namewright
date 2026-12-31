@@ -81,6 +81,12 @@ const TABLES: Record<GroupId, AffixTable> = {
     masculine: ["o", "ando", "on", "aro", "cio"],
     feminine: ["a", "ita", "ela", "inda", "encia"],
   },
+  french: {
+    clan: ["eau", "ard", "in", "ier", "ot", "et", "aud", "De ", "Du ", "Le "],
+    place: ["Mont ", "Saint ", "Val ", "ville", "court", "ac", "igny", "ieres", "elle", "on"],
+    masculine: ["ien", "aud", "ain", "ier", "ric"],
+    feminine: ["ette", "ine", "elle", "anne", "ise"],
+  },
   basque: {
     clan: ["aga", "eta", "etxea", "iturri", "barren", "garai", "zabal", "goitia", "berri", "ena"],
     place: ["mendi", "ibar", "herri", "ondo", "aran", "alde", "uri", "zelai", "tegi", "oste"],
